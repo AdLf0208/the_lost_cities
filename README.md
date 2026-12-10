@@ -5,7 +5,7 @@
 > The cached artefact is The Lost Cities `26.3-12.0.2` for NeoForge.
 
 This is a **clean-room Rust rewrite** of The Lost Cities for Horizon (Minecraft
-Java 26.3), pinned to SDK `0a875da91dbb0fdcb7ba8c42c11341aa229af51a` and
+Java 26.3), pinned to SDK `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be` and
 horizon-mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`. It is a first
 publication at version **0.1.0**; the city-generator slice shipped as **0.1.1**, the
 second multi-layer building part as **0.1.2**, the horizontal rail line as **0.1.3**,
@@ -18,7 +18,9 @@ seven-layer stone stair as **0.1.11**, the seven-layer large stone stair as
 six-layer city centre as **0.1.14**, the six-layer library part as **0.1.15**
 and the six-layer rail-dungeon part as **0.1.16**, the second six-layer
 rail-dungeon part as **0.1.17**, the six-layer rail end cap as **0.1.18**,
-and the six-layer vertical rail as **0.1.19**.
+the six-layer vertical rail as **0.1.19**, the six-layer water-filled vertical
+rail as **0.1.20**, the Rule 4/3/7 fix as **0.1.21**, and the six-layer
+water-filled horizontal rail as **0.1.22**.
 
 ## What this version implements
 
@@ -258,10 +260,33 @@ and the six-layer vertical rail as **0.1.19**.
   green but the launcher cannot fetch the pinned mod tools upstream.
   No new decoder form, SDK API or manifest key was needed.
 
-- **The other 189 parts, 38 buildings, 31 palettes, 15 multibuildings, the
+- **A twentieth, six-layer water-filled vertical rail** (0.1.20):
+  `parts/rails_vertical_water.json` (16x16, six slices, 480 non-space cells:
+  `+` 80, `y` 238, `~` 143, `k` 15, `g` 2, `m` 1, `T` 1, embedded
+  byte-identically from the jar, sha256 `7e2f949d…`) adds the one verbatim
+  `palettes/glass_full.json` entry `+` → `minecraft:glass` on a merged palette;
+  the shared rail palette is untouched. It is laid at y=242..247, between the
+  end cap and the vertical rail; its in-game leg was re-verified on pin
+  `11cd443` (85 glass blocks in the inclusive window).
+
+- **A twenty-first, six-layer water-filled horizontal rail** (0.1.22):
+  `parts/rails_horizontal_water.json` (16x16, six slices, 864 non-space cells:
+  `+` 144, `y` 334, `~` 336, `e` 45, `f` 3, `g` 2, embedded byte-identically
+  from the jar, sha256 `f7f9d9c2…`) reuses that merged glass palette verbatim
+  as an alias — no new id or palette entry, and the shared rail palette stays
+  untouched (a unit test pins both). It is laid at y=24..29, the free band
+  between the three-way split (y=18..23) and the rail bend (y=36..41); the
+  in-game assertion fill-replaces `minecraft:glass` there and requires exactly
+  **153** blocks (144 in-chunk `+` cells plus 9 from the inclusive 17x17
+  window's x=16 rim; no `+` sits at local z=0), with a read-back at (0,27,3),
+  the vanilla-noise Overworld as control and `RAILHORZWATER_SELFTEST=1`
+  inverting the count. No new decoder form, SDK API or manifest key was needed.
+
+- **The other 186 parts, 38 buildings, 31 palettes, 15 multibuildings, the
   spheres and the remaining rail-dungeon parts, and Java-assembled structures**
   — still `blocked(no-city-data-decoder)` / `blocked(no-structure-type-for-cities)`:
-  this port decodes exactly nineteen parts and the palette entries they use.
+  this port decodes exactly twenty-one parts (of 207 part files in the jar) and
+  the palette entries they use.
 - **Replacing vanilla terrain in the Overworld** — `blocked(level_reset:R11)`:
   the Java mod's mixins replace vanilla levels; the pin has no `levels_reset`
   surface and R11 refuses the manifest key. This port generates cities only in

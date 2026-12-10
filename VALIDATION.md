@@ -1,6 +1,48 @@
-# The Lost Cities — validation record (v0.1.21)
+# The Lost Cities — validation record (v0.1.22)
 
-## 0.1.21 — PR #1861 Rule 4/3/7 fix (current)
+## 0.1.22 — slice 23: water-filled horizontal rail, twenty-first part (current)
+
+Pin `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be` + mixins
+`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, game 26.3, `api = "0.2"`.
+
+| | |
+|---|---|
+| package | `ports/the_lost_cities/the_lost_cities.hmod` |
+| size | **55,188 B** |
+| SHA-256 | `5b69ef27b5b52679864a858e3d8e56575023f3008d57b5d1c734e63028e55e6d` |
+| version | 0.1.22 (manifest + Cargo.toml) |
+| entries | 16 (5 carried tags + 2 loot tables + 1 lang + manifest/Cargo/LICENSE/LICENSE-NOTICE/README/src/lib.rs/src/runtime.rs/uses.json) |
+| generated easybreakable table | **absent** (omitted in 0.1.21; still absent) |
+
+Rule 7 build proof (same launcher run, evidence in
+`ports/_shared/evidence/the_lost_cities/repin-11cd443/`):
+
+- launcher log (`launcher-build-032.log`): `Compiling the_lost_cities (1 of 1)`,
+  `native-11cd443-ead16fe24048 built and selected for its instance.`,
+  `native build nightly-2026-12-06-11cd443 on 11cd443: the_lost_cities 0.1.22`.
+- same-run `native-mods-032.json`: base `nightly-2026-12-06-11cd443`, horizon
+  `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`, horizon_mixins
+  `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, rust `1.99.1`, profile
+  `optimized`, target `client`, mods `[{id: the_lost_cities, version: 0.1.22,
+  sha256: fda2dee2…}]` (the launcher's source-tree hash; the staged archive
+  digest is the SHA-256 above).
+
+Gates (fresh on the delivered bytes): `cargo test --offline` **51 passed /
+0 failed**; clippy `-D warnings` clean; rustfmt clean;
+`tools/carry.py --check` OK (8 carried files, easybreakable path banned);
+`cargo horizon-mod check` → *0.1.22, 55,188 bytes, made for 11cd443*;
+`fits --build 11cd443…` → **`made for`**; `verify-sdk-package.py` → **1/1**.
+In game (`e2e-0.1.22-default.log`): default **PASS + EXIT:0** (all
+twenty-one parts; the new water-filled horizontal rail authored exactly
+**153** glass blocks at y=24..29, read-back at (0,27,3) `Test passed`,
+vanilla-noise control **0**); inverted leg
+(`e2e-0.1.22-horzwater-selftest.log`) **FAIL + EXIT:1** with
+`RAILHORZWATER_SELFTEST` in the gate tail. Red-first log:
+`rails-horizontal-water-test-red.log` (6× E0425, exit 101); census/band gate:
+`rails-horizontal-water-gate.log`. The record below this section is the
+historical v0.1.21 one.
+
+## 0.1.21 — PR #1861 Rule 4/3/7 fix (superseded by 0.1.22)
 
 Pin `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be` + mixins
 `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, game 26.3, `api = "0.2"`.

@@ -172,11 +172,21 @@ const RAILVERT_BASE_Y: i32 = 248;
 /// both a new block id and a disjoint height band.
 const RAILVERTWATER_BASE_Y: i32 = 242;
 
+/// The twenty-first part — the water-filled sibling of the horizontal rail
+/// line — is laid at y=24..29, the free six-layer band between the three-way
+/// split (y=18..23, above the descent's y=4..21) and the rail bend
+/// (y=36..41). Its `+` char resolves through the merged glass palette to
+/// `minecraft:glass`, the same id the vertical-water part writes at
+/// y=242..247, so the in-game assertion is a count in a disjoint height
+/// band: 144 in-chunk `+` cells here, plus the nine local-x=0 cells the
+/// inclusive 17x17 fill window picks up at world x=16 (none at local z=0).
+const RAILHORZWATER_BASE_Y: i32 = 24;
+
 #[derive(Default)]
 struct Mod;
 
-/// The stateless city generator: the eleven decoded parts plus process-stable
-/// block keys, requested once at registration. Two worldgen workers may fill
+/// The stateless city generator: the twenty-one decoded parts plus
+/// process-stable block keys, requested once at registration. Two worldgen workers may fill
 /// neighbouring chunks at once, so nothing here is mutable.
 struct CityGenerator {
     street: Vec<runtime::Placement>,
@@ -199,6 +209,7 @@ struct CityGenerator {
     rail_end: Vec<runtime::Placement>,
     rail_vertical: Vec<runtime::Placement>,
     rail_vertical_water: Vec<runtime::Placement>,
+    rail_horizontal_water: Vec<runtime::Placement>,
     keys: HashMap<String, BlockKey>,
 }
 
@@ -260,6 +271,7 @@ impl ChunkGenerator for CityGenerator {
         self.write_part(chunk, &self.rail_end, RAILEND_BASE_Y);
         self.write_part(chunk, &self.rail_vertical, RAILVERT_BASE_Y);
         self.write_part(chunk, &self.rail_vertical_water, RAILVERTWATER_BASE_Y);
+        self.write_part(chunk, &self.rail_horizontal_water, RAILHORZWATER_BASE_Y);
     }
 
     fn vanilla_stages(&self) -> VanillaStages {
@@ -474,6 +486,18 @@ impl Hooks for Mod {
             &variants,
         )
         .expect("the embedded vertical-water part and merged rail palette decode");
+        // The twenty-first part is the six-layer water-filled horizontal rail.
+        // Five of its six chars are already carried verbatim in
+        // `RAILS_PALETTE_JSON`; the `+` char reuses slice 21's merged palette
+        // verbatim (the alias carries the one `minecraft:glass` entry), so no
+        // shared palette changes. It is laid at y=24..29, between the split
+        // (y=18..23) and the bend (y=36..41).
+        let rail_horizontal_water = runtime::decode_city_with_variants(
+            runtime::RAILS_HORIZONTAL_WATER_PART_JSON,
+            runtime::RAILS_HORIZONTAL_WATER_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded horizontal-water part and merged rail palette decode");
 
         // Request each distinct block id once. The registrar checks it against
         // the game's registry at load; an unknown id refuses the mod by name.
@@ -498,6 +522,7 @@ impl Hooks for Mod {
             .chain(rail_end.iter())
             .chain(rail_vertical.iter())
             .chain(rail_vertical_water.iter())
+            .chain(rail_horizontal_water.iter())
             .map(|p| p.block.clone())
             .collect();
         blocks.sort();
@@ -532,6 +557,7 @@ impl Hooks for Mod {
                 rail_end,
                 rail_vertical,
                 rail_vertical_water,
+                rail_horizontal_water,
                 keys,
             },
         );

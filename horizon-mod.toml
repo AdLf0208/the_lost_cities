@@ -1,9 +1,9 @@
 id = "the_lost_cities"
 name = "The Lost Cities"
-version = "0.1.21"
+version = "0.1.22"
 description = """Generate cities all over the world. This slice registers the lostcities:lostcity
 dimension from the jar's dimension_type values with a deterministic city chunk generator:
-eighteen jar parts are decoded by a clean-room Rust decoder and laid at eighteen heights — the street
+twenty-one jar parts are decoded by a clean-room Rust decoder and laid at their own heights — the street
 (parts/street_straight.json) at y=90, a six-layer building (parts/building1_1.json) at y=72 whose
 # char resolves through a jar variant file, the six-layer horizontal rail line
 (parts/rails_horizontal.json) at y=54 whose e/f chars come verbatim from palettes/rails.json,
@@ -48,9 +48,16 @@ in a disjoint height band. A nineteenth, six-layer vertical rail
 (parts/rails_vertical.json) reuses the same verbatim rail palette at y=248..253;
 its 15 k cells write minecraft:rail[shape=north_south], the same id the lower
 rail bend writes, so its assertion is a count in a disjoint height band.
-Block tags, chest loot tables and the language file are carried as before.
-The other 189 parts and Java-assembled structures remain blocked: the pin has no
-configured-feature registrar and R11 refuses a level reset."""
+A twentieth, six-layer water-filled vertical rail (parts/rails_vertical_water.json)
+at y=242..247 writes the same minecraft:glass id through the merged rail palette
+plus the jar's palettes/glass_full.json + entry. A twenty-first, six-layer
+water-filled horizontal rail (parts/rails_horizontal_water.json) at y=24..29
+reuses that merged glass palette verbatim; its 144 + cells write
+minecraft:glass, the same id the vertical-water part writes, so its assertion
+is a count in a disjoint height band. Block tags, chest loot tables and the
+language file are carried as before. The other 186 parts (207 part files in
+the jar, 21 decoded) and Java-assembled structures remain blocked: the pin has
+no configured-feature registrar and R11 refuses a level reset."""
 authors = ["McJty (upstream, MIT)", "AdLf0208 (port)"]
 api = "0.2"
 side = "both"

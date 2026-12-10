@@ -2769,6 +2769,141 @@ pub const RAILS_VERTICAL_WATER_PART_JSON: &str = r#"{
 /// untouched so the eighteen earlier rail parts cannot change; this merged constant
 /// is what the vertical-water part decodes against.
 pub const RAILS_VERTICAL_WATER_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"k\",\"block\": \"minecraft:rail[shape=north_south]\"},{\"char\": \"e\",\"block\": \"minecraft:rail[shape=east_west]\"},{\"char\": \"j\",\"block\": \"minecraft:rail[shape=ascending_east]\"},{\"char\": \"q\",\"block\": \"minecraft:rail[shape=south_east]\"},{\"char\": \"s\",\"block\": \"minecraft:rail[shape=south_west]\"},{\"char\": \"r\",\"block\": \"minecraft:rail[shape=north_west]\"},{\"char\": \"n\",\"block\": \"minecraft:rail[shape=north_east]\"},{\"char\": \"m\",\"block\": \"minecraft:powered_rail[powered=true,shape=north_south]\"},{\"char\": \"E\",\"block\": \"minecraft:powered_rail[powered=true,shape=ascending_south]\"},{\"char\": \"H\",\"block\": \"minecraft:powered_rail[powered=true,shape=ascending_north]\"},{\"char\": \"f\",\"block\": \"minecraft:powered_rail[powered=true,shape=east_west]\"},{\"char\": \"i\",\"block\": \"minecraft:powered_rail[powered=true,shape=ascending_east]\"},{\"char\": \"y\",\"variant\": \"stonebrick\",\"damaged\": \"minecraft:iron_bars\"},{\"char\": \"T\",\"block\": \"minecraft:wall_torch[facing=north]\",\"torch\": true},{\"char\": \"g\",\"block\": \"minecraft:redstone_torch[lit=true]\"},{\"char\": \"~\",\"block\": \"minecraft:structure_void\"},{\"char\": \" \",\"block\": \"minecraft:air\"},{\"char\": \"+\",\"block\": \"minecraft:glass\"}]}";
+/// The water-filled sibling of the horizontal rail line:
+/// `parts/rails_horizontal_water.json` in the cached jar (2,643 B, sha256
+/// `f7f9d9c23a4384f26905a6b1c14ff7c8a2051ef0fd99f041059c3564f4c17278`): 16x16,
+/// six slices, `refpalette: "rails"`, 864 non-space cells with the byte census
+/// `+` 144 / `y` 334 / `~` 336 / `e` 45 / `f` 3 / `g` 2. Five of the six chars
+/// are already carried verbatim by `RAILS_PALETTE_JSON`; the `+` char is the
+/// one verbatim `palettes/glass_full.json` entry (`minecraft:glass`) that the
+/// merged `RAILS_VERTICAL_WATER_PALETTE_JSON` appends, so this part reuses
+/// that merged palette verbatim (see the alias below) and the shared rail
+/// palette stays untouched. It is a raw string literal: no row contains the
+/// `"#` sequence that would close `r#"..."#`.
+pub const RAILS_HORIZONTAL_WATER_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "rails",
+  "slices": [
+    [
+      "                ",
+      "                ",
+      "                ",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "                ",
+      "                ",
+      "                ",
+      "                "
+    ],
+    [
+      "                ",
+      "                ",
+      "                ",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "eeeeeeefeeeeeeee",
+      "yyyyyyygyyyyyyyy",
+      "eeeeeeefeeeeeeee",
+      "yyyyyyygyyyyyyyy",
+      "eeeeeeefeeeeeeee",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "                ",
+      "                ",
+      "                ",
+      "                "
+    ],
+    [
+      "                ",
+      "                ",
+      "                ",
+      "yyyyyyyyyyyyyyyy",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "yyyyyyyyyyyyyyyy",
+      "                ",
+      "                ",
+      "                ",
+      "                "
+    ],
+    [
+      "                ",
+      "                ",
+      "                ",
+      "++++++++++++++++",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "++++++++++++++++",
+      "                ",
+      "                ",
+      "                ",
+      "                "
+    ],
+    [
+      "                ",
+      "                ",
+      "                ",
+      "++++++++++++++++",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "~~~~~~~~~~~~~~~~",
+      "++++++++++++++++",
+      "                ",
+      "                ",
+      "                ",
+      "                "
+    ],
+    [
+      "                ",
+      "                ",
+      "                ",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "++++++++++++++++",
+      "++++++++++++++++",
+      "++++++++++++++++",
+      "++++++++++++++++",
+      "++++++++++++++++",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "                ",
+      "                ",
+      "                ",
+      "                "
+    ]
+  ]
+}"#;
+
+/// The merged palette this part decodes against: slice 21's
+/// `RAILS_VERTICAL_WATER_PALETTE_JSON` reused verbatim (the seventeen rail
+/// entries byte-identically, plus the one `+` -> `minecraft:glass` entry).
+/// Aliasing it, rather than folding `+` into the shared rail palette, keeps
+/// the eighteen earlier rail parts byte-unchanged; a unit test pins that the
+/// shared palette still has no `+` entry and that this part refuses to
+/// decode against it.
+pub const RAILS_HORIZONTAL_WATER_PALETTE_JSON: &str = RAILS_VERTICAL_WATER_PALETTE_JSON;
 
 #[cfg(test)]
 mod tests {
@@ -5220,6 +5355,216 @@ mod rails_vertical_water_tests {
             plus.1.get("block").and_then(Json::as_str),
             Some("minecraft:glass"),
             "the + entry is the jar's verbatim minecraft:glass"
+        );
+    }
+}
+
+#[cfg(test)]
+mod rails_horizontal_water_tests {
+    use super::*;
+
+    /// The water-filled sibling of the horizontal rail line:
+    /// `parts/rails_horizontal_water.json` (2,643 B, sha256 `f7f9d9c2…`),
+    /// `xsize: 16`, `zsize: 16`, `refpalette: "rails"`, six slices, 864
+    /// non-space cells. The census is read from the jar bytes, not guessed:
+    /// the brief's 480-cell figure is the vertical-water part's count.
+    #[test]
+    fn embedded_rails_horizontal_water_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(RAILS_HORIZONTAL_WATER_PART_JSON)
+                .expect("jar rails_horizontal_water part parses"),
+        )
+        .expect("jar rails_horizontal_water part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 864, "the part has 864 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('+'), 144, "144 glass cells");
+        assert_eq!(census('y'), 334, "334 stonebrick-variant cells");
+        assert_eq!(census('~'), 336, "336 structure-void cells");
+        assert_eq!(census('e'), 45, "45 east-west rail cells");
+        assert_eq!(census('f'), 3, "3 powered east-west rail cells");
+        assert_eq!(census('g'), 2, "two redstone-torch cells");
+
+        // Rim arithmetic behind the in-game 153: nine `+` cells at local
+        // x=0 (picked up at world x=16 from chunk (1,0)) and none at
+        // local z=0 (so no z=16 rim).
+        let glass: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == '+')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(glass.len(), 144, "144 + cells collected");
+        assert_eq!(
+            glass.iter().filter(|(dx, _, _)| *dx == 0).count(),
+            9,
+            "9 + cells at local x=0 give the x=16 rim"
+        );
+        assert_eq!(
+            glass.iter().filter(|(_, _, dz)| *dz == 0).count(),
+            0,
+            "no + cell at local z=0, so no z=16 rim"
+        );
+        assert_eq!(glass[0], (0, 3, 3), "the first + cell is at (0,3,3)");
+    }
+
+    /// Every `+` cell resolves through the merged glass palette to
+    /// `minecraft:glass`; the rail chars keep their verbatim rail ids.
+    #[test]
+    fn rails_horizontal_water_plus_resolves_to_144_glass_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements = decode_city_with_variants(
+            RAILS_HORIZONTAL_WATER_PART_JSON,
+            RAILS_HORIZONTAL_WATER_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded jar horizontal-water part and merged palette decode");
+
+        let glass: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:glass")
+            .collect();
+        assert_eq!(glass.len(), 144, "the 144 + cells resolve to glass");
+        for (dy, dz) in [
+            (3, 3),
+            (3, 11),
+            (4, 3),
+            (4, 11),
+            (5, 5),
+            (5, 6),
+            (5, 7),
+            (5, 8),
+            (5, 9),
+        ] {
+            let n = glass.iter().filter(|p| p.dy == dy && p.dz == dz).count();
+            assert_eq!(
+                n, 16,
+                "the + cells at (dy={dy},dz={dz}) span all 16 x values"
+            );
+        }
+        for p in &glass {
+            assert!(p.properties.is_empty(), "glass carries no state properties");
+            assert!(
+                matches!(p.dy, 3..=5),
+                "no + cell sits outside dy=3..5: ({},{},{})",
+                p.dx,
+                p.dy,
+                p.dz
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(
+            count("minecraft:rail"),
+            45,
+            "the 45 e cells resolve to east-west rails"
+        );
+        assert_eq!(
+            count("minecraft:powered_rail"),
+            3,
+            "the 3 f cells resolve to powered east-west rails"
+        );
+        assert_eq!(
+            count("minecraft:structure_void"),
+            336,
+            "336 ~ cells resolve to structure void"
+        );
+        assert_eq!(
+            count("minecraft:redstone_torch"),
+            2,
+            "two g cells resolve to redstone torches"
+        );
+        assert_eq!(placements.len(), 864, "every non-space cell is a placement");
+
+        // Differential: the vertical-water part writes 80 glass cells with
+        // the same merged `+` entry, at its own band; this part writes 144.
+        let vertical = decode_city_with_variants(
+            RAILS_VERTICAL_WATER_PART_JSON,
+            RAILS_VERTICAL_WATER_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded jar vertical-water part decodes");
+        assert_eq!(
+            vertical
+                .iter()
+                .filter(|p| p.block == "minecraft:glass")
+                .count(),
+            80,
+            "the vertical-water part writes eighty glass blocks"
+        );
+    }
+
+    /// The horizontal-water palette is the slice-21 merged palette reused
+    /// verbatim: the shared rail palette itself has no `+` entry and must
+    /// stay untouched, so this part cannot decode against it.
+    #[test]
+    fn rails_horizontal_water_palette_reuses_the_merged_glass_entry() {
+        assert_eq!(
+            RAILS_HORIZONTAL_WATER_PALETTE_JSON, RAILS_VERTICAL_WATER_PALETTE_JSON,
+            "the horizontal-water palette reuses the merged vertical-water palette verbatim"
+        );
+        let entries = |json: &str| -> Vec<(char, Json)> {
+            let v = parse_json(json).expect("the palette parses");
+            v.get("palette")
+                .and_then(Json::as_arr)
+                .expect("a palette array")
+                .iter()
+                .map(|e| {
+                    let ch = e
+                        .get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        .expect("a char field");
+                    (ch, e.clone())
+                })
+                .collect()
+        };
+        let base = entries(RAILS_PALETTE_JSON);
+        let all = entries(RAILS_HORIZONTAL_WATER_PALETTE_JSON);
+        assert!(
+            !base.iter().any(|(c, _)| *c == '+'),
+            "the shared rail palette has no + entry (that is why the merged one exists)"
+        );
+        assert_eq!(
+            all.len(),
+            base.len() + 1,
+            "the merged palette is the rail palette plus exactly one entry"
+        );
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        assert!(
+            decode_city_with_variants(
+                RAILS_HORIZONTAL_WATER_PART_JSON,
+                RAILS_PALETTE_JSON,
+                &variants,
+            )
+            .is_err(),
+            "the part refuses to decode against the shared rail palette without +"
         );
     }
 }

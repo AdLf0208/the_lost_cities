@@ -1,4 +1,4 @@
-# The Lost Cities — port notes (slices 1–20)
+# The Lost Cities — port notes (slices 1–23)
 
 Skills: superpowers/using-superpowers, brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
 
@@ -12,10 +12,10 @@ carry the jar's data/assets that the pin can decode, plus pure registrar glue fo
 families the SDK exposes; no Java translation, no decompilation. The precedent for an
 honest data worldgen port at this pin is `ports/tectonic/` (first slice 2026-11-24).
 
-**Pin:** Horizon `0a875da91dbb0fdcb7ba8c42c11341aa229af51a` + horizon-mixins
-`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, `api = "0.2"`, game 26.3, package format 6.
-Do not repin mid-wave: ten other agents build against `0a875da`, and the additive
-nightly `f1bb66f353cf…` adds `levels_reset` while R11 refuses the manifest key.
+**Pin:** Horizon `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be` + horizon-mixins
+`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, `api = "0.2"`, game 26.3, package format 6
+(re-cut from `0a875da` in slice 21, version 0.1.20; the `0a875da` pin's assets now
+answer 404, so nothing at that pin can be rebuilt).
 
 **Licence: MIT (rank 0).** The jar's `META-INF/neoforge.mods.toml` says
 `license="MIT License https://github.com/McJtyMods/LostCities/blob/1.21_neo/LICENSE"`
@@ -1561,6 +1561,122 @@ Logs: `evidence/the_lost_cities/repin-11cd443/e2e-0.1.21-{default,easybreakable-
 
 Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
 
+## Slice 23 — the twenty-first part, water-filled horizontal rail (0.1.22)
+
+### The part as read from the cached jar (source first)
+
+Read verbatim from `ports/_shared/licence-cache/the-lost-cities.jar`
+(1,414,750 B, sha `666cd25d4915a2204693968d0052bbd78ea2e8df98c3537bad3943c078164bfd`,
+verified before any edit — `evidence/the_lost_cities/rails-horizontal-water-gate.log`):
+`data/lostcities/lostcities/parts/rails_horizontal_water.json`, **2,643 B**, sha256
+`f7f9d9c23a4384f26905a6b1c14ff7c8a2051ef0fd99f041059c3564f4c17278`. It is `xsize: 16`,
+`zsize: 16`, `refpalette: "rails"`, **6 slices**, every row 16 chars.
+
+**Correction record (the artefact wins):** the dispatch brief said 480 cells and
+the previous `## Next slice` said 998 non-space cells; both are wrong. The measured
+non-space census is **864** = `+` 144 + `y` 334 + `~` 336 + `e` 45 + `f` 3 + `g` 2
+(the 480 is the vertical-water part's count, carried into the brief by mistake).
+All 144 `+` cells sit at (dy=3, dz=3/11), (dy=4, dz=3/11) and (dy=5, dz=5..9),
+x=0..15 — 16 per (dy,dz) group; the first is at (0,3,3), nine sit at local x=0 and
+none at local z=0 (byte-derived, and pinned by the new unit tests). Embedded
+byte-identically in `runtime::RAILS_HORIZONTAL_WATER_PART_JSON` — verified by sha256
+in the source after the fmt fixes and again **inside the packed archive**. It is a
+raw string literal: no row contains the `"#` sequence that would close `r#"..."#`.
+
+Five of the six chars (`y`/`~`/`e`/`f`/`g`) are already declared verbatim in the
+carried `runtime::RAILS_PALETTE_JSON`; the `+` char is absent from it and is the
+jar's `palettes/glass_full.json` entry `{"char": "+", "block": "minecraft:glass"}`
+that slice 21 merged onto the rail palette. This slice reuses that merged palette
+verbatim as `runtime::RAILS_HORIZONTAL_WATER_PALETTE_JSON` (an alias of
+`RAILS_VERTICAL_WATER_PALETTE_JSON`, the slice-17 precedent), so **no new id or
+palette entry is introduced and the shared rail palette is untouched** — a unit
+test pins the alias equality, the shared palette's lack of `+`, and that the part
+refuses to decode against the shared palette.
+
+**Band gate (before coding, in the gate log above):** y=24..29 is free — above the
+three-way split's y=18..23 (and the descent's y=4..21) and below the rail bend's
+y=36..41; no other decoded part's span covers it. `lib.rs` lays the part at
+y=24 (`RAILHORZWATER_BASE_Y`) and unions its block ids into the same one-time
+`block_key` request. No new decoder form, SDK API or manifest key: `variant`,
+`frompalette`, weighted `blocks` and generic multi-layer bounds already exist.
+
+### Red verbatim
+
+`evidence/the_lost_cities/rails-horizontal-water-test-red.log`, before the part
+existed: six `error[E0425]: cannot find value` —
+`RAILS_HORIZONTAL_WATER_PART_JSON` (x3, with the *similarly named constant
+`RAILS_HORIZONTAL_END_PART_JSON`* hint) and `RAILS_HORIZONTAL_WATER_PALETTE_JSON`
+(x3, with the `RAILS_VERTICAL_WATER_PALETTE_JSON` hint) —
+`error: could not compile 'the_lost_cities' (lib test) due to 6 previous errors`,
+build-slot exit **101**. The three new tests then passed green: **51 passed /
+0 failed** (up from 48), including
+`rails_horizontal_water_tests::rails_horizontal_water_plus_resolves_to_144_glass_blocks`,
+which pins the artefact's 144 glass cells at their exact (dy,dz) groups, the
+864-cell census, the 45 `e` / 3 `f` / 2 `g` / 336 `~` counts, and the differential
+that the vertical-water part writes 80 glass cells with the same merged entry.
+
+### Both gate lines on the delivered 0.1.22 sha
+
+```
+$ cargo horizon-mod check ports/the_lost_cities/the_lost_cities.hmod
+the_lost_cities 0.1.22 (native-mod, format native-1/11cd4438f756aa5ed1fb90802dfde0cf7a9e38be/e59da9094f0c2fdda6c627fe9eff22dec6a906f0, for 26.3)
+  55188 bytes, SHA-256 5b69ef27b5b52679864a858e3d8e56575023f3008d57b5d1c734e63028e55e6d, unsigned
+
+$ cargo horizon-mod fits ports/the_lost_cities/the_lost_cities.hmod --build 11cd443
+The Lost Cities:
+11cd443  made for
+```
+
+Delivered `the_lost_cities.hmod` **55,188 B**, SHA-256
+`5b69ef27b5b52679864a858e3d8e56575023f3008d57b5d1c734e63028e55e6d`, 16 entries.
+`cargo test --offline` → **51 passed / 0 failed**; clippy `-D warnings` clean;
+rustfmt clean; `tools/carry.py --check` OK (8 carried files);
+`verify-sdk-package.py the_lost_cities` → **1/1**. Both runs used
+`HORIZON_SDK_BASE=ports/_shared/sdk/11cd443/channel`. No local type or variant
+named `Block`/`Item` was introduced (the `fits` false-fail trap).
+
+### Harness note
+
+`BUILD_LOCAL=1` was set for the package build, the check/fits step and the
+launcher build only (the remote runner has no signed SDK for those steps, as in
+slice 22); the test/clippy/fmt steps forwarded to the remote runner with no
+`BUILD_LOCAL`. The launcher build (`launcher-build-032.log`) printed
+`native-11cd443-ead16fe24048 built and selected for its instance` and
+`native build nightly-2026-12-06-11cd443 on 11cd443: the_lost_cities 0.1.22`;
+its same-run `native-mods-032.json` names horizon `11cd4438…`, mixins
+`e59da909…`, rust `1.99.1`, profile `optimized`, target `client`, mod
+`the_lost_cities` `0.1.22` (launcher source sha256 `fda2dee2…`). The exported
+tree was checked fresh before the leg (`RAILHORZWATER` present in its
+`src/lib.rs` — the slice-21 stale-export trap does not recur).
+
+### In-game `ctl` transcript — the new leg (0.1.22)
+
+```
+ctl command "execute in lostcities:lostcity run execute if block 0 27 3 minecraft:glass"
+   -> {"chat":["Test passed"],"ok":true}                       # first + cell, dy=3 -> y=27
+ctl command "execute in lostcities:lostcity run fill 0 24 0 16 29 16 minecraft:air replace minecraft:glass"
+   -> {"chat":["Successfully filled 153 block(s)"],"ok":true}   # 144 in-chunk + 9 x=16 rim
+ctl command "fill 0 24 0 16 29 16 minecraft:air replace minecraft:glass"
+   -> {"chat":["No blocks were filled"],"ok":true}             # vanilla-noise control = 0
+RAILHORZWATER_SELFTEST=1
+   -> FAIL: RAILHORZWATER_SELFTEST: the part authored 153 glass block(s); the inverted
+      assertion expected 0
+   -> EXIT:1
+PASS: the lostcity dimension answered, all twenty-one decoded parts authored their own
+      blocks in it (...) EXIT:0
+```
+
+The **153** is byte-derived and was verified by simulating the inclusive 17x17
+window over the part bytes before coding (gate log): 144 in-chunk `+` cells plus
+the nine local-x=0 cells picked up at world x=16 from chunk (1,0); no `+` sits at
+local z=0, so there is no z=16 rim. All twenty earlier legs were re-run against
+0.1.22 in the same default leg and stayed green;
+`check-e2e-logs.py the_lost_cities --strict` → `logs=8 ok=8` (the 0.1.22 default
+and inverted legs are the two new logs in `evidence/the_lost_cities/repin-11cd443/`),
+and `the_lost_cities-e2e --strict` → `logs=28 ok=28`.
+
+Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
+
 ## Gaps / blocked symbols (measured, not guessed)
 
 - **`configured-feature-not-registered`** — the two carried `worldgen/feature/*.json`
@@ -1594,11 +1710,13 @@ Skills: superpowers/using-superpowers, writing-plans, test-driven-development, s
   `data/lostcities/lostcities/*.json` files (private
   `parts`/`buildings`/`palettes`/`multibuildings`/… schema; the pin's
   `mod_content.rs` worldgen bundle names only vanilla kinds), the port writes a
-  clean-room decoder and decodes **nineteen parts** (`street_straight`,
+  clean-room decoder and decodes **twenty-one parts** (`street_straight`,
   `building1_1`, `rails_horizontal`, `rails_bend`, `rails_3split`, `rails_down2`, `rails_down1`, `building1_2`, `center00_1`,
   `shopping_open01_1`, `stairsnormal`, `stairsbig`, `building1_3`, `center00_2`,
   `library10_2`, `rail_dungeon1`, `rail_dungeon2`, `rails_horizontal_end`,
-  `rails_vertical`) plus their palette/variant entries. The **other 189 parts**, 38 buildings,
+  `rails_vertical`, `rails_vertical_water`, `rails_horizontal_water`) plus their
+  palette/variant entries. The jar holds **207** part JSON files, so the **other
+  186 parts**, 38 buildings,
   31 palettes, 15 multibuildings, 12 variants, 6 scattered and all
   `citystyles`/`styles`/`worldstyles` are still blocked — no decoder was written
   for them.
@@ -1608,7 +1726,7 @@ Skills: superpowers/using-superpowers, writing-plans, test-driven-development, s
   be an invented structure, so none is registered.
 - **Not in the artefact:** no item, block, model, recipe, advancement, biome or
   structure files (census above).
-- **Deferred:** the remaining 189 parts, the spheres and the other rail-dungeon
+- **Deferred:** the remaining 186 parts, the spheres and the other rail-dungeon
   parts, the config GUI/18 GUI textures, the editor/commands/network classes.
 
 ## Upstream defects fixed
@@ -1637,7 +1755,7 @@ Skills: superpowers/using-superpowers, writing-plans, test-driven-development, s
 | language file (`en_us.json`) | carried | verbatim, data contract; no in-game text assertion (the key is a generator name, not surfaced by the pin) |
 | custom features (2) + biome modifiers (2) | `blocked(configured-feature-not-registered)` | 0 API matches for a feature/placement registrar; not packed |
 | vanilla terrain replacement / city mixins | `blocked(level_reset:R11)` | `surface.json` 0 matches; R11 refuses the manifest key; only the mod's own level is generated, not vanilla's |
-| 322 internal generator JSON files | 20 parts decoded / 188 `blocked(no-city-data-decoder)` | clean-room decoder for `street_straight`, the six-layer `building1_1`, the six-layer `rails_horizontal`, the six-layer `rails_bend`, the six-layer `rails_3split`, the eighteen-layer `rails_down2`, the twelve-layer `rails_down1`, the six-layer `building1_2`, the six-layer `center00_1`, the six-layer `shopping_open01_1`, the seven-layer 6x11 `stairsnormal`, the seven-layer 6x12 `stairsbig`, the six-layer `building1_3`, the six-layer `center00_2`, the six-layer `library10_2`, the six-layer `rail_dungeon1`, the six-layer `rail_dungeon2`, the six-layer `rails_horizontal_end`, the six-layer `rails_vertical` and the six-layer `rails_vertical_water`, with `variant`/`frompalette`/weighted/multi-layer support; the other 188 parts and all buildings/palettes/multibuildings have no decoder; not packed |
+| 322 internal generator JSON files | 21 parts decoded / 186 `blocked(no-city-data-decoder)` | clean-room decoder for `street_straight`, the six-layer `building1_1`, the six-layer `rails_horizontal`, the six-layer `rails_bend`, the six-layer `rails_3split`, the eighteen-layer `rails_down2`, the twelve-layer `rails_down1`, the six-layer `building1_2`, the six-layer `center00_1`, the six-layer `shopping_open01_1`, the seven-layer 6x11 `stairsnormal`, the seven-layer 6x12 `stairsbig`, the six-layer `building1_3`, the six-layer `center00_2`, the six-layer `library10_2`, the six-layer `rail_dungeon1`, the six-layer `rail_dungeon2`, the six-layer `rails_horizontal_end`, the six-layer `rails_vertical`, the six-layer `rails_vertical_water` and the six-layer `rails_horizontal_water`, with `variant`/`frompalette`/weighted/multi-layer support (207 part JSON files in the jar); the other 186 parts and all buildings/palettes/multibuildings have no decoder; not packed |
 | horizontal rail line (`parts/rails_horizontal.json` + `palettes/rails.json`) | **tested** | 45 east-west rails + 3 powered rails decoded from the artefact's ids; laid at y=54; in-game fill-replace of `minecraft:rail` at y=50..64 → **48 blocks**, vanilla-noise Overworld → **0**, `RAILS_SELFTEST=1` → `EXIT:1` |
 | rail bend (`parts/rails_bend.json` + `palettes/rails.json`) | **tested** | 9 north_south + 2 powered north_south + 1 north_west + 1 south_west + 14 east_west + 2 powered east_west rails decoded from the artefact's ids; laid at y=36; in-game fill-replace of `minecraft:rail[shape=north_south]` at y=30..44 → **10 blocks** (9 in-chunk + 1 from the inclusive 17×17 window), vanilla-noise Overworld → **0**, `BEND_SELFTEST=1` → `EXIT:1` |
 | three-way rail split (`parts/rails_3split.json` + `palettes/rails.json`) | **tested** | 1 north_east + 1 south_east + 9 north_south + 2 powered north_south + 26 east_west + 4 powered east_west rails decoded from the artefact's ids (byte-identical part, sha `b0c8bd61…`); laid at y=18; in-game fill-replace of `minecraft:rail[shape=north_east]` at y=12..26 → **1 block**, vanilla-noise Overworld → **0**, `SPLIT_SELFTEST=1` → `EXIT:1` |
@@ -1656,6 +1774,7 @@ Skills: superpowers/using-superpowers, writing-plans, test-driven-development, s
 | six-layer rail end cap (`parts/rails_horizontal_end.json` + the same verbatim rail palette) | **tested** | 33 `e` `minecraft:rail[shape=east_west]` + 3 `f` powered east-west rails + 2 `g` redstone torches + 1 `T` wall torch + 314 `~` structure_void + 589 stonebrick-variant cells decoded from the artefact's ids (2,643-byte part, sha `6e302fa0…`, byte-identical raw literal with `refpalette: rails`; all six chars are already carried by `RAILS_PALETTE_JSON`, so **no new id or palette entry**); laid at y=236..241, the disjoint band above rail_dungeon2's y=224..229; in-game fill-replace of `minecraft:rail` at y=236..241 → **36 blocks** (33 in-chunk + 3 from the inclusive 17×17 window's x=16 rim, calibrated against the lower line's 48 = 45 + 3), vanilla-noise Overworld → **0**, property-exact read-back at (0,237,5) → `Test passed`, `RAILEND_SELFTEST=1` → `EXIT:1` |
 | six-layer vertical rail (`parts/rails_vertical.json` + the same verbatim rail palette) | **tested** | 15 `k` `minecraft:rail[shape=north_south]` + 1 `m` powered north_south + 2 `g` redstone torches + 1 `T` wall torch + 143 `~` structure_void + 318 stonebrick-variant cells decoded from the artefact's ids (2,643-byte part, sha `2390fcb9…`, byte-identical raw literal with `refpalette: rails`; all six chars already carried by `RAILS_PALETTE_JSON`, so **no new id or palette entry**); laid at y=248..253; **re-verified in game on pin 11cd443** — in-game fill-replace of `minecraft:rail[shape=north_south]` at y=248..253 → **16 blocks** (15 in-chunk `k` cells + 1 z=16 rim from chunk (0,1), every `k` cell at local x=8), vanilla-noise Overworld → **0**, property-exact read-back at (8,249,0) → `Test passed`, `RAILVERT_SELFTEST=1` → `EXIT:1` |
 | six-layer water-filled vertical rail (`parts/rails_vertical_water.json` + merged palette) | **tested** | 80 `+` `minecraft:glass` + 15 `k` north_south rails + 1 `m` powered north_south + 2 `g` redstone torches + 1 `T` wall torch + 143 `~` structure_void + 238 stonebrick-variant cells decoded from the artefact's ids (2,643-byte part, sha `7e2f949d…`, byte-identical raw literal with `refpalette: rails`; the one new `+` entry copied verbatim from the jar's `palettes/glass_full.json`, with a unit test proving the rail palette itself is untouched); laid at y=242..247, disjoint from the end cap's 236..241 and the vertical rail's 248..253; in-game fill-replace of `minecraft:glass` at y=242..247 → **85 blocks** (80 in-chunk `+` cells + 5 z=16 rim cells from chunk (0,1); the cell columns are local x=6/8/10, so no x=16 rim), vanilla-noise Overworld → **0**, property-exact read-back at (6,245,0) → `Test passed`, `RAILVERTWATER_SELFTEST=1` → `FAIL` + `EXIT:1` |
+| six-layer water-filled horizontal rail (`parts/rails_horizontal_water.json` + the same merged glass palette) | **tested** | 144 `+` `minecraft:glass` + 45 `e` east_west rails + 3 `f` powered east_west rails + 2 `g` redstone torches + 336 `~` structure_void + 334 stonebrick-variant cells (864 non-space) decoded from the artefact's ids (2,643-byte part, sha `f7f9d9c2…`, byte-identical raw literal with `refpalette: rails`; five chars already carried by `RAILS_PALETTE_JSON` and `+` reused verbatim via the slice-21 merged palette alias, so **no new id or palette entry** and the shared rail palette is untouched, pinned by unit tests); laid at y=24..29, the free band between the split (18..23) and the bend (36..41); in-game fill-replace of `minecraft:glass` at y=24..29 → **153 blocks** (144 in-chunk `+` cells + 9 x=16 rim cells from chunk (1,0); no `+` at local z=0, so no z=16 rim — byte-simulated before coding), vanilla-noise Overworld → **0**, read-back at (0,27,3) → `Test passed`, `RAILHORZWATER_SELFTEST=1` → `FAIL` + `EXIT:1` |
 | structure types assembled in Java | `blocked(no-structure-type-for-cities)` | no carried structure JSON for a jigsaw; none invented |
 | 5 legacy `.lang` files, 18 GUI textures, Java classes, editor/commands/GUI | not ported (out of tier) | no carried art; no equivalent hook or screen at this pin |
 | items/blocks/models/recipes/advancements/biomes | not in artefact | census above |
@@ -1899,39 +2018,46 @@ the 0.1.2 logs are retired to `retired-0.1.2/`.
 
 ## Next slice
 
-**Family:** decode `parts/rails_horizontal_water.json`, the water-filled
-sibling of the horizontal rail line. Measured from the cached jar before this
-proposal (jar sha `666cd25d…`): **2,643 B**, sha256
-`f7f9d9c23a4384f26905a6b1c14ff7c8a2051ef0fd99f041059c3564f4c17278`;
-`xsize: 16`, `zsize: 16`, `refpalette: "rails"`, **6 slices**, 998 non-space
-cells. Exact census: `~` 336, `y` 334, `+` 144, `e` 45, `f` 3, `g` 2. All six
-chars are already carried: `y`/`~`/`e`/`f`/`g` by `RAILS_PALETTE_JSON` and `+`
-by the merged `RAILS_VERTICAL_WATER_PALETTE_JSON` (slice 21's
-`palettes/glass_full.json` glass entry), so this slice adds only the part
-bytes — no new id, palette entry, decoder form, SDK API or manifest key.
-Red first: a `rails_horizontal_water_tests` module whose 6-layer/998-cell
-shape assertion and 144-cell `minecraft:glass` assertion reference the missing
-`RAILS_HORIZONTAL_WATER_PART_JSON` must fail to compile.
+**Family:** decode `parts/station_open.json`, the two-layer station sibling of
+the horizontal rail line (its slice-1 rail rows are the line's `e`/`f`/`g` rows
+again). Measured from the cached jar before this proposal (jar sha
+`666cd25d…`, re-measured 2026-12-10): **931 B**, sha256
+`43a165596ee109a9df267ecd177d068cfd1b774ba70e12d8c1d0a82be75cfc45`;
+`xsize: 16`, `zsize: 16`, `refpalette: "rails"`, **2 slices**, 512 non-space
+cells. Exact census: `y` 350, `Q` 112, `e` 45, `f` 3, `g` 2. The `y`/`e`/`f`/`g`
+chars are already carried verbatim by `RAILS_PALETTE_JSON`; `Q` is absent from
+it and is the jar's `palettes/default.json` entry `{"char": "Q", "block":
+"minecraft:quartz_block", "damaged": "minecraft:iron_bars"}` — so this slice
+adds one verbatim palette entry on a merged station palette (the shared rail
+palette stays untouched, pinned by a test as in slice 21) and only the part
+bytes otherwise: no new decoder form, SDK API or manifest key. Red first: a
+`station_open_tests` module whose 2-layer/512-cell shape assertion and 112-cell
+`minecraft:quartz_block` assertion reference the missing
+`STATION_OPEN_PART_JSON` must fail to compile.
 
-**Gap line:** the coverage table above, *"20 parts decoded / 188
-`blocked(no-city-data-decoder)` … the other 188 parts and all
+**Gap line:** the coverage table above, *"21 parts decoded / 186
+`blocked(no-city-data-decoder)` … the other 186 parts and all
 buildings/palettes/multibuildings have no decoder"*. The new slice moves the
-count to 21 / 187 (207 parts measured in the jar).
+count to 22 / 185 (207 part JSON files measured in the jar).
 
 **Tier fit:** `deep` worldgen; the registrar/`ChunkAccess` surface and the
-generic decoder are proven by slices 2–21. Lay the part at y=24..29
-(`RAILHORZWATER_BASE_Y`), the free six-layer band between the three-way split
-(y=18..23) and the rail bend (y=36..41); bands stay disjoint. Its 144 `+`
-cells write `minecraft:glass`, the same id the vertical-water part writes at
-y=242..247 (already cleared by its leg), so the assertion is a count in a
-disjoint height band.
+generic decoder are proven by slices 2–23. Lay the part at y=30..31
+(`STATIONOPEN_BASE_Y`), the free two-layer band between the water-filled
+horizontal rail (y=24..29) and the rail bend (y=36..41); bands stay disjoint
+and the bend leg's north_south fill (y=30..44) cannot clear quartz. Its `Q`
+cells write `minecraft:quartz_block`, an id earlier parts write only at
+y=116..121 and above (already cleared by their legs), so the assertion is a
+count in a disjoint height band.
 
 **Concrete `ctl` assertion:** run
-`ctl command "execute in lostcities:lostcity run fill 0 24 0 16 29 16 minecraft:air replace minecraft:glass"`
-and assert a parsed count of exactly **153** — 144 in-chunk `+` cells plus
-**9** picked up by the inclusive 17×17 window from the local x=0 column of
-chunk (1,0) (9 `+` cells sit at local x=0; none at local z=0, so no z rim),
-byte-derived from the part as the 0.1.18 end-cap calibration was. Repeat the
-fill on the vanilla-noise Overworld control and assert
-`No blocks were filled`, then `RAILHORZWATER_SELFTEST=1` inverts the count and
-ends `EXIT:1`. The 0.1.21 default and inverted legs stay green.
+`ctl command "execute in lostcities:lostcity run fill 0 30 0 16 31 16 minecraft:air replace minecraft:quartz_block"`
+and assert a parsed count of exactly **119** — 112 in-chunk `Q` cells plus
+**7** picked up by the inclusive 17x17 window from the local x=0 column of
+chunk (1,0) (7 `Q` cells sit at local x=0, all at dy=1; none at local z=0, so
+no z rim), byte-derived by simulating the window over the part as slice 23
+did. Read one `Q` cell back with
+`ctl command "execute in lostcities:lostcity run execute if block 0 31 1 minecraft:quartz_block"`
+(`Test passed`, dy=1 → y=31). Repeat the fill on the vanilla-noise Overworld
+control and assert `No blocks were filled`, then `STATIONOPEN_SELFTEST=1`
+inverts the count and ends `EXIT:1`. The 0.1.22 default and inverted legs stay
+green.
