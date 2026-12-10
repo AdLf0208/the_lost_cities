@@ -33,6 +33,7 @@
 #   RAILVERTWATER_SELFTEST=1 -> FAIL EXIT:1 (inverted glass count of the water-filled vertical rail)
 #   RAILHORZWATER_SELFTEST=1 -> FAIL EXIT:1 (inverted glass count of the water-filled horizontal rail)
 #   STATIONOPEN_SELFTEST=1 -> FAIL EXIT:1 (inverted quartz count of the station part)
+#   STREETBEND_SELFTEST=1 -> FAIL EXIT:1 (inverted slab count of the street bend)
 #   EASYBREAKABLE_SELFTEST=1 -> FAIL EXIT:1 (inverted absence assertion of the omitted tag)
 set -euo pipefail
 export LC_ALL=C
@@ -68,6 +69,7 @@ RAILVERT_SELFTEST=${RAILVERT_SELFTEST:-0}
 RAILVERTWATER_SELFTEST=${RAILVERTWATER_SELFTEST:-0}
 RAILHORZWATER_SELFTEST=${RAILHORZWATER_SELFTEST:-0}
 STATIONOPEN_SELFTEST=${STATIONOPEN_SELFTEST:-0}
+STREETBEND_SELFTEST=${STREETBEND_SELFTEST:-0}
 EASYBREAKABLE_SELFTEST=${EASYBREAKABLE_SELFTEST:-0}
 
 [ -n "$CTL" ] && [ -n "$GAME" ] || { echo "missing CTL/GAME: eval \"\$(ports/tools/launcher-game.sh env the_lost_cities)\"" >&2; exit 1; }
@@ -947,6 +949,52 @@ else
         || fail "the vanilla-noise control unexpectedly had $vanilla_so_count quartz block(s): $vanilla_so_reply"
 fi
 
+# Slice 25: the twenty-third, one-layer street-bend part is laid at
+# STREETBEND_BASE_Y=32 (spanning y=32..32, the free band between the
+# station part at y=30..31 and the rail bend at y=36..41). Its `S` char
+# resolves through the carried street palette (the same verbatim
+# palettes/default.json entry the straight street uses at y=90) to
+# minecraft:smooth_stone_slab[type=double] — an id earlier parts write
+# only at y=90 and above slab cells elsewhere, already cleared by their
+# legs — so the y=32 fill counts this part alone: 128 in-chunk `S`
+# cells plus the eight local-x=0 cells at world x=16 from chunk (1,0)
+# and the eight local-z=0 cells at world z=16 from chunk (0,1), and
+# nothing at the (16,16) corner (the (0,0) cell is `b`): exactly 144,
+# verified by simulating the inclusive 17x17 window over the part
+# bytes. The read-back at (4,32,0) pins the first `S` cell; the
+# vanilla-noise control must report `No blocks were filled`;
+# STREETBEND_SELFTEST inverts the count.
+say "one-layer street-bend part authors double slabs at y=32"
+sb_state=$(lc "execute if block 4 32 0 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+sb_state_chat=$(echo "$sb_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "slab read-back at (4,32,0): $(echo "$sb_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$STREETBEND_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$sb_state_chat" \
+        || fail "the street-bend part did not author a double slab at (4,32,0): $sb_state"
+fi
+sb_reply=$(lc "fill 0 32 0 16 32 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+sb_chat=$(echo "$sb_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "street-bend slab fill: $(echo "$sb_reply" | jq -c . 2>/dev/null | head -c 180)"
+sb_count=$(echo "$sb_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+sb_count=${sb_count:-0}
+echo "street-bend-authored slab count: $sb_count"
+vanilla_sb_reply=$(ctl command "fill 0 32 0 16 32 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+vanilla_sb_chat=$(echo "$vanilla_sb_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise slab control (twenty-third band): $(echo "$vanilla_sb_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_sb_count=$(echo "$vanilla_sb_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_sb_count=${vanilla_sb_count:-0}
+echo "vanilla-noise slab count (twenty-third band): $vanilla_sb_count"
+if [ "$STREETBEND_SELFTEST" = 1 ]; then
+    [ "$sb_count" -eq 0 ] \
+        || fail "STREETBEND_SELFTEST: the part authored $sb_count smooth stone slab(s); the inverted assertion expected 0"
+    echo "STREETBEND_SELFTEST: no slab-authored blocks (unexpected)"
+else
+    [ "$sb_count" -eq 144 ] \
+        || fail "the street-bend part authored $sb_count smooth stone slab(s), expected exactly 144: $sb_reply"
+    [ "$vanilla_sb_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_sb_count smooth stone slab(s): $vanilla_sb_reply"
+fi
+
 say "carried block tag #lostcities:notbreakable matches bedrock"
 end "setblock 50 80 50 minecraft:bedrock" >/dev/null
 ctl wait 5
@@ -1027,4 +1075,4 @@ echo "tags=$(find "$PORT/data/lostcities/tags" -name '*.json' | wc -l) " \
      "loot=$(find "$PORT/data/lostcities/loot_table" -name '*.json' | wc -l) " \
      "lang=$(find "$PORT/assets/lostcities/lang" -name '*.json' | wc -l)"
 
-echo "PASS: the lostcity dimension answered, all twenty-two decoded parts authored their own blocks in it (slabs, bookshelves, east_west rails, the bend's north_south rails, the split's north_east rails, the descent's ascending_east rails, the first descent's iron bars, the second building's quartz blocks, the city centre's quartz stairs, the shopping part's cobblestone walls, the stair part's stone stairs, the large stair's stone stairs in its own height band, the third building's water, the second city centre's north-facing chest, the library's oak fences and oak pressure plates, the rail dungeon's seventeen iron blocks, the second rail dungeon's three iron blocks in its own height band, the rail end cap's east-west rails in its own height band, the vertical rail's north-south rails in its own height band, the water-filled vertical rail's glass in its own height band, the water-filled horizontal rail's glass in its own height band and the station part's 119 quartz blocks in its own height band), #lostcities:notbreakable matched bedrock, #lostcities:easybreakable is absent (the generated table is omitted), and both carried loot tables yielded items"
+echo "PASS: the lostcity dimension answered, all twenty-three decoded parts authored their own blocks in it (slabs, bookshelves, east_west rails, the bend's north_south rails, the split's north_east rails, the descent's ascending_east rails, the first descent's iron bars, the second building's quartz blocks, the city centre's quartz stairs, the shopping part's cobblestone walls, the stair part's stone stairs, the large stair's stone stairs in its own height band, the third building's water, the second city centre's north-facing chest, the library's oak fences and oak pressure plates, the rail dungeon's seventeen iron blocks, the second rail dungeon's three iron blocks in its own height band, the rail end cap's east-west rails in its own height band, the vertical rail's north-south rails in its own height band, the water-filled vertical rail's glass in its own height band, the water-filled horizontal rail's glass in its own height band, the station part's 119 quartz blocks in its own height band and the street bend's 144 double slabs in its own height band), #lostcities:notbreakable matched bedrock, #lostcities:easybreakable is absent (the generated table is omitted), and both carried loot tables yielded items"
