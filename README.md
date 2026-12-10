@@ -21,7 +21,8 @@ rail-dungeon part as **0.1.17**, the six-layer rail end cap as **0.1.18**,
 the six-layer vertical rail as **0.1.19**, the six-layer water-filled vertical
 rail as **0.1.20**, the Rule 4/3/7 fix as **0.1.21**, and the six-layer
 water-filled horizontal rail as **0.1.22**, the two-layer station part as
-**0.1.23**, and the one-layer street-bend part as **0.1.24**.
+**0.1.23**, the one-layer street-bend part as **0.1.24**, and the
+one-layer street-end part as **0.1.25**.
 
 ## What this version implements
 
@@ -311,10 +312,23 @@ water-filled horizontal rail as **0.1.22**, the two-layer station part as
   and `STREETBEND_SELFTEST=1` inverting the count. No new decoder form,
   SDK API or manifest key was needed.
 
-- **The other 184 parts, 38 buildings, 31 palettes, 15 multibuildings, the
+- **A twenty-fourth, one-layer street-end part** (0.1.25):
+  `parts/street_end.json` (16x16, one slice, 256 non-space cells:
+  `S` 96, `b` 160, embedded byte-identically from the jar, sha256
+  `9c494169…`) reuses the carried street palette verbatim — no new id or
+  palette entry. It is laid at y=33, the free band between the street
+  bend (y=32..32) and the rail bend (y=36..41); the in-game assertion
+  fill-replaces `minecraft:smooth_stone_slab` there and requires exactly
+  **104** blocks (96 in-chunk `S` cells plus 8 from the inclusive 17x17
+  window's x=16 rim; no `S` at local z=0 and the (0,0) corner is `b`),
+  with a read-back at (0,33,4), the vanilla-noise Overworld as control
+  and `STREETEND_SELFTEST=1` inverting the count. No new decoder form,
+  SDK API or manifest key was needed.
+
+- **The other 183 parts, 38 buildings, 31 palettes, 15 multibuildings, the
   spheres and the remaining rail-dungeon parts, and Java-assembled structures**
   — still `blocked(no-city-data-decoder)` / `blocked(no-structure-type-for-cities)`:
-  this port decodes exactly twenty-three parts (of 207 part files in the jar) and
+  this port decodes exactly twenty-four parts (of 207 part files in the jar) and
   the palette entries they use.
 - **Replacing vanilla terrain in the Overworld** — `blocked(level_reset:R11)`:
   the Java mod's mixins replace vanilla levels; the pin has no `levels_reset`

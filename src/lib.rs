@@ -203,10 +203,21 @@ const STATIONOPEN_BASE_Y: i32 = 30;
 /// up at world x=16/z=16 (the (0,0) corner is `b`, so it adds nothing).
 const STREETBEND_BASE_Y: i32 = 32;
 
+/// The twenty-fourth part — the one-layer street-end sibling of the
+/// straight street — is laid at y=33, the free band between the
+/// street bend (y=32..32) and the rail bend (y=36..41). Its `S` char
+/// resolves through the carried street palette to
+/// `minecraft:smooth_stone_slab[type=double]`, the same id the straight
+/// street writes at y=90, so the in-game assertion is an exact count in
+/// this disjoint height band: 96 in-chunk `S` cells plus eight local-x=0
+/// cells the inclusive 17x17 fill window picks up at world x=16 (none at
+/// local z=0, and the (0,0) corner is `b`, so it adds nothing).
+const STREETEND_BASE_Y: i32 = 33;
+
 #[derive(Default)]
 struct Mod;
 
-/// The stateless city generator: the twenty-three decoded parts plus
+/// The stateless city generator: the twenty-four decoded parts plus
 /// process-stable block keys, requested once at registration. Two worldgen workers may fill
 /// neighbouring chunks at once, so nothing here is mutable.
 struct CityGenerator {
@@ -233,6 +244,7 @@ struct CityGenerator {
     rail_horizontal_water: Vec<runtime::Placement>,
     station_open: Vec<runtime::Placement>,
     street_bend: Vec<runtime::Placement>,
+    street_end: Vec<runtime::Placement>,
     keys: HashMap<String, BlockKey>,
 }
 
@@ -297,6 +309,7 @@ impl ChunkGenerator for CityGenerator {
         self.write_part(chunk, &self.rail_horizontal_water, RAILHORZWATER_BASE_Y);
         self.write_part(chunk, &self.station_open, STATIONOPEN_BASE_Y);
         self.write_part(chunk, &self.street_bend, STREETBEND_BASE_Y);
+        self.write_part(chunk, &self.street_end, STREETEND_BASE_Y);
     }
 
     fn vanilla_stages(&self) -> VanillaStages {
@@ -543,6 +556,14 @@ impl Hooks for Mod {
         let street_bend =
             runtime::decode_city(runtime::STREET_BEND_PART_JSON, runtime::STREET_PALETTE_JSON)
                 .expect("the embedded street-bend part and street palette decode");
+        // The twenty-fourth part is the one-layer street-end sibling of
+        // the straight street. Both of its chars (`S`/`b`) are already
+        // carried verbatim in `STREET_PALETTE_JSON`, so only its part
+        // bytes are new. It is laid at y=33..33, between the street
+        // bend (y=32..32) and the bend (y=36..41).
+        let street_end =
+            runtime::decode_city(runtime::STREET_END_PART_JSON, runtime::STREET_PALETTE_JSON)
+                .expect("the embedded street-end part and street palette decode");
 
         // Request each distinct block id once. The registrar checks it against
         // the game's registry at load; an unknown id refuses the mod by name.
@@ -570,6 +591,7 @@ impl Hooks for Mod {
             .chain(rail_horizontal_water.iter())
             .chain(station_open.iter())
             .chain(street_bend.iter())
+            .chain(street_end.iter())
             .map(|p| p.block.clone())
             .collect();
         blocks.sort();
@@ -607,6 +629,7 @@ impl Hooks for Mod {
                 rail_horizontal_water,
                 station_open,
                 street_bend,
+                street_end,
                 keys,
             },
         );

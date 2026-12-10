@@ -694,6 +694,35 @@ pub const STREET_BEND_PART_JSON: &str = r#"{
   ]
 }"#;
 
+/// `parts/street_end.json` from the cached jar, verbatim: a 16x16 single
+/// layer whose `S` cells end the street and whose remaining cells
+/// are `b`. Both chars are defined by `STREET_PALETTE_JSON` above, so
+/// only the part bytes are new.
+pub const STREET_END_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "slices": [
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "SSSSSSSSSSSSbbbb",
+      "SSSSSSSSSSSSbbbb",
+      "SSSSSSSSSSSSbbbb",
+      "SSSSSSSSSSSSbbbb",
+      "SSSSSSSSSSSSbbbb",
+      "SSSSSSSSSSSSbbbb",
+      "SSSSSSSSSSSSbbbb",
+      "SSSSSSSSSSSSbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ]
+  ]
+}"#;
+
 /// `variants/stonebrick.json` from the cached jar, verbatim. A `variant`
 /// palette entry resolves through this weighted stone-brick list.
 pub const STONEBRICK_VARIANT_JSON: &str = "{\n  \"blocks\": [\n    {\n      \"random\": 9,\n      \"block\": \"minecraft:cracked_stone_bricks\"\n    },\n    {\n      \"random\": 8,\n      \"block\": \"minecraft:mossy_stone_bricks\"\n    },\n    {\n      \"random\": 1000,\n      \"block\": \"minecraft:stone_bricks\"\n    }\n  ]\n}";
@@ -5950,6 +5979,119 @@ mod street_bend_tests {
         );
         // Differential: the straight street writes the same 128 slabs at
         // its own band (y=90); this part writes 128 at y=32.
+        let street = decode_city(STREET_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street part decodes");
+        assert_eq!(
+            street
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            128,
+            "the straight street writes 128 double slabs"
+        );
+    }
+}
+
+#[cfg(test)]
+mod street_end_tests {
+    use super::*;
+
+    /// The street-end sibling of `street_straight`:
+    /// `parts/street_end.json` (478 B, sha256 `9c494169…31bfa`),
+    /// `xsize: 16`, `zsize: 16`, no `refpalette`, one slice,
+    /// 256 non-space cells. Census and rim arithmetic re-derived
+    /// from the jar bytes in `street-end-gate.log`.
+    #[test]
+    fn embedded_street_end_part_has_one_16x16_layer() {
+        let part =
+            Part::from_json(&parse_json(STREET_END_PART_JSON).expect("jar street_end part parses"))
+                .expect("jar street_end part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('S'), 96, "96 street cells");
+        assert_eq!(census('b'), 160, "160 border cells");
+
+        // Rim arithmetic behind the in-game 104: eight `S` cells at local
+        // x=0 (world x=16 from chunk (1,0)), none at local z=0 (world
+        // z=16), and the corner (0,0) is `b`, so it adds nothing:
+        // 96 + 8 + 0 = 104.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'S')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 96, "96 S cells collected");
+        assert_eq!(
+            slab.iter().filter(|(dx, _, _)| *dx == 0).count(),
+            8,
+            "8 S cells at local x=0 give the x=16 rim"
+        );
+        assert_eq!(
+            slab.iter().filter(|(_, _, dz)| *dz == 0).count(),
+            0,
+            "no S cells at local z=0, so no z=16 rim"
+        );
+        assert_eq!(slab[0], (0, 0, 4), "the first S cell is at (0,0,4)");
+        let corner = part.slices[0][0].chars().next().expect("corner char");
+        assert_eq!(corner, 'b', "the (0,0) corner is b, so it adds no slab");
+    }
+
+    /// Every `S` cell resolves through the already-carried street palette
+    /// to the double smooth-stone slab; every `b` to structure_void.
+    #[test]
+    fn street_end_s_resolves_to_96_double_slabs() {
+        let placements = decode_city(STREET_END_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street_end part decodes");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 96, "the 96 S cells resolve to double slabs");
+        for p in &slabs {
+            assert_eq!(p.dy, 0, "every S cell sits in slice 0");
+            assert_eq!(
+                p.properties,
+                vec![("type".to_string(), "double".to_string())],
+                "the S entry keeps the jar type=double property"
+            );
+        }
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            160,
+            "the 160 b cells resolve to structure_void"
+        );
+        // Differential: the straight street writes 128 slabs at its own
+        // band (y=90); this part writes 96 at y=33.
         let street = decode_city(STREET_PART_JSON, STREET_PALETTE_JSON)
             .expect("the embedded jar street part decodes");
         assert_eq!(
