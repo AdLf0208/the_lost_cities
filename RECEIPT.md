@@ -1,11 +1,11 @@
-# Package receipt — the_lost_cities 0.1.25
+# Package receipt — the_lost_cities 0.1.26
 
 | field | value |
 |---|---|
-| version | `0.1.25` |
+| version | `0.1.26` |
 | file | `the_lost_cities.hmod` |
-| bytes | 58,525 |
-| sha256 | `e6d5df68c3d364bf263cca7c9640d907117ad9310eca8970093e4465911b9218` |
+| bytes | 58,936 |
+| sha256 | `d11d0e53334997ebd276bd092bd1cd33bab26f08931635cb21f7d6379d6de775` |
 | source | this tag — the tree here is the source that produced the archive |
 | game | 26.3 |
 | horizon | `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be` |

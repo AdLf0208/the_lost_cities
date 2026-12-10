@@ -1,9 +1,9 @@
 id = "the_lost_cities"
 name = "The Lost Cities"
-version = "0.1.25"
+version = "0.1.26"
 description = """Generate cities all over the world. This slice registers the lostcities:lostcity
 dimension from the jar's dimension_type values with a deterministic city chunk generator:
-twenty-four jar parts are decoded by a clean-room Rust decoder and laid at their own heights — the street
+twenty-five jar parts are decoded by a clean-room Rust decoder and laid at their own heights — the street
 (parts/street_straight.json) at y=90, a six-layer building (parts/building1_1.json) at y=72 whose
 # char resolves through a jar variant file, the six-layer horizontal rail line
 (parts/rails_horizontal.json) at y=54 whose e/f chars come verbatim from palettes/rails.json,
@@ -66,10 +66,14 @@ count (144 in the inclusive 17x17 window) in a disjoint height band. A
 twenty-fourth, one-layer street-end part (parts/street_end.json) at y=33
 reuses the carried street palette verbatim; its 96 S cells write
 minecraft:smooth_stone_slab[type=double], so its assertion is an exact
-count (104 in the inclusive 17x17 window) in a disjoint height band. Block
+count (104 in the inclusive 17x17 window) in a disjoint height band. A
+twenty-fifth, one-layer street-T part (parts/street_t.json) at y=34
+reuses the carried street palette verbatim; its 160 S cells write
+minecraft:smooth_stone_slab[type=double], so its assertion is an exact
+count (176 in the inclusive 17x17 window) in a disjoint height band. Block
 tags, chest loot tables and the language file are carried as before. The
-other 183 parts
-(207 part files in the jar, 24 decoded) and Java-assembled structures remain
+other 182 parts
+(207 part files in the jar, 25 decoded) and Java-assembled structures remain
 blocked: the pin has
 no configured-feature registrar and R11 refuses a level reset."""
 authors = ["McJty (upstream, MIT)", "AdLf0208 (port)"]

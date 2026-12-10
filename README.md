@@ -22,7 +22,8 @@ the six-layer vertical rail as **0.1.19**, the six-layer water-filled vertical
 rail as **0.1.20**, the Rule 4/3/7 fix as **0.1.21**, and the six-layer
 water-filled horizontal rail as **0.1.22**, the two-layer station part as
 **0.1.23**, the one-layer street-bend part as **0.1.24**, and the
-one-layer street-end part as **0.1.25**.
+one-layer street-end part as **0.1.25**, and the
+one-layer street-T part as **0.1.26**.
 
 ## What this version implements
 
@@ -325,10 +326,23 @@ one-layer street-end part as **0.1.25**.
   and `STREETEND_SELFTEST=1` inverting the count. No new decoder form,
   SDK API or manifest key was needed.
 
-- **The other 183 parts, 38 buildings, 31 palettes, 15 multibuildings, the
+- **A twenty-fifth, one-layer street-T part** (0.1.26):
+  `parts/street_t.json` (16x16, one slice, 256 non-space cells:
+  `S` 160, `b` 96, embedded byte-identically from the jar, sha256
+  `4e9e85c2…`) reuses the carried street palette verbatim — no new id or
+  palette entry. It is laid at y=34, the free band between the street
+  end (y=33..33) and the rail bend (y=36..41); the in-game assertion
+  fill-replaces `minecraft:smooth_stone_slab` there and requires exactly
+  **176** blocks (160 in-chunk `S` cells plus 8 from the inclusive 17x17
+  window's x=16 rim and 8 from its z=16 rim; the (0,0) corner is `b`),
+  with a read-back at (4,34,0), the vanilla-noise Overworld as control
+  and `STREETT_SELFTEST=1` inverting the count. No new decoder form,
+  SDK API or manifest key was needed.
+
+- **The other 182 parts, 38 buildings, 31 palettes, 15 multibuildings, the
   spheres and the remaining rail-dungeon parts, and Java-assembled structures**
   — still `blocked(no-city-data-decoder)` / `blocked(no-structure-type-for-cities)`:
-  this port decodes exactly twenty-four parts (of 207 part files in the jar) and
+  this port decodes exactly twenty-five parts (of 207 part files in the jar) and
   the palette entries they use.
 - **Replacing vanilla terrain in the Overworld** — `blocked(level_reset:R11)`:
   the Java mod's mixins replace vanilla levels; the pin has no `levels_reset`

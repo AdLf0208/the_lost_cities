@@ -1,4 +1,4 @@
-# The Lost Cities — port notes (slices 1–26)
+# The Lost Cities — port notes (slices 1–27)
 
 Skills: superpowers/using-superpowers, brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
 
@@ -2020,6 +2020,118 @@ manifest change.
 
 Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
 
+## Slice 27 — the twenty-fifth, one-layer street T (0.1.26)
+
+### The part and its palette as read from the cached jar (source first)
+
+Read verbatim from `ports/_shared/licence-cache/the-lost-cities.jar`
+(1,414,750 B, sha `666cd25d4915a2204693968d0052bbd78ea2e8df98c3537bad3943c078164bfd`,
+re-derived before any edit — `evidence/the_lost_cities/street-t-gate.log`):
+`data/lostcities/lostcities/parts/street_t.json`, **478 B**, sha256
+`4e9e85c292f507b74e7861b5ec685583bb1945c3241a13b0630338a60179030e`.
+It is `xsize: 16`, `zsize: 16`, no `refpalette`, **1 slice**, every row
+16 chars, 256 non-space cells. Exact census: `S` 160, `b` 96. Eight `S`
+cells sit at local x=0 and eight at local z=0; the (0,0) corner is `b`;
+the first `S` cell is at (4,0,0) — byte-derived, and pinned by the new
+unit tests. Embedded byte-identically (verified by sha256 against the
+jar bytes) in `runtime::STREET_T_PART_JSON` as a raw string literal.
+
+Both chars are already declared verbatim in the carried
+`runtime::STREET_PALETTE_JSON`: `S` →
+`minecraft:smooth_stone_slab[type=double]` with `damaged:
+minecraft:iron_bars`, and `b` → `minecraft:structure_void` (both from the
+jar's `palettes/default.json`, 2,516 B, sha `5223e560…`). So this slice
+adds **only the part bytes**: no new id, palette entry, decoder form,
+SDK API or manifest key, and the shared street palette is untouched.
+
+**Band gate:** y=34 is free — above the street end (y=33..33) and below
+the rail bend (y=36..41); no other decoded part's span covers it.
+`lib.rs` lays the part at y=34 (`STREETT_BASE_Y`) and unions its block
+ids into the same one-time `block_key` request.
+
+### Red verbatim
+
+`evidence/the_lost_cities/street-t-test-red.log`, before the part
+existed: two `error[E0425]: cannot find value 'STREET_T_PART_JSON' in
+this scope` (at the one-layer shape assertion and at the double-slab
+resolver, each with rustc's *similarly named constant `STREET_PART_JSON`*
+hint) — `error: could not compile 'the_lost_cities' (lib test) due to 2
+previous errors`, build-slot exit **101**. The two new tests then passed
+green: **60 passed / 0 failed** (up from 58), including
+`street_t_tests::street_t_s_resolves_to_160_double_slabs`, which pins
+the artefact's 160 `S` / 96 `b` counts, the `type=double` property on
+every slab, and the differential that the straight street writes 128
+double slabs at its own band.
+
+### Both gate lines on the delivered 0.1.26 sha
+
+```
+$ cargo horizon-mod check ports/the_lost_cities/the_lost_cities.hmod
+the_lost_cities 0.1.26 (native-mod, format native-1/11cd4438f756aa5ed1fb90802dfde0cf7a9e38be/e59da9094f0c2fdda6c627fe9eff22dec6a906f0, for 26.3)
+  58936 bytes, SHA-256 d11d0e53334997ebd276bd092bd1cd33bab26f08931635cb21f7d6379d6de775, unsigned
+
+$ cargo horizon-mod fits ports/the_lost_cities/the_lost_cities.hmod --build 11cd443
+The Lost Cities:
+11cd443  made for
+```
+
+Delivered `the_lost_cities.hmod` **58,936 B**, SHA-256
+`d11d0e53334997ebd276bd092bd1cd33bab26f08931635cb21f7d6379d6de775`, 16
+entries. `cargo test --offline` → **60 passed / 0 failed** (036 log);
+clippy `-D warnings` clean; rustfmt clean; `tools/carry.py --check` OK
+(8 carried files); `verify-sdk-package.py the_lost_cities` → **1/1**
+(`sdk-verify-036.log`). Both check/fits runs used
+`HORIZON_SDK_BASE=ports/_shared/sdk/11cd443/channel`. No local type or
+variant named `Block`/`Item` was introduced (the `fits` false-fail trap).
+
+### Harness note
+
+`BUILD_LOCAL=1` was set for the package build, the check/fits step and
+the launcher build only (the remote runner has no signed SDK for those
+steps, as in slices 22–26); the forwarded test/clippy/fmt steps ran with
+no `BUILD_LOCAL`. The README was updated to 0.1.26 **before** the final
+package build, so the archive carries it and `verify-sdk-package.py`'s
+"package matches the tree" check stays honest. The launcher was rebuilt
+on those final bytes (`launcher-build-036.log`:
+`native-11cd443-07aa35b88508 built and selected`, `the_lost_cities
+0.1.26`; same-run `native-mods-036.json`), the exported tree was checked
+fresh (`STREETT` present), and both e2e legs below ran on that build
+through `build-slot.sh e2e` (kept local for `--offscreen`). Two
+launcher attempts first exited 10 (a concurrent `bettermineshafts`
+native build held the launcher lock); the third attempt, blocking on a
+slot, built green.
+
+### In-game `ctl` transcript — the new leg (0.1.26)
+
+```
+ctl command "execute in lostcities:lostcity run execute if block 4 34 0 minecraft:smooth_stone_slab[type=double]"
+   -> {"chat":["Test passed"],"ok":true}                       # first S cell, dy=0 -> y=34
+ctl command "execute in lostcities:lostcity run fill 0 34 0 16 34 16 minecraft:air replace minecraft:smooth_stone_slab"
+   -> {"chat":["Successfully filled 176 block(s)"],"ok":true}   # 160 in-chunk + 8 x=16 rim + 8 z=16 rim
+ctl command "fill 0 34 0 16 34 16 minecraft:air replace minecraft:smooth_stone_slab"
+   -> {"chat":["No blocks were filled"],"ok":true}             # vanilla-noise control = 0
+STREETT_SELFTEST=1
+   -> FAIL: STREETT_SELFTEST: the part authored 176 smooth stone slab(s); the inverted
+      assertion expected 0
+   -> EXIT:1
+PASS: the lostcity dimension answered, all twenty-five decoded parts authored their own
+      blocks in it (...) EXIT:0
+```
+
+The **176** is byte-derived and was re-simulated this session over the
+jar bytes before the leg (see the gate derivation): 160 in-chunk `S`
+cells plus the eight local-x=0 cells picked up at world x=16 from chunk
+(1,0) and the eight local-z=0 cells at world z=16 from chunk (0,1); the
+(16,16) corner cell is chunk (1,1)'s local (0,0), which is `b`, so the
+corner adds nothing. All twenty-four earlier legs were re-run against
+0.1.26 in the same default leg and stayed green; the two new logs are
+`evidence/the_lost_cities/repin-11cd443/
+e2e-0.1.26-{default,street-t-selftest}.log`. Changelog 0.1.26: adds the
+twenty-fifth decoded part (`street_t`); no palette, decoder, API or
+manifest change.
+
+Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
+
 ## Gaps / blocked symbols (measured, not guessed)
 
 - **`configured-feature-not-registered`** — the two carried `worldgen/feature/*.json`
@@ -2053,13 +2165,13 @@ Skills: superpowers/using-superpowers, writing-plans, test-driven-development, s
   `data/lostcities/lostcities/*.json` files (private
   `parts`/`buildings`/`palettes`/`multibuildings`/… schema; the pin's
   `mod_content.rs` worldgen bundle names only vanilla kinds), the port writes a
-  clean-room decoder and decodes **twenty-four parts** (`street_straight`,
+  clean-room decoder and decodes **twenty-five parts** (`street_straight`,
   `building1_1`, `rails_horizontal`, `rails_bend`, `rails_3split`, `rails_down2`, `rails_down1`, `building1_2`, `center00_1`,
   `shopping_open01_1`, `stairsnormal`, `stairsbig`, `building1_3`, `center00_2`,
   `library10_2`, `rail_dungeon1`, `rail_dungeon2`, `rails_horizontal_end`,
-  `rails_vertical`, `rails_vertical_water`, `rails_horizontal_water`, `station_open`, `street_bend`, `street_end`) plus their
+  `rails_vertical`, `rails_vertical_water`, `rails_horizontal_water`, `station_open`, `street_bend`, `street_end`, `street_t`) plus their
   palette/variant entries. The jar holds **207** part JSON files, so the **other
-  183 parts**, 38 buildings,
+  182 parts**, 38 buildings,
   31 palettes, 15 multibuildings, 12 variants, 6 scattered and all
   `citystyles`/`styles`/`worldstyles` are still blocked — no decoder was written
   for them.
@@ -2069,7 +2181,7 @@ Skills: superpowers/using-superpowers, writing-plans, test-driven-development, s
   be an invented structure, so none is registered.
 - **Not in the artefact:** no item, block, model, recipe, advancement, biome or
   structure files (census above).
-- **Deferred:** the remaining 183 parts, the spheres and the other rail-dungeon
+- **Deferred:** the remaining 182 parts, the spheres and the other rail-dungeon
   parts, the config GUI/18 GUI textures, the editor/commands/network classes.
 
 ## Upstream defects fixed
@@ -2098,7 +2210,7 @@ Skills: superpowers/using-superpowers, writing-plans, test-driven-development, s
 | language file (`en_us.json`) | carried | verbatim, data contract; no in-game text assertion (the key is a generator name, not surfaced by the pin) |
 | custom features (2) + biome modifiers (2) | `blocked(configured-feature-not-registered)` | 0 API matches for a feature/placement registrar; not packed |
 | vanilla terrain replacement / city mixins | `blocked(level_reset:R11)` | `surface.json` 0 matches; R11 refuses the manifest key; only the mod's own level is generated, not vanilla's |
-| 322 internal generator JSON files | 24 parts decoded / 183 `blocked(no-city-data-decoder)` | clean-room decoder for `street_straight`, the six-layer `building1_1`, the six-layer `rails_horizontal`, the six-layer `rails_bend`, the six-layer `rails_3split`, the eighteen-layer `rails_down2`, the twelve-layer `rails_down1`, the six-layer `building1_2`, the six-layer `center00_1`, the six-layer `shopping_open01_1`, the seven-layer 6x11 `stairsnormal`, the seven-layer 6x12 `stairsbig`, the six-layer `building1_3`, the six-layer `center00_2`, the six-layer `library10_2`, the six-layer `rail_dungeon1`, the six-layer `rail_dungeon2`, the six-layer `rails_horizontal_end`, the six-layer `rails_vertical`, the six-layer `rails_vertical_water`, the six-layer `rails_horizontal_water`, the two-layer `station_open`, the one-layer `street_bend` and the one-layer `street_end`, with `variant`/`frompalette`/weighted/multi-layer support (207 part JSON files in the jar); the other 183 parts and all buildings/palettes/multibuildings have no decoder; not packed |
+| 322 internal generator JSON files | 25 parts decoded / 182 `blocked(no-city-data-decoder)` | clean-room decoder for `street_straight`, the six-layer `building1_1`, the six-layer `rails_horizontal`, the six-layer `rails_bend`, the six-layer `rails_3split`, the eighteen-layer `rails_down2`, the twelve-layer `rails_down1`, the six-layer `building1_2`, the six-layer `center00_1`, the six-layer `shopping_open01_1`, the seven-layer 6x11 `stairsnormal`, the seven-layer 6x12 `stairsbig`, the six-layer `building1_3`, the six-layer `center00_2`, the six-layer `library10_2`, the six-layer `rail_dungeon1`, the six-layer `rail_dungeon2`, the six-layer `rails_horizontal_end`, the six-layer `rails_vertical`, the six-layer `rails_vertical_water`, the six-layer `rails_horizontal_water`, the two-layer `station_open`, the one-layer `street_bend`, the one-layer `street_end` and the one-layer `street_t`, with `variant`/`frompalette`/weighted/multi-layer support (207 part JSON files in the jar); the other 182 parts and all buildings/palettes/multibuildings have no decoder; not packed |
 | horizontal rail line (`parts/rails_horizontal.json` + `palettes/rails.json`) | **tested** | 45 east-west rails + 3 powered rails decoded from the artefact's ids; laid at y=54; in-game fill-replace of `minecraft:rail` at y=50..64 → **48 blocks**, vanilla-noise Overworld → **0**, `RAILS_SELFTEST=1` → `EXIT:1` |
 | rail bend (`parts/rails_bend.json` + `palettes/rails.json`) | **tested** | 9 north_south + 2 powered north_south + 1 north_west + 1 south_west + 14 east_west + 2 powered east_west rails decoded from the artefact's ids; laid at y=36; in-game fill-replace of `minecraft:rail[shape=north_south]` at y=30..44 → **10 blocks** (9 in-chunk + 1 from the inclusive 17×17 window), vanilla-noise Overworld → **0**, `BEND_SELFTEST=1` → `EXIT:1` |
 | three-way rail split (`parts/rails_3split.json` + `palettes/rails.json`) | **tested** | 1 north_east + 1 south_east + 9 north_south + 2 powered north_south + 26 east_west + 4 powered east_west rails decoded from the artefact's ids (byte-identical part, sha `b0c8bd61…`); laid at y=18; in-game fill-replace of `minecraft:rail[shape=north_east]` at y=12..26 → **1 block**, vanilla-noise Overworld → **0**, `SPLIT_SELFTEST=1` → `EXIT:1` |
@@ -2121,6 +2233,7 @@ Skills: superpowers/using-superpowers, writing-plans, test-driven-development, s
 | two-layer station part (`parts/station_open.json` + merged station palette) | **tested** | 112 `Q` `minecraft:quartz_block` + 45 `e` east_west rails + 3 `f` powered east_west rails + 2 `g` redstone torches + 350 stonebrick-variant cells (512 non-space) decoded from the artefact's ids (931-byte part, sha `43a16559…`, byte-identical raw literal with `refpalette: rails`; four chars already carried by `RAILS_PALETTE_JSON` and the one `Q` entry copied verbatim from `palettes/default.json` onto a merged station palette, so the shared rail palette is untouched, pinned by unit tests); laid at y=30..31, the free band between the horizontal-water part (24..29) and the bend (36..41); in-game fill-replace of `minecraft:quartz_block` at y=30..31 → **119 blocks** (112 in-chunk `Q` cells + 7 x=16 rim cells from chunk (1,0); no `Q` at local z=0, so no z=16 rim — byte-simulated before coding), vanilla-noise Overworld → **0**, read-back at (0,31,1) → `Test passed`, `STATIONOPEN_SELFTEST=1` → `FAIL` + `EXIT:1` |
 | one-layer street bend (`parts/street_bend.json` + the carried street palette) | **tested** | 128 `S` `minecraft:smooth_stone_slab[type=double]` + 128 `b` structure_void cells (256 non-space) decoded from the artefact's ids (478-byte part, sha `a0dd1fb2…`, byte-identical raw literal with no `refpalette`; both chars already carried verbatim by `STREET_PALETTE_JSON`, so **no new id or palette entry**); laid at y=32, the free band between the station part (30..31) and the bend (36..41); in-game fill-replace of `minecraft:smooth_stone_slab` at y=32 → **144 blocks** (128 in-chunk `S` cells + 8 x=16 rim cells from chunk (1,0) + 8 z=16 rim cells from chunk (0,1); the (16,16) corner cell is `b` — byte-simulated before coding), vanilla-noise Overworld → **0**, read-back at (4,32,0) → `Test passed`, `STREETBEND_SELFTEST=1` → `FAIL` + `EXIT:1` |
 | one-layer street end (`parts/street_end.json` + the carried street palette) | **tested** | 96 `S` `minecraft:smooth_stone_slab[type=double]` + 160 `b` structure_void cells (256 non-space) decoded from the artefact's ids (478-byte part, sha `9c494169…`, byte-identical raw literal with no `refpalette`; both chars already carried verbatim by `STREET_PALETTE_JSON`, so **no new id or palette entry**); laid at y=33, the free band between the street bend (32..32) and the rail bend (36..41); in-game fill-replace of `minecraft:smooth_stone_slab` at y=33 → **104 blocks** (96 in-chunk `S` cells + 8 x=16 rim cells from chunk (1,0); no `S` at local z=0 and the (0,0) corner is `b` — byte-simulated before coding), vanilla-noise Overworld → **0**, read-back at (0,33,4) → `Test passed`, `STREETEND_SELFTEST=1` → `FAIL` + `EXIT:1` |
+| one-layer street T (`parts/street_t.json` + the carried street palette) | **tested** | 160 `S` `minecraft:smooth_stone_slab[type=double]` + 96 `b` structure_void cells (256 non-space) decoded from the artefact's ids (478-byte part, sha `4e9e85c2…`, byte-identical raw literal with no `refpalette`; both chars already carried verbatim by `STREET_PALETTE_JSON`, so **no new id or palette entry**); laid at y=34, the free band between the street end (33..33) and the rail bend (36..41); in-game fill-replace of `minecraft:smooth_stone_slab` at y=34 → **176 blocks** (160 in-chunk `S` cells + 8 x=16 rim cells from chunk (1,0) + 8 z=16 rim cells from chunk (0,1); the (0,0) corner is `b` — byte-simulated before coding), vanilla-noise Overworld → **0**, read-back at (4,34,0) → `Test passed`, `STREETT_SELFTEST=1` → `FAIL` + `EXIT:1` |
 | structure types assembled in Java | `blocked(no-structure-type-for-cities)` | no carried structure JSON for a jigsaw; none invented |
 | 5 legacy `.lang` files, 18 GUI textures, Java classes, editor/commands/GUI | not ported (out of tier) | no carried art; no equivalent hook or screen at this pin |
 | items/blocks/models/recipes/advancements/biomes | not in artefact | census above |
@@ -2365,41 +2478,42 @@ the 0.1.2 logs are retired to `retired-0.1.2/`.
 
 ## Next slice
 
-**Family:** decode `parts/street_t.json`, the one-layer street-T sibling
-of the decoded `street_straight`/`street_bend`/`street_end` (its `S`/`b`
-chars are the street palette's again). Measured from the cached jar before
-this proposal (jar sha `666cd25d…`, re-measured 2026-12-10): **478 B**,
-sha256 `4e9e85c292f507b74e7861b5ec685583bb1945c3241a13b0630338a60179030e`;
+**Family:** decode `parts/street_all.json`, the one-layer all-directions
+street sibling of the decoded `street_straight`/`street_bend`/`street_end`/
+`street_t` (its `S`/`b` chars are the street palette's again). Measured from
+the cached jar before this proposal (jar sha `666cd25d…`, re-measured
+2026-12-10): **478 B**, sha256
+`7844aaac310ee17773acf98136c06b763e99a3458c8d55fedd4494534c63c239`;
 `xsize: 16`, `zsize: 16`, no `refpalette`, **1 slice**, 256 non-space cells.
-Exact census: `S` 160, `b` 96. Both chars are already carried verbatim by
+Exact census: `S` 192, `b` 64. Both chars are already carried verbatim by
 `STREET_PALETTE_JSON`, so this slice adds **only the part bytes**: no new
 palette entry, decoder form, SDK API or manifest key. Red first: a
-`street_t_tests` module whose 1-layer/256-cell shape assertion and 160-cell
-double-slab assertion reference the missing `STREET_T_PART_JSON` must fail
+`street_all_tests` module whose 1-layer/256-cell shape assertion and 192-cell
+double-slab assertion reference the missing `STREET_ALL_PART_JSON` must fail
 to compile.
 
-**Gap line:** the coverage table above, *"24 parts decoded / 183
-`blocked(no-city-data-decoder)` … the other 183 parts and all
+**Gap line:** the coverage table above, *"25 parts decoded / 182
+`blocked(no-city-data-decoder)` … the other 182 parts and all
 buildings/palettes/multibuildings have no decoder"*. The new slice moves the
-count to 25 / 182 (207 part JSON files measured in the jar).
+count to 26 / 181 (207 part JSON files measured in the jar).
 
 **Tier fit:** `deep` worldgen; the registrar/`ChunkAccess` surface and the
-generic decoder are proven by slices 2–26. Lay the part at y=34
-(`STREETT_BASE_Y`, one layer spanning y=34..34), the free band between the
-street end (y=33..33) and the rail bend (y=36..41); bands stay disjoint.
+generic decoder are proven by slices 2–27. Lay the part at y=35
+(`STREETALL_BASE_Y`, one layer spanning y=35..35), the free band between the
+street T (y=34..34) and the rail bend (y=36..41); bands stay disjoint.
 Its `S` cells write the same double-slab id the street writes at y=90
 (already cleared by the city leg), so the assertion is a count in a disjoint
 height band.
 
 **Concrete `ctl` assertion:** run
-`ctl command "execute in lostcities:lostcity run fill 0 34 0 16 34 16 minecraft:air replace minecraft:smooth_stone_slab"`
-and assert a parsed count of exactly **176** — 160 in-chunk `S` cells plus
+`ctl command "execute in lostcities:lostcity run fill 0 35 0 16 35 16 minecraft:air replace minecraft:smooth_stone_slab"`
+and assert a parsed count of exactly **208** — 192 in-chunk `S` cells plus
 **8** picked up by the inclusive 17x17 window from local x=0 and **8** from
 local z=0 (the corner cell is `b`; byte-derived by simulating the window
-over the part as slice 26 did; re-derive in the gate log before coding).
+over the part as slice 27 did; re-derive in the gate log before coding).
 Read one `S` cell back with
-`ctl command "execute in lostcities:lostcity run execute if block 4 34 0 minecraft:smooth_stone_slab[type=double]"`
-(`Test passed`, first `S` cell at dy=0 → y=34). Repeat the fill on the
+`ctl command "execute in lostcities:lostcity run execute if block 4 35 0 minecraft:smooth_stone_slab[type=double]"`
+(`Test passed`, first `S` cell at dy=0 → y=35). Repeat the fill on the
 vanilla-noise Overworld control and assert `No blocks were filled`, then
-`STREETT_SELFTEST=1` inverts the count and ends `EXIT:1`. The 0.1.25
+`STREETALL_SELFTEST=1` inverts the count and ends `EXIT:1`. The 0.1.26
 default and inverted legs stay green.
