@@ -17,7 +17,8 @@ seven-layer stone stair as **0.1.11**, the seven-layer large stone stair as
 **0.1.12**, the third six-layer building part as **0.1.13** and the second
 six-layer city centre as **0.1.14**, the six-layer library part as **0.1.15**
 and the six-layer rail-dungeon part as **0.1.16**, the second six-layer
-rail-dungeon part as **0.1.17**, and the six-layer rail end cap as **0.1.18**.
+rail-dungeon part as **0.1.17**, the six-layer rail end cap as **0.1.18**,
+and the six-layer vertical rail as **0.1.19**.
 
 ## What this version implements
 
@@ -235,10 +236,26 @@ rail-dungeon part as **0.1.17**, and the six-layer rail end cap as **0.1.18**.
   (0,237,5), the vanilla-noise Overworld as control and `RAILEND_SELFTEST=1`
   inverting the count. No new decoder form, SDK API or manifest key was needed.
 
-- **The other 190 parts, 38 buildings, 31 palettes, 15 multibuildings, the
+- **A nineteenth, six-layer vertical rail** (0.1.19):
+  `parts/rails_vertical.json` (16x16, six slices, 480 non-space cells: `y` 318,
+  `~` 143, `k` 15, `g` 2, `m` 1, `T` 1, embedded byte-identically from the jar,
+  sha256 `2390fcb9…`) uses the **same verbatim `RAILS_PALETTE_JSON`** as the
+  horizontal parts — all six chars are already carried, so no new id or palette
+  entry is introduced. It is laid at y=248..253, the last sealed band above the
+  end cap; the in-game assertion fill-replaces
+  `minecraft:rail[shape=north_south]` there and requires exactly **16** blocks
+  (15 in-chunk `k` cells plus 1 from the inclusive 17x17 fill window's z=16 rim
+  of chunk (0,1), since every `k` cell is at local x=8), with a property-exact
+  read-back at (8,249,0), the vanilla-noise Overworld as control and
+  `RAILVERT_SELFTEST=1` inverting the count. Its in-game leg is currently
+  `blocked(in-game-green: launcher-sdk-assets)` — the unit and package gates are
+  green but the launcher cannot fetch the pinned mod tools upstream.
+  No new decoder form, SDK API or manifest key was needed.
+
+- **The other 189 parts, 38 buildings, 31 palettes, 15 multibuildings, the
   spheres and the remaining rail-dungeon parts, and Java-assembled structures**
   — still `blocked(no-city-data-decoder)` / `blocked(no-structure-type-for-cities)`:
-  this port decodes exactly eighteen parts and the palette entries they use.
+  this port decodes exactly nineteen parts and the palette entries they use.
 - **Replacing vanilla terrain in the Overworld** — `blocked(level_reset:R11)`:
   the Java mod's mixins replace vanilla levels; the pin has no `levels_reset`
   surface and R11 refuses the manifest key. This port generates cities only in

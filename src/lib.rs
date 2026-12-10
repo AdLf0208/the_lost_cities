@@ -153,6 +153,25 @@ const RAILDUNGEON2_BASE_Y: i32 = 224;
 /// footprint needs no new decoder form or SDK key.
 const RAILEND_BASE_Y: i32 = 236;
 
+/// The nineteenth part — the vertical sibling of the horizontal rail line — is
+/// laid above the end cap at y=248..253, the last sealed band inside the
+/// dimension's 256 height (y=236..241 is the end cap above). Its `k` char
+/// resolves through the same verbatim `palettes/rails.json` entry to
+/// `minecraft:rail[shape=north_south]`, which the lower rail bend also writes,
+/// so the in-game assertion is a count in a disjoint height band: 15 in-chunk
+/// cells here versus 9 there. Its 16x16 footprint needs no new decoder form or
+/// SDK key.
+const RAILVERT_BASE_Y: i32 = 248;
+
+/// The twentieth part — the water-filled sibling of the vertical rail — is laid
+/// at y=242..247, the sealed six-layer band between the rail end cap (y=236..241)
+/// and the vertical rail (y=248..253). There is no free six-layer band above
+/// y=248..253 inside the dimension's 256 height, so this is the only disjoint
+/// placement; all three bands stay pairwise disjoint. Its `+` char is the one id
+/// no other decoded part writes (`minecraft:glass`), so the in-game assertion is
+/// both a new block id and a disjoint height band.
+const RAILVERTWATER_BASE_Y: i32 = 242;
+
 #[derive(Default)]
 struct Mod;
 
@@ -178,6 +197,8 @@ struct CityGenerator {
     rail_dungeon1: Vec<runtime::Placement>,
     rail_dungeon2: Vec<runtime::Placement>,
     rail_end: Vec<runtime::Placement>,
+    rail_vertical: Vec<runtime::Placement>,
+    rail_vertical_water: Vec<runtime::Placement>,
     keys: HashMap<String, BlockKey>,
 }
 
@@ -237,6 +258,8 @@ impl ChunkGenerator for CityGenerator {
         self.write_part(chunk, &self.rail_dungeon1, RAILDUNGEON1_BASE_Y);
         self.write_part(chunk, &self.rail_dungeon2, RAILDUNGEON2_BASE_Y);
         self.write_part(chunk, &self.rail_end, RAILEND_BASE_Y);
+        self.write_part(chunk, &self.rail_vertical, RAILVERT_BASE_Y);
+        self.write_part(chunk, &self.rail_vertical_water, RAILVERTWATER_BASE_Y);
     }
 
     fn vanilla_stages(&self) -> VanillaStages {
@@ -430,6 +453,27 @@ impl Hooks for Mod {
             &variants,
         )
         .expect("the embedded rail end part and verbatim rail palette decode");
+        // The nineteenth part is the six-layer vertical rail. All six of its
+        // chars (`y`/`~`, `k`, `m`, `g`, `T`) are already carried verbatim in
+        // `RAILS_PALETTE_JSON`, so only the 2,643-byte part is new. It is laid
+        // at y=248..253, above the end cap's y=236..241.
+        let rail_vertical = runtime::decode_city_with_variants(
+            runtime::RAILS_VERTICAL_PART_JSON,
+            runtime::RAILS_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded vertical rail part and verbatim rail palette decode");
+        // The twentieth part is the six-layer water-filled vertical rail. Six of
+        // its seven chars are already carried verbatim in `RAILS_PALETTE_JSON`;
+        // the `+` char is not, and the jar's `palettes/glass_full.json` declares it
+        // `minecraft:glass`, which the merged palette appends. It is laid at
+        // y=242..247, between the end cap and the vertical rail.
+        let rail_vertical_water = runtime::decode_city_with_variants(
+            runtime::RAILS_VERTICAL_WATER_PART_JSON,
+            runtime::RAILS_VERTICAL_WATER_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded vertical-water part and merged rail palette decode");
 
         // Request each distinct block id once. The registrar checks it against
         // the game's registry at load; an unknown id refuses the mod by name.
@@ -452,6 +496,8 @@ impl Hooks for Mod {
             .chain(rail_dungeon1.iter())
             .chain(rail_dungeon2.iter())
             .chain(rail_end.iter())
+            .chain(rail_vertical.iter())
+            .chain(rail_vertical_water.iter())
             .map(|p| p.block.clone())
             .collect();
         blocks.sort();
@@ -484,6 +530,8 @@ impl Hooks for Mod {
                 rail_dungeon1,
                 rail_dungeon2,
                 rail_end,
+                rail_vertical,
+                rail_vertical_water,
                 keys,
             },
         );

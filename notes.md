@@ -1,4 +1,4 @@
-# The Lost Cities — port notes (slices 1–19)
+# The Lost Cities — port notes (slices 1–20)
 
 Skills: superpowers/using-superpowers, brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
 
@@ -1244,6 +1244,231 @@ RAILEND_SELFTEST=1 -> FAIL: RAILEND_SELFTEST: the part authored 36 rail(s);
 All 21 earlier legs were re-run against 0.1.18 and stayed green; the new leg
 brings `check-e2e-logs.py the_lost_cities-e2e --strict` to **22/22**.
 
+## Slice 20 — the nineteenth, six-layer vertical rail (0.1.19)
+
+### The part as read from the cached jar (source first)
+
+Read verbatim from `ports/_shared/licence-cache/the-lost-cities.jar`
+(1,414,750 B, sha `666cd25d4915a2204693968d0052bbd78ea2e8df98c3537bad3943c078164bfd`,
+verified before any edit):
+`data/lostcities/lostcities/parts/rails_vertical.json`, **2,643 B**, sha256
+`2390fcb999a78b728d23903adc4cc4877e142c31340e5564b8e4fb9f733fc2d6` — matching
+the `## Next slice` measurement. It is `xsize: 16`, `zsize: 16`,
+`refpalette: "rails"`, **6 slices**, 480 non-space cells, every row 16 chars.
+Exact census measured from the bytes: `y` 318, `~` 143, `k` 15, `g` 2, `m` 1,
+`T` 1. The fifteen `k` cells are all at (x=8, y=1, z=0..7 and 9..15); the one
+`m` cell at (8,1,8), the two `g` cells at (7,1,8)/(9,1,8) and the one `T` cell
+at (7,4,7) — read from the bytes, not guessed. Embedded byte-identically in
+`runtime::RAILS_VERTICAL_PART_JSON` (sha256 verified in the source after
+rustfmt and again **inside the packed archive**). It is a raw string literal:
+no row contains the `"#` sequence that would close `r#"..."#`.
+
+All six chars are already declared verbatim in the carried
+`runtime::RAILS_PALETTE_JSON`: `y` (variant stonebrick), `~` (structure_void),
+`k` (`minecraft:rail[shape=north_south]`), `m` (`minecraft:powered_rail[powered=true,
+shape=north_south]`), `g` (`minecraft:redstone_torch[lit=true]`) and `T`
+(`minecraft:wall_torch[facing=north]`). So this slice introduces **no new id or
+palette entry**, exactly as the end-cap slice did.
+
+**Gate (before coding):** `evidence/the_lost_cities/rails-vertical-gate.log`
+records the jar sha/bytes/census, a python extraction of every part char from
+the verbatim `RAILS_PALETTE_JSON` literal, the generic multi-layer decoder at
+`runtime.rs:337` and `decode_city_with_variants` at `:614`, and the already-used
+registrar/`ChunkAccess` path in `lib.rs`. Result: **pass** — no new SDK symbol,
+decoder form or manifest key. (The first grep in that log missed the escaped
+quotes of the Rust literal; the python extraction immediately below it is the
+correct evidence and confirms all six chars.)
+
+No new decoder form, SDK API or manifest key: `variant`, `frompalette`, weighted
+`blocks` and generic multi-layer bounds already exist. `lib.rs` lays the part at
+y=248 (`RAILVERT_BASE_Y`, spanning y=248..253 above the end cap's y=236..241 —
+the last six-layer band inside the dimension's 256 height) and unions its block
+ids into the same one-time `block_key` request.
+
+### Red verbatim
+
+`evidence/the_lost_cities/rails-vertical-test-red.log`, before the part existed:
+two `error[E0425]: cannot find value 'RAILS_VERTICAL_PART_JSON' in this scope`
+(at the six-layer/480-cell shape assertion and at the 15-cell north_south id
+resolver), each with rustc's *similarly named constant `RAILS_3SPLIT_PART_JSON`*
+hint — `error: could not compile 'the_lost_cities' (lib test) due to 2 previous
+errors`, build-slot exit **101** (the log shows `forwarding test … to the remote
+runner`). The two new tests then passed green: **45 passed / 0 failed** (up from
+43), including `rails_vertical_tests::rails_vertical_k_resolves_to_fifteen_north_south_rails`,
+which pins the artefact's 15 `k` cells at their exact coordinates, the 480-cell
+census, the 1 `m` / 2 `g` / 1 `T` / 143 `~` counts, and the differential that
+the lower rail bend writes only 9 north_south rails with the same verbatim
+entry.
+
+### Both fits lines on the delivered 0.1.19 sha
+
+```
+The Lost Cities:
+0a875da  made for
+The Lost Cities:
+0b14f8a  fits
+```
+
+Both runs used `HORIZON_SDK_BASE=.sdk-mirror` and full 40-hex build shas, and
+were repeated on the final package (`sdk-fits-029.log`); no new API item was
+needed (132 API items). No local type or variant named `Block`/`Item` was
+introduced (the `fits` false-fail trap).
+
+### In-game leg: `blocked(in-game-green: launcher-sdk-assets)`
+
+The Rust/decoder/package gates are green, but the **in-game leg could not run**.
+Every launcher build attempt — the forwarded step, three local attempts via
+`launcher-game.sh build` (`BUILD_LOCAL=1` for that step only), a retry after
+clearing the stale `native/mods.incoming/the_lost_cities` staging dir, a clean
+staged-source build via the new `tools/build-game.sh`, and a direct
+`native-build --json` diagnostic — ended with the verbatim error:
+
+```
+error: The mod tools for the Nov 20 update were refused: missing SDK assets: runtime-x86_64-unknown-linux-gnu.tar.xz
+```
+
+The shared offline repair described in `var/autopilot/SDK-OUTAGE.md` was checked:
+`native/prebuilt/0a875da91dbb0fdcb7ba8c42c11341aa229af51a-x86_64-unknown-linux-gnu-client/{runtime,api}`
+exist with matching stamps (index `a0ec3d4b…`), and all 677 files in each stamp
+exist with the recorded sizes; the launcher still refused to use them for this
+port. Full attempt record: `evidence/the_lost_cities/rails-vertical-in-game-blocked.log`.
+**No green gameplay result is claimed for 0.1.19.** The new e2e leg is present
+in `tools/e2e.sh` but has no log; the 22 prior legs remain evidence for 0.1.18
+only (`check-e2e-logs.py the_lost_cities-e2e --strict` → `logs=22 ok=22`, all
+`EXIT:` lines intact). The calibrated assertion awaiting the SDK is:
+
+```
+ctl command "execute in lostcities:lostcity run execute if block 8 249 0 minecraft:rail[shape=north_south]"
+   -> {"chat":["Test passed"],"ok":true}
+ctl command "execute in lostcities:lostcity run fill 0 248 0 16 253 16 minecraft:air replace minecraft:rail[shape=north_south]"
+   -> {"chat":["Successfully filled 16 block(s)"],"ok":true}   # 15 in-chunk + 1 z=16 rim
+ctl command "fill 0 248 0 16 253 16 minecraft:air replace minecraft:rail[shape=north_south]"
+   -> {"chat":["No blocks were filled"],"ok":true}             # vanilla-noise control = 0
+RAILVERT_SELFTEST=1 -> inverted count expected 0 + EXIT:1
+```
+
+The 16 = 15 + 1 breakdown is byte-derived and differs from the end cap's 33 +
+3 rim attribution: every `k` cell is at local x=8, so chunk (1,0)'s local x=0
+(world x=16) is air; the extra cell comes from chunk (0,1)'s local z=0 (world
+z=16), where the same 16-row rail column repeats. No `-client` rim cell from
+x=16 contributes.
+
+## Slice 21 — the twentieth part and the re-cut to pin `11cd443` (0.1.20)
+
+This slice has three parts, in the order the brief fixed: **re-cut** the port to the campaign pin,
+**re-verify** the already-authored family set in game on that pin, then **add** one genuine family
+(`rails_vertical_water`).
+
+### 1. Re-cut `0a875da` -> `11cd443` (0.1.19 -> 0.1.20)
+
+`ports/tools/repin-port.sh the_lost_cities --bump patch --apply` (gate green first):
+
+```
+[native]
+ game = "26.3"
+-horizon = "0a875da91dbb0fdcb7ba8c42c11341aa229af51a"
++horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
+ mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+```
+
+`version` moved `0.1.19 -> 0.1.20` in both `horizon-mod.toml` and `Cargo.toml`; the hand-wrapped
+`description` is byte-identical (the script's targeted line edit). The move is strictly additive per
+`ARCHITECTURE.md` §5, so no code change was needed for the pin itself.
+
+### 2. The 0.1.19 family set re-verified on the new pin
+
+The prerequisite recorded in the previous `## Next slice` (the launcher SDK outage) is **cleared**:
+`launcher-game.sh` seeds the launcher's SDK index and a local signed channel, so the build no longer
+needs GitHub's 404ing release path. The nineteen-part leg now runs and is green:
+
+```
+PASS: the lostcity dimension answered, all nineteen decoded parts authored their own blocks in it ...
+EXIT:0
+```
+
+and the counterfactual is red as required (`SELFTEST=1` -> `FAIL: SELFTEST: the dimension answered;
+the inverted assertion expected no answer` + `EXIT:1`). The `blocked(in-game-green: launcher-sdk-assets)`
+state recorded for sections 15–20 is therefore **closed at this pin**; the vertical rail (slice 20) that
+was authored but never played is proven in game below, in the new leg's chain.
+
+### 3. The family — `parts/rails_vertical_water.json`
+
+Read verbatim from the cached jar before any edit
+(`ports/_shared/licence-cache/the-lost-cities.jar`, 1,414,750 B, sha `666cd25d…`):
+**2,643 B**, sha256 `7e2f949d8e27a293b94a36e904d9c713750267900a12888ca68ad617f33bdfc5`, matching the
+`## Next slice` measurement. `xsize: 16`, `zsize: 16`, `refpalette: "rails"`, **6 slices**, 480
+non-space cells, every row 16 chars. Byte census: `+` 80, `y` 238, `~` 143, `k` 15, `g` 2, `m` 1,
+`T` 1. All 80 `+` cells sit at local (x=6, dy=3/4), (x=10, dy=3/4) and (x=8, dy=5), z=0..15 — measured,
+not assumed.
+
+Six of the seven chars are already carried verbatim by `RAILS_PALETTE_JSON`. The `+` char is **not** in
+it; the jar's `palettes/glass_full.json` declares it verbatim as `{"char": "+", "block":
+"minecraft:glass"}`, so `RAILS_VERTICAL_WATER_PALETTE_JSON` carries the seventeen rail entries
+byte-identically (same order) **plus** that one entry. The shared rail palette is left untouched, so the
+eighteen earlier rail parts cannot change — a unit test pins that (`…_palette_adds_only_the_plus_entry`).
+The part is embedded byte-identically in `runtime::RAILS_VERTICAL_WATER_PART_JSON` as a raw literal
+(no row contains the `"#` sequence that would close `r#"..."#`). No block id or char was invented.
+
+**Placement:** y=242..247 (`RAILVERTWATER_BASE_Y`). There is no free six-layer band above y=248..253
+inside the dimension's 256 height, so this is the only disjoint slot; the three rail bands are pairwise
+disjoint — end cap 236..241, **water 242..247**, vertical rail 248..253.
+
+**Red verbatim** (`evidence/the_lost_cities/repin-11cd443/rails-vertical-water-test-red.log`, before the
+constants existed): `error[E0425]: cannot find value 'RAILS_VERTICAL_WATER_PART_JSON' in this scope`
+(x2), `… 'RAILS_VERTICAL_WATER_PALETTE_JSON' …` (x2) — `error: could not compile 'the_lost_cities'
+(lib test) due to 7 previous errors`. The three new tests then passed green: **48 passed / 0 failed**
+(up from 45).
+
+### The in-game defect this slice found (a stale binary, not a port defect)
+
+The first default leg after the wiring failed at `execute if block 6 245 0 minecraft:glass` ->
+`Test failed`, and a probe found **zero** glass anywhere in y=240..255 while the unit tests were green.
+Cause: `launcher-game.sh build` compiled the new package into its own version tree but the **exported
+game was still the 12:21 build**, whose source predates the part (`grep -c rail_vertical_water` on the
+exported tree = 0). Re-running the build refreshed the export (5 references, 12:44) and the leg passed.
+Recorded because it is the campaign's recurring class of trap: a run of the wrong binary reads exactly
+like a code failure.
+
+### In-game `ctl` transcript (0.1.20, pin 11cd443, seed 20261105)
+
+```
+ctl command "execute in lostcities:lostcity run execute if block 6 245 0 minecraft:glass"
+   -> {"chat":["Test passed"],"ok":true}                       # one measured + cell, dy=3 -> y=245
+ctl command "execute in lostcities:lostcity run fill 0 242 0 16 247 16 minecraft:air replace minecraft:glass"
+   -> {"chat":["Successfully filled 85 block(s)"],"ok":true}    # 80 in-chunk + 5 from the z=16 rim
+ctl command "fill 0 242 0 16 247 16 minecraft:air replace minecraft:glass"
+   -> {"chat":["No blocks were filled"],"ok":true}             # vanilla-noise control = 0
+RAILVERTWATER_SELFTEST=1
+   -> FAIL: RAILVERTWATER_SELFTEST: the part authored 85 glass block(s); the inverted assertion
+      expected 0
+   -> EXIT:1
+PASS: the lostcity dimension answered, all twenty decoded parts authored their own blocks in it (...)
+EXIT:0
+```
+
+The **85** is byte-derived: 80 in-chunk `+` cells, plus the single z=16 rim of chunk (0,1) picked up by
+the inclusive 17×17 window for every `+` column that repeats there. No x=16 rim contributes, because no
+`+` sits at local x=16 (measured: the cell columns are x=6/8/10 only).
+
+### Gate lines on the delivered 0.1.20 sha
+
+```
+$ cargo-horizon-mod check ports/the_lost_cities/the_lost_cities.hmod
+the_lost_cities 0.1.20 (native-mod, format native-1/11cd4438f756aa5ed1fb90802dfde0cf7a9e38be/e59da9094f0c2fdda6c627fe9eff22dec6a906f0, for 26.3)
+  54538 bytes, SHA-256 5148ab683bc484b2f90dd7b5fac628f3c4112f6e21c35abb5f0080bf062893ea, unsigned
+
+$ cargo-horizon-mod fits ports/the_lost_cities/the_lost_cities.hmod --build 11cd443
+The Lost Cities:
+11cd443  made for
+```
+
+`cargo test --offline` -> **48 passed / 0 failed**; `clippy --all-targets -- -D warnings` clean;
+`fmt --check` clean. `check-e2e-logs.py the_lost_cities-e2e --strict` -> `logs=28 ok=28 missing-exit=0
+bad-exit=0` (the 0.1.20 default + selftest legs are the two new logs in
+`evidence/the_lost_cities/repin-11cd443/`).
+
+Skills: superpowers/using-superpowers, brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
+
 ## Gaps / blocked symbols (measured, not guessed)
 
 - **`configured-feature-not-registered`** — the two carried `worldgen/feature/*.json`
@@ -1268,10 +1493,11 @@ brings `check-e2e-logs.py the_lost_cities-e2e --strict` to **22/22**.
   `data/lostcities/lostcities/*.json` files (private
   `parts`/`buildings`/`palettes`/`multibuildings`/… schema; the pin's
   `mod_content.rs` worldgen bundle names only vanilla kinds), the port writes a
-  clean-room decoder and decodes **eighteen parts** (`street_straight`,
+  clean-room decoder and decodes **nineteen parts** (`street_straight`,
   `building1_1`, `rails_horizontal`, `rails_bend`, `rails_3split`, `rails_down2`, `rails_down1`, `building1_2`, `center00_1`,
   `shopping_open01_1`, `stairsnormal`, `stairsbig`, `building1_3`, `center00_2`,
-  `library10_2`, `rail_dungeon1`, `rail_dungeon2`, `rails_horizontal_end`) plus their palette/variant entries. The **other 190 parts**, 38 buildings,
+  `library10_2`, `rail_dungeon1`, `rail_dungeon2`, `rails_horizontal_end`,
+  `rails_vertical`) plus their palette/variant entries. The **other 189 parts**, 38 buildings,
   31 palettes, 15 multibuildings, 12 variants, 6 scattered and all
   `citystyles`/`styles`/`worldstyles` are still blocked — no decoder was written
   for them.
@@ -1281,7 +1507,7 @@ brings `check-e2e-logs.py the_lost_cities-e2e --strict` to **22/22**.
   be an invented structure, so none is registered.
 - **Not in the artefact:** no item, block, model, recipe, advancement, biome or
   structure files (census above).
-- **Deferred:** the remaining 190 parts, the spheres and the other rail-dungeon
+- **Deferred:** the remaining 189 parts, the spheres and the other rail-dungeon
   parts, the config GUI/18 GUI textures, the editor/commands/network classes.
 
 ## Upstream defects fixed
@@ -1309,7 +1535,7 @@ brings `check-e2e-logs.py the_lost_cities-e2e --strict` to **22/22**.
 | language file (`en_us.json`) | carried | verbatim, data contract; no in-game text assertion (the key is a generator name, not surfaced by the pin) |
 | custom features (2) + biome modifiers (2) | `blocked(configured-feature-not-registered)` | 0 API matches for a feature/placement registrar; not packed |
 | vanilla terrain replacement / city mixins | `blocked(level_reset:R11)` | `surface.json` 0 matches; R11 refuses the manifest key; only the mod's own level is generated, not vanilla's |
-| 322 internal generator JSON files | 18 parts decoded / 190 `blocked(no-city-data-decoder)` | clean-room decoder for `street_straight`, the six-layer `building1_1`, the six-layer `rails_horizontal`, the six-layer `rails_bend`, the six-layer `rails_3split`, the eighteen-layer `rails_down2`, the twelve-layer `rails_down1`, the six-layer `building1_2`, the six-layer `center00_1`, the six-layer `shopping_open01_1`, the seven-layer 6x11 `stairsnormal`, the seven-layer 6x12 `stairsbig`, the six-layer `building1_3`, the six-layer `center00_2`, the six-layer `library10_2`, the six-layer `rail_dungeon1`, the six-layer `rail_dungeon2` and the six-layer `rails_horizontal_end`, with `variant`/`frompalette`/weighted/multi-layer support; the other 190 parts and all buildings/palettes/multibuildings have no decoder; not packed |
+| 322 internal generator JSON files | 20 parts decoded / 188 `blocked(no-city-data-decoder)` | clean-room decoder for `street_straight`, the six-layer `building1_1`, the six-layer `rails_horizontal`, the six-layer `rails_bend`, the six-layer `rails_3split`, the eighteen-layer `rails_down2`, the twelve-layer `rails_down1`, the six-layer `building1_2`, the six-layer `center00_1`, the six-layer `shopping_open01_1`, the seven-layer 6x11 `stairsnormal`, the seven-layer 6x12 `stairsbig`, the six-layer `building1_3`, the six-layer `center00_2`, the six-layer `library10_2`, the six-layer `rail_dungeon1`, the six-layer `rail_dungeon2`, the six-layer `rails_horizontal_end`, the six-layer `rails_vertical` and the six-layer `rails_vertical_water`, with `variant`/`frompalette`/weighted/multi-layer support; the other 188 parts and all buildings/palettes/multibuildings have no decoder; not packed |
 | horizontal rail line (`parts/rails_horizontal.json` + `palettes/rails.json`) | **tested** | 45 east-west rails + 3 powered rails decoded from the artefact's ids; laid at y=54; in-game fill-replace of `minecraft:rail` at y=50..64 → **48 blocks**, vanilla-noise Overworld → **0**, `RAILS_SELFTEST=1` → `EXIT:1` |
 | rail bend (`parts/rails_bend.json` + `palettes/rails.json`) | **tested** | 9 north_south + 2 powered north_south + 1 north_west + 1 south_west + 14 east_west + 2 powered east_west rails decoded from the artefact's ids; laid at y=36; in-game fill-replace of `minecraft:rail[shape=north_south]` at y=30..44 → **10 blocks** (9 in-chunk + 1 from the inclusive 17×17 window), vanilla-noise Overworld → **0**, `BEND_SELFTEST=1` → `EXIT:1` |
 | three-way rail split (`parts/rails_3split.json` + `palettes/rails.json`) | **tested** | 1 north_east + 1 south_east + 9 north_south + 2 powered north_south + 26 east_west + 4 powered east_west rails decoded from the artefact's ids (byte-identical part, sha `b0c8bd61…`); laid at y=18; in-game fill-replace of `minecraft:rail[shape=north_east]` at y=12..26 → **1 block**, vanilla-noise Overworld → **0**, `SPLIT_SELFTEST=1` → `EXIT:1` |
@@ -1326,15 +1552,19 @@ brings `check-e2e-logs.py the_lost_cities-e2e --strict` to **22/22**.
 | six-layer rail dungeon (`parts/rail_dungeon1.json` + merged palette) | **tested** | 17 `!` `minecraft:iron_block` (the jar's weighted diamond/gold/emerald/iron list resolved deterministically), 382 `~` structure_void + 4 `C` chest + 6 spawner + 1,127 stonebrick-variant cells decoded from the artefact's ids (2,643-byte part, sha `1216e334…`, byte-identical raw literal with `refpalette: rails`; the one new `!` weighted entry copied verbatim from `palettes/common.json` onto the carried centre palette plus its two rail `y`/`~` entries); laid at y=212..217; in-game fill-replace of `minecraft:iron_block` at y=212..217 → **17 blocks**, vanilla-noise Overworld → **0**, property-exact read-back at (10,214,6) → `Test passed`, `RAILDUNGEON1_SELFTEST=1` → `EXIT:1` |
 | second six-layer rail dungeon (`parts/rail_dungeon2.json` + the same verbatim palette) | **tested** | 3 `!` `minecraft:iron_block` cells at (9,2,8)/(9,2,9)/(9,2,10), 2 `F` `minecraft:cobweb` cells, 380 `~` structure_void + 3 spawner + 1,148 stonebrick-variant cells decoded from the artefact's ids (2,643-byte part, sha `6b5081f1…`, byte-identical raw literal with `refpalette: rails`; it reuses the first dungeon's 19-entry palette verbatim, so **no new id**); laid at y=224..229, the disjoint band above rail_dungeon1's y=212..217; in-game fill-replace of `minecraft:iron_block` at y=224..229 → **exactly 3 blocks** (vs 17 already cleared in the lower band), vanilla-noise Overworld → **0**, property-exact read-back at (9,226,8) → `Test passed`, `RAILDUNGEON2_SELFTEST=1` → `EXIT:1` |
 | six-layer rail end cap (`parts/rails_horizontal_end.json` + the same verbatim rail palette) | **tested** | 33 `e` `minecraft:rail[shape=east_west]` + 3 `f` powered east-west rails + 2 `g` redstone torches + 1 `T` wall torch + 314 `~` structure_void + 589 stonebrick-variant cells decoded from the artefact's ids (2,643-byte part, sha `6e302fa0…`, byte-identical raw literal with `refpalette: rails`; all six chars are already carried by `RAILS_PALETTE_JSON`, so **no new id or palette entry**); laid at y=236..241, the disjoint band above rail_dungeon2's y=224..229; in-game fill-replace of `minecraft:rail` at y=236..241 → **36 blocks** (33 in-chunk + 3 from the inclusive 17×17 window's x=16 rim, calibrated against the lower line's 48 = 45 + 3), vanilla-noise Overworld → **0**, property-exact read-back at (0,237,5) → `Test passed`, `RAILEND_SELFTEST=1` → `EXIT:1` |
+| six-layer vertical rail (`parts/rails_vertical.json` + the same verbatim rail palette) | **tested** | 15 `k` `minecraft:rail[shape=north_south]` + 1 `m` powered north_south + 2 `g` redstone torches + 1 `T` wall torch + 143 `~` structure_void + 318 stonebrick-variant cells decoded from the artefact's ids (2,643-byte part, sha `2390fcb9…`, byte-identical raw literal with `refpalette: rails`; all six chars already carried by `RAILS_PALETTE_JSON`, so **no new id or palette entry**); laid at y=248..253; **re-verified in game on pin 11cd443** — in-game fill-replace of `minecraft:rail[shape=north_south]` at y=248..253 → **16 blocks** (15 in-chunk `k` cells + 1 z=16 rim from chunk (0,1), every `k` cell at local x=8), vanilla-noise Overworld → **0**, property-exact read-back at (8,249,0) → `Test passed`, `RAILVERT_SELFTEST=1` → `EXIT:1` |
+| six-layer water-filled vertical rail (`parts/rails_vertical_water.json` + merged palette) | **tested** | 80 `+` `minecraft:glass` + 15 `k` north_south rails + 1 `m` powered north_south + 2 `g` redstone torches + 1 `T` wall torch + 143 `~` structure_void + 238 stonebrick-variant cells decoded from the artefact's ids (2,643-byte part, sha `7e2f949d…`, byte-identical raw literal with `refpalette: rails`; the one new `+` entry copied verbatim from the jar's `palettes/glass_full.json`, with a unit test proving the rail palette itself is untouched); laid at y=242..247, disjoint from the end cap's 236..241 and the vertical rail's 248..253; in-game fill-replace of `minecraft:glass` at y=242..247 → **85 blocks** (80 in-chunk `+` cells + 5 z=16 rim cells from chunk (0,1); the cell columns are local x=6/8/10, so no x=16 rim), vanilla-noise Overworld → **0**, property-exact read-back at (6,245,0) → `Test passed`, `RAILVERTWATER_SELFTEST=1` → `FAIL` + `EXIT:1` |
 | structure types assembled in Java | `blocked(no-structure-type-for-cities)` | no carried structure JSON for a jigsaw; none invented |
 | 5 legacy `.lang` files, 18 GUI textures, Java classes, editor/commands/GUI | not ported (out of tier) | no carried art; no equivalent hook or screen at this pin |
 | items/blocks/models/recipes/advancements/biomes | not in artefact | census above |
 
-## Verification (fresh, 2026-11-25, version 0.1.18)
+## Verification (fresh, 2026-11-25, version 0.1.19)
 
-Pin `0a875da…`, mixins `e59da909…`, package **`the_lost_cities.hmod` 51,306 B,
-SHA-256 `4708adf3cf42fda0364426d5f36c65808671b7c526b5175d98fac8ee0bffecb3`,
-17 entries**. Full table in [`VALIDATION.md`](VALIDATION.md).
+Pin `0a875da…`, mixins `e59da909…`, package **`the_lost_cities.hmod` 52,526 B,
+SHA-256 `430e4555c7992814f775dfda23608d3b21cb091e14d47e78a291ee83215068f3`,
+17 entries**. Full table in [`VALIDATION.md`](VALIDATION.md). The game leg is
+**`blocked(in-game-green: launcher-sdk-assets)`** for this version; the 22 e2e
+logs below are the 0.1.18 run, retained as the last green in-game evidence.
 
 - `tools/carry.py --check` green against the final tree (9 carried, 2 loot tables
   shape-upgraded); `check-recipe-types.py`/`check-manifest-deps.py` clean (no
@@ -1354,13 +1584,14 @@ SHA-256 `4708adf3cf42fda0364426d5f36c65808671b7c526b5175d98fac8ee0bffecb3`,
   unresolved `CENTER00_2_PART_JSON`/`CENTER00_2_PALETTE_JSON` and slice 16's 3
   unresolved `LIBRARY_10_2_PART_JSON`/`LIBRARY_10_2_PALETTE_JSON` and slice 17's
   3 unresolved `RAIL_DUNGEON1_PART_JSON`/`RAIL_DUNGEON1_PALETTE_JSON` and slice
-  18's 3 unresolved `RAIL_DUNGEON2_PART_JSON`/`RAIL_DUNGEON2_PALETTE_JSON` and
-  slice 19's 2 unresolved `RAILS_HORIZONTAL_END_PART_JSON` symbols above.
-  Final suite: **43 passed / 0 failed**; `cargo clippy --all-targets -- -D
+  18's 3 unresolved `RAIL_DUNGEON2_PART_JSON`/`RAIL_DUNGEON2_PALETTE_JSON`,
+  slice 19's 2 unresolved `RAILS_HORIZONTAL_END_PART_JSON` and slice 20's 2
+  unresolved `RAILS_VERTICAL_PART_JSON` symbols above.
+  Final suite: **45 passed / 0 failed**; `cargo clippy --all-targets -- -D
   warnings` clean (0 warnings); `rustfmt --check` clean. `sdk-test.log`
-  regenerated for 0.1.18 **after** the final build.
-- `cargo horizon-mod check` on the package: *0.1.18,
-  native-1/0a875da…, 51,306 bytes, sha 4708adf3…*. No new API item or SDK
+  regenerated for 0.1.19 **after** the final build.
+- `cargo horizon-mod check` on the package: *0.1.19,
+  native-1/0a875da…, 52,526 bytes, sha 430e4555…*. No new API item or SDK
   surface was needed (132 API items).
 - `fits --build <full 0a875da sha>`: **`made for`**. `fits --build <full 0b14f8a
   sha>`: **`fits`** — the chunk-generator registrar and `DimensionSettings`
@@ -1369,32 +1600,35 @@ SHA-256 `4708adf3cf42fda0364426d5f36c65808671b7c526b5175d98fac8ee0bffecb3`,
   `HORIZON_SDK_BASE=.sdk-mirror` (a local mirror of the signed in-tree SDK
   assets) and full 40-hex build shas. No local type or variant named
   `Block`/`Item` was introduced (the false-fail trap).
-- Launcher native build: **`Compiling the_lost_cities (1 of 1)`**, new tag
-  `native-0a875da-b173507aacf6`; `native-mods.json` names **0.1.18** (checked
-  before the legs, so a concurrent build's prune cannot make the legs test a
-  stale mod). The previous 0.1.17 tag `native-0a875da-8e4c8de453c1` also
-  carried this mod after the build, so it was moved aside to
-  `~/.cache/horizon-e2e/retired-tags/`; exactly one installed `native-*` tag then
-  carried the_lost_cities (0.1.18), and no exit 10 from a concurrent native build
-  occurred. `BUILD_LOCAL=1` was set **for that step only** (the far box lacks
-  `libxkbcommon-x11.so.0`); all Rust test/check/clippy/fmt/build/fits steps still
-  forwarded to AdLf-PC with no `BUILD_LOCAL`.
+- Launcher native build for 0.1.19: **`blocked(in-game-green: launcher-sdk-assets)`**.
+  Every route ended with the verbatim error
+  `error: The mod tools for the Nov 20 update were refused: missing SDK assets: runtime-x86_64-unknown-linux-gnu.tar.xz`
+  — forwarded step (exit 127, script absent on the remote), local
+  `launcher-game.sh build` (`BUILD_LOCAL=1` for that step only, three attempts),
+  a retry after clearing the stale `mods.incoming/the_lost_cities` dir, a clean
+  staged-source build through the new `tools/build-game.sh`, and a direct
+  `native-build --json` probe. The shared offline cache repair was checked and
+  its stamps/files are intact, but the launcher still refused. No native tag
+  was produced for 0.1.19 and **no in-game result is claimed**. See
+  `evidence/the_lost_cities/rails-vertical-in-game-blocked.log`. All Rust
+  test/check/clippy/fmt/build/fits steps forwarded to AdLf-PC with no
+  `BUILD_LOCAL`.
 - `verify-sdk-package.py the_lost_cities` → **1/1** (incl. "package matches the
   tree" — README/manifest/Cargo/src edited before the final build, and the
-  2,643-byte `rails_horizontal_end` part verified byte-identically (sha
-  `6e302fa0…`) inside the packed archive);
+  2,643-byte `rails_vertical` part verified byte-identically (sha
+  `2390fcb9…`) inside the packed archive);
   `check-e2e-logs.py the_lost_cities-e2e --strict` →
   `logs=22 ok=22 missing-exit=0 bad-exit=0`;
   `check-skills.py --notes ports/the_lost_cities --strict` → PASS;
   `tools/carry.py --check` → 9 carried; `check-recipe-types.py`/`check-manifest-deps.py`
-  clean. All 22 legs were run against 0.1.18 with `E2E_TMP` taken from
+  clean. All 22 logged legs were run against **0.1.18** with `E2E_TMP` taken from
   `launcher-game.sh env` (`/home/adlf/.cache/horizon-e2e/scratch`, not `/tmp`),
-  each blocking in its own slot until `EXIT:`. The new default leg authored
-  **36** east-west rails at y=236..241 (33 in-chunk + 3 rim) with a property-exact
-  `Test passed` read-back at (0,237,5), and 0 on the vanilla-noise control; no
-  harness defect surfaced this slice.
+  each blocking in its own slot until `EXIT:`. That version's default leg
+  authored **36** east-west rails at y=236..241 (33 in-chunk + 3 rim) with a
+  property-exact `Test passed` read-back at (0,237,5), and 0 on the vanilla-noise
+  control. No 0.1.19 game leg ran, so none of those logs proves 0.1.19.
 
-### In-game `ctl` transcript (The End + lostcity, seed 20261105, offscreen, creative)
+### In-game `ctl` transcript (0.1.18; The End + lostcity, seed 20261105, offscreen, creative — retained as the last green game evidence)
 
 ```
 vanilla control: execute in lostcities:lostcity run say LC_DIM_PRESENT
@@ -1563,39 +1797,49 @@ the 0.1.2 logs are retired to `retired-0.1.2/`.
 
 ## Next slice
 
-**Family:** decode `parts/rails_vertical.json`, the vertical sibling of the
-two decoded horizontal rail parts. Measured from the cached jar before this
-proposal (sha `666cd25d…`, `unzip -p` + byte census): **2,643 B**, sha256
-`2390fcb999a78b728d23903adc4cc4877e142c31340e5564b8e4fb9f733fc2d6`;
-`xsize: 16`, `zsize: 16`, `refpalette: "rails"`, **6 slices**, 480 non-space
-cells. Exact census: `y` 318, `~` 143, `k` 15, `g` 2, `m` 1, `T` 1 — all six
-chars already carried verbatim by `RAILS_PALETTE_JSON` (and the stonebrick
-variant), so this part adds **no new id or palette entry**. Embed the part
-byte-identically, re-verify its sha after rustfmt and inside the packed archive,
-and invent no id or char.
+**Prerequisite:** the launcher SDK outage must clear first — as soon as
+`runtime-x86_64-unknown-linux-gnu.tar.xz` downloads again (or the offline repair
+is accepted for this port), re-run the already-authored 0.1.19 in-game leg and
+verify its `EXIT:` lines before starting a new part. That is a re-verification
+slice in its own right and is the first thing to dispatch.
 
-**Gap line:** the coverage table above, *"18 parts decoded / 190
-`blocked(no-city-data-decoder)` … the other 190 parts and all buildings/
-palettes/multibuildings have no decoder"*. The new slice moves the count to 19 / 189.
+**Family:** decode `parts/rails_vertical_water.json`, the water-filled sibling
+of the vertical rail. Measured from the cached jar before this proposal (sha
+`666cd25d…`, `unzip -p` + byte census): **2,643 B**, sha256
+`7e2f949d8e27a293b94a36e904d9c713750267900a12888ca68ad617f33bdfc5`;
+`xsize: 16`, `zsize: 16`, `refpalette: "rails"`, **6 slices**, 480 non-space
+cells. Exact census: `+` 80, `y` 238, `~` 143, `k` 15, `g` 2, `m` 1, `T` 1.
+The `+` char is **absent** from `RAILS_PALETTE_JSON`; the jar's
+`palettes/glass_full.json` declares it verbatim as
+`{"char": "+", "block": "minecraft:glass"}`. That one entry must be copied
+byte-for-byte onto the rail palette (as earlier slices did for `W`/`Q`/`C`),
+making `minecraft:glass` the clean in-game differential. Red first: a
+`rails_vertical_water_tests` module with a 6-layer/480-cell shape assertion and
+an 80-cell `minecraft:glass` assertion against missing
+`RAILS_VERTICAL_WATER_PART_JSON` must fail to compile.
+
+**Gap line:** the coverage table above, *"19 parts decoded / 189
+`blocked(no-city-data-decoder)` … the other 189 parts and all buildings/
+palettes/multibuildings have no decoder"*. The new slice moves the count to 20 / 188.
 
 **Tier fit:** `deep` worldgen; the registrar/`ChunkAccess` surface and the
 generic `variant`/`frompalette`/weighted/multi-layer decoder are proven by
-slices 2–19. One more 16x16 six-layer part needs no new decoder form, SDK API,
-renderer or manifest key. Place it at y=248..253, the next sealed band above
-the rail end cap (y=236..241) inside the dimension's 256 height (max y=255).
-Red first: a `rails_vertical_tests` module with a 6-layer/480-cell shape
-assertion and a 15-cell `minecraft:rail[shape=north_south]` assertion against
-missing `RAILS_VERTICAL_PART_JSON` must fail to compile.
+slices 2–20. One more 16x16 six-layer part needs no new decoder form, SDK API,
+renderer or manifest key — only the one verbatim glass-palette entry. There is
+no free six-layer band above y=248..253 inside the dimension's 256 height, so
+lay it at y=242..247, the sealed band directly below the vertical rail and
+above the end cap (y=236..241); the two parts remain disjoint.
 
 **Concrete `ctl` assertion:** run
-`ctl command "execute in lostcities:lostcity run fill 0 248 0 16 253 16 minecraft:air replace minecraft:rail[shape=north_south]"`
-and assert a parsed count of exactly **16** — the part's 15 in-chunk `k` cells
-plus 1 picked up from the x=16 rim of chunk (1,0) by the inclusive 17×17 window,
-the same calibration that made the bend read 10 = 9 + 1; the lower bend's 9 were
-already cleared at y=36..41. Repeat on the vanilla-noise control and assert
-`No blocks were filled`, then `RAILVERT_SELFTEST=1` inverts the count and ends
-`EXIT:1`. A property-exact
-`execute in lostcities:lostcity run execute if block 8 249 0 minecraft:rail[shape=north_south]`
-read-back at a measured `k` coordinate returns `Test passed`. All twenty-two
-existing legs stay green (`check-e2e-logs.py the_lost_cities-e2e --strict` →
-23/23 logs).
+`ctl command "execute in lostcities:lostcity run fill 0 242 0 16 247 16 minecraft:air replace minecraft:glass"`
+and assert a parsed count of exactly **85** — 80 in-chunk `+` cells (x=6/10 at
+dy=3/4 and x=8 at dy=5, all z=0..15) plus **5** cells picked up from the z=16
+rim of chunk (0,1) by the inclusive 17×17 window; every `+` cell is at local
+x=6/8/10, so the x=16 rim contributes none. Repeat on the vanilla-noise
+control and assert `No blocks were filled`, then
+`RAILVERTWATER_SELFTEST=1` inverts the count and ends `EXIT:1`. A
+property-exact
+`execute in lostcities:lostcity run execute if block 6 245 0 minecraft:glass`
+read-back at a measured `+` coordinate returns `Test passed`. All 22 existing
+logged legs stay green (`check-e2e-logs.py the_lost_cities-e2e --strict` →
+23/23 logs once the 0.1.19 leg is green).

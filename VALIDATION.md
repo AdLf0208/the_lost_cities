@@ -1,4 +1,4 @@
-# The Lost Cities — validation record (v0.1.18)
+# The Lost Cities — validation record (v0.1.19)
 
 Pin **`0a875da91dbb0fdcb7ba8c42c11341aa229af51a`**, mixins
 `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, game 26.3 (Nightly
@@ -41,8 +41,12 @@ via the verbatim common furniture list), proven at y=224..229 with exactly three
 iron blocks in the disjoint upper band, and 0.1.18 the eighteen-part six-layer
 rail end cap from `parts/rails_horizontal_end.json`, whose 33 `e` cells reuse the
 verbatim rail palette at y=236..241 and read 36 in game (33 in-chunk plus 3 from
-the fill window's x=16 rim, calibrated against the lower line's 48 = 45 + 3).
-Cargo and the manifest agree at 0.1.18.
+the fill window's x=16 rim, calibrated against the lower line's 48 = 45 + 3),
+and 0.1.19 the nineteenth, six-layer vertical rail from
+`parts/rails_vertical.json`, whose 15 `k` cells reuse the verbatim rail palette
+at y=248..253 and whose in-game leg is currently
+`blocked(in-game-green: launcher-sdk-assets)`.
+Cargo and the manifest agree at 0.1.19.
 The orchestrator publishes; this port does not touch registry/PR/ledger.
 
 ## The deliverable
@@ -50,9 +54,9 @@ The orchestrator publishes; this port does not touch registry/PR/ledger.
 | | |
 |---|---|
 | package | `ports/the_lost_cities/the_lost_cities.hmod` |
-| size | **51,306 B** |
-| SHA-256 | `4708adf3cf42fda0364426d5f36c65808671b7c526b5175d98fac8ee0bffecb3` |
-| version | 0.1.18 (manifest + Cargo.toml) |
+| size | **52,526 B** |
+| SHA-256 | `430e4555c7992814f775dfda23608d3b21cb091e14d47e78a291ee83215068f3` |
+| version | 0.1.19 (manifest + Cargo.toml) |
 | entries | 17 (6 tags + 2 loot tables + 1 lang + manifest/Cargo/src/docs/uses.json) |
 | packed Cargo.lock | none |
 | runtime | `src/runtime.rs` byte-identical in tree and package (`3a2bd7b608ce`) |
@@ -71,6 +75,7 @@ The orchestrator publishes; this port does not touch registry/PR/ledger.
 | embedded rail-dungeon part | 2,643 B, sha256 `1216e3346e3be52eb2b5f93b39816e9f0305c45101fb393614f198d95204225c`, byte-identical to the jar's `parts/rail_dungeon1.json` (16x16, 6 slices, 1,536 cells: `y` 1127 / `~` 382 / `!` 17 / `C` 4 / `1` 3 / `4` 3; raw literal with `refpalette: rails`) — verified in the source after rustfmt **and inside the packed archive**; its one new `!` weighted entry (diamond/gold/emerald/iron) is copied verbatim from `palettes/common.json` and resolves all 17 cells to `minecraft:iron_block` |
 | embedded second rail-dungeon part | 2,643 B, sha256 `6b5081f14b4cbf30d5cc771c9bd3d5ed8ae82d8dad8b3bfa4190fb9b218bb2f5`, byte-identical to the jar's `parts/rail_dungeon2.json` (16x16, 6 slices, 1,536 cells: `y` 1148 / `~` 380 / `1` 3 / `!` 3 / `F` 2; raw literal with `refpalette: rails`) — verified in the source after rustfmt **and inside the packed archive**; it reuses the first dungeon's verbatim 19-entry palette (`!` → iron, `F` → cobweb) with **no new id or palette entry** |
 | embedded rail end-cap part | 2,643 B, sha256 `6e302fa0ba450e26eae406b1f9219817a5e5bd41cd46fbc11e32c5587d3cd529`, byte-identical to the jar's `parts/rails_horizontal_end.json` (16x16, 6 slices, 942 cells: `y` 589 / `~` 314 / `e` 33 / `f` 3 / `g` 2 / `T` 1; raw literal with `refpalette: rails`) — verified in the source after rustfmt **and inside the packed archive**; all six chars are already carried by `RAILS_PALETTE_JSON`, so **no new id or palette entry** |
+| embedded vertical-rail part | 2,643 B, sha256 `2390fcb999a78b728d23903adc4cc4877e142c31340e5564b8e4fb9f733fc2d6`, byte-identical to the jar's `parts/rails_vertical.json` (16x16, 6 slices, 480 cells: `y` 318 / `~` 143 / `k` 15 / `g` 2 / `m` 1 / `T` 1; raw literal with `refpalette: rails`, all `k` cells at x=8) — verified in the source after rustfmt **and inside the packed archive**; all six chars are already carried by `RAILS_PALETTE_JSON`, so **no new id or palette entry** |
 
 ## Gates (fresh, against the delivered bytes)
 
@@ -95,20 +100,21 @@ The orchestrator publishes; this port does not touch registry/PR/ledger.
 | rail-dungeon red (slice 17) | before rail_dungeon1 data | **FAIL**, 3 unresolved `RAIL_DUNGEON1_PART_JSON`/`RAIL_DUNGEON1_PALETTE_JSON`, exit 101 | `raildungeon1-test-red.log` |
 | second rail-dungeon red (slice 18) | before rail_dungeon2 data | **FAIL**, 3 unresolved `RAIL_DUNGEON2_PART_JSON`/`RAIL_DUNGEON2_PALETTE_JSON`, exit 101 | `raildungeon2-test-red.log` |
 | rail end-cap red (slice 19) | before rails_horizontal_end data | **FAIL**, 2 unresolved `RAILS_HORIZONTAL_END_PART_JSON`, exit 101 | `rails-end-test-red.log` |
-| unit tests | `cargo test --offline` | **43 passed, 0 failed** | `evidence/the_lost_cities/sdk-test.log` (regenerated after the final build) |
+| vertical-rail red (slice 20) | before rails_vertical data | **FAIL**, 2 unresolved `RAILS_VERTICAL_PART_JSON`, exit 101 | `rails-vertical-test-red.log` |
+| unit tests | `cargo test --offline` | **45 passed, 0 failed** | `evidence/the_lost_cities/sdk-test.log` (regenerated after the final build) |
 | lints | `cargo clippy --all-targets --offline -- -D warnings` | exit 0, 0 warnings | `sdk-clippy-028.log` |
 | format | `rustfmt --edition 2024 --check src/{lib,runtime}.rs` | clean | `sdk-fmt-check-028.log` |
 | SDK check (source) | `cargo horizon-mod check` | *132 API items; Made for 0a875da* | `sdk-check-028.log` |
-| package check | `cargo horizon-mod check the_lost_cities.hmod` | *0.1.18, native-1/0a875da…, 51,306 bytes, sha 4708adf3…* | `sdk-package-check-028.log` |
-| fits (pin) | `cargo horizon-mod fits … --build <full 0a875da sha>` | **`made for`**, exit 0 | `sdk-fits-028-0a875da.log` |
-| fits (other build) | `cargo horizon-mod fits … --build <full 0b14f8a sha>` | **`fits`**, exit 0 — registrar + DimensionSettings exist in both builds; only the Rust decoder/embedded jar data are ours | `sdk-fits-028-0b14f8a.log` |
+| package check | `cargo horizon-mod check the_lost_cities.hmod` | *0.1.19, native-1/0a875da…, 52,526 bytes, sha 430e4555…* | `sdk-package-check-029.log` |
+| fits (pin) | `cargo horizon-mod fits … --build <full 0a875da sha>` | **`made for`**, exit 0 | `sdk-fits-029.log` |
+| fits (other build) | `cargo horizon-mod fits … --build <full 0b14f8a sha>` | **`fits`**, exit 0 — registrar + DimensionSettings exist in both builds; only the Rust decoder/embedded jar data are ours | `sdk-fits-029.log` |
 | package gate | `verify-sdk-package.py the_lost_cities` | **1/1**, incl. "package matches the tree" | — |
 | skills gate | `check-skills.py --notes ports/the_lost_cities --strict` | PASS | — |
 | recipe types / manifest deps | `check-recipe-types.py` / `check-manifest-deps.py` | ok / no SDK package | — |
 
 README.md, horizon-mod.toml, Cargo.toml and `src/` were edited **before** the
 final build, so the whole-archive-vs-tree gate is green; `sdk-test.log` was
-regenerated for 0.1.18 after the build. The 2,643-byte `rail_dungeon1` part and
+regenerated for 0.1.19 after the build. The 2,643-byte `rail_dungeon1` part and
 its one new `palettes/common.json` entry (`!` → weighted diamond/gold/emerald/
 iron, resolving to `minecraft:iron_block`) were read from the jar before the
 edit and verified byte-identically in the source after rustfmt and in the
@@ -120,9 +126,13 @@ palette, so no new id or entry was introduced. The 2,643-byte
 `rails_horizontal_end` part (sha `6e302fa0…`) was likewise read from the jar
 before the edit, embedded byte-identically and checked after rustfmt and inside
 the packed archive; all six of its chars are already carried by
-`RAILS_PALETTE_JSON`, so it also introduces no new id or entry. No type or
-variant named `Block`/`Item` was introduced (the `fits` false-fail trap). No new
-API item, manifest key or decoder form was needed.
+`RAILS_PALETTE_JSON`, so it also introduces no new id or entry. The 2,643-byte
+`rails_vertical` part (sha `2390fcb9…`) was likewise read from the jar before
+the edit, embedded byte-identically and checked after rustfmt and inside the
+packed archive; its six chars are also already carried by `RAILS_PALETTE_JSON`,
+so it introduces no new id or entry. No type or variant named `Block`/`Item` was
+introduced (the `fits` false-fail trap). No new API item, manifest key or decoder
+form was needed.
 
 Both `fits` runs used `HORIZON_SDK_BASE=.sdk-mirror` — a local mirror of the in-tree signed
 `sdk-<sha>/` assets (`sdk.json`, `surface.json`, `SHA256SUMS`, `.sig`,
@@ -144,6 +154,17 @@ green through the slot. Every leg used `E2E_TMP` from `launcher-game.sh env`
 No lease was backgrounded and no turn ended with a shell outstanding.
 
 ## In-game legs (`ports/_shared/evidence/the_lost_cities-e2e/`)
+
+All logged legs below are the **0.1.18** run and remain the last green in-game
+evidence. For **0.1.19** the new leg is authored in `tools/e2e.sh` but has no
+log: the launcher could not fetch the pinned mod tools and every build attempt
+ended with
+`error: The mod tools for the Nov 20 update were refused: missing SDK assets: runtime-x86_64-unknown-linux-gnu.tar.xz`.
+The shared offline cache repair was checked intact (stamps and all files), but
+the launcher still refused; the full attempt record is
+`rails-vertical-in-game-blocked.log`. Result:
+**`blocked(in-game-green: launcher-sdk-assets)`**, no green gameplay claim for
+0.1.19.
 
 | leg | result | log |
 |---|---|---|

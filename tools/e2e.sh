@@ -29,6 +29,8 @@
 #   RAILDUNGEON1_SELFTEST=1 -> FAIL EXIT:1 (inverted iron-block count of the rail dungeon)
 #   RAILDUNGEON2_SELFTEST=1 -> FAIL EXIT:1 (inverted 3-cell iron-block count of the second rail dungeon)
 #   RAILEND_SELFTEST=1 -> FAIL EXIT:1 (inverted east-west rail count of the rail end cap)
+#   RAILVERT_SELFTEST=1 -> FAIL EXIT:1 (inverted north_south rail count of the vertical rail)
+#   RAILVERTWATER_SELFTEST=1 -> FAIL EXIT:1 (inverted glass count of the water-filled vertical rail)
 set -euo pipefail
 export LC_ALL=C
 
@@ -59,6 +61,8 @@ LIBRARY1002_SELFTEST=${LIBRARY1002_SELFTEST:-0}
 RAILDUNGEON1_SELFTEST=${RAILDUNGEON1_SELFTEST:-0}
 RAILDUNGEON2_SELFTEST=${RAILDUNGEON2_SELFTEST:-0}
 RAILEND_SELFTEST=${RAILEND_SELFTEST:-0}
+RAILVERT_SELFTEST=${RAILVERT_SELFTEST:-0}
+RAILVERTWATER_SELFTEST=${RAILVERTWATER_SELFTEST:-0}
 
 [ -n "$CTL" ] && [ -n "$GAME" ] || { echo "missing CTL/GAME: eval \"\$(ports/tools/launcher-game.sh env the_lost_cities)\"" >&2; exit 1; }
 [ -x "$CTL" ] || { echo "missing horizon-ctl: $CTL" >&2; exit 1; }
@@ -763,6 +767,91 @@ else
         || fail "the vanilla-noise control unexpectedly had $vanilla_rend_count rail(s): $vanilla_rend_reply"
 fi
 
+# Slice 20: the nineteenth, six-layer vertical rail is laid at RAILVERT_BASE_Y=248
+# (spanning y=248..253, above the end cap at y=236..241). Its `k` char resolves
+# through the verbatim palettes/rails.json entry to
+# minecraft:rail[shape=north_south], the same id the lower rail bend writes at
+# y=36..41 (already cleared), so the y=248..253 fill counts this part's 15
+# in-chunk `k` cells plus the single z=16 rim cell the inclusive 17x17 window
+# picks up from chunk (0,1) — exactly 16. Every `k` cell is at local x=8, so
+# there is no x=16 rim contribution (unlike the end cap's 33 + 3). The
+# property-exact read-back at (8,249,0) pins one in-chunk `k` cell; the
+# vanilla-noise control must report `No blocks were filled`; RAILVERT_SELFTEST
+# inverts the count.
+say "six-layer vertical rail authors north-south rails at the nineteenth Y"
+rvert_state=$(lc "execute if block 8 249 0 minecraft:rail[shape=north_south]" 2>&1 || true)
+rvert_state_chat=$(echo "$rvert_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "north-south rail read-back at (8,249,0): $(echo "$rvert_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$RAILVERT_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$rvert_state_chat" \
+        || fail "the vertical rail did not author a north-south rail at (8,249,0): $rvert_state"
+fi
+rvert_reply=$(lc "fill 0 248 0 16 253 16 minecraft:air replace minecraft:rail[shape=north_south]" 2>&1 || true)
+rvert_chat=$(echo "$rvert_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vertical-rail fill: $(echo "$rvert_reply" | jq -c . 2>/dev/null | head -c 180)"
+rvert_count=$(echo "$rvert_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+rvert_count=${rvert_count:-0}
+echo "vertical-rail-authored rail count: $rvert_count"
+vanilla_rvert_reply=$(ctl command "fill 0 248 0 16 253 16 minecraft:air replace minecraft:rail[shape=north_south]" 2>&1 || true)
+vanilla_rvert_chat=$(echo "$vanilla_rvert_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise rail control (nineteenth band): $(echo "$vanilla_rvert_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_rvert_count=$(echo "$vanilla_rvert_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_rvert_count=${vanilla_rvert_count:-0}
+echo "vanilla-noise rail count (nineteenth band): $vanilla_rvert_count"
+if [ "$RAILVERT_SELFTEST" = 1 ]; then
+    [ "$rvert_count" -eq 0 ] \
+        || fail "RAILVERT_SELFTEST: the part authored $rvert_count north-south rail(s); the inverted assertion expected 0"
+    echo "RAILVERT_SELFTEST: no north-south rail-authored blocks (unexpected)"
+else
+    [ "$rvert_count" -eq 16 ] \
+        || fail "the vertical rail authored $rvert_count north-south rail(s), expected exactly 16: $rvert_reply"
+    [ "$vanilla_rvert_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_rvert_count north-south rail(s): $vanilla_rvert_reply"
+fi
+
+# Slice 21: the twentieth, six-layer water-filled vertical rail is laid at
+# RAILVERTWATER_BASE_Y=242 (spanning y=242..247, between the end cap at
+# y=236..241 and the vertical rail at y=248..253). Its `+` char is the one id no
+# other decoded part writes: the jar's palettes/glass_full.json declares it
+# minecraft:glass, appended to the rail palette as the merged
+# RAILS_VERTICAL_WATER_PALETTE_JSON. The measured census puts all 80 `+` cells at
+# local x=6/10 dy=3/4 and x=8 dy=5, z=0..15, so the inclusive 17x17 window picks
+# up 80 in-chunk cells plus the z=16 rim of chunk (0,1) — exactly 85. No x=16 rim
+# contribution exists because no `+` sits at local x=16. The property-exact
+# read-back at (6,245,0) pins one in-chunk `+` cell (dy=3 -> y=245); the
+# vanilla-noise control must report `No blocks were filled`; RAILVERTWATER_SELFTEST
+# inverts the count.
+say "six-layer water-filled vertical rail authors glass at the twentieth Y"
+rvw_state=$(lc "execute if block 6 245 0 minecraft:glass" 2>&1 || true)
+rvw_state_chat=$(echo "$rvw_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "glass read-back at (6,245,0): $(echo "$rvw_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$RAILVERTWATER_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$rvw_state_chat" \
+        || fail "the water-filled vertical rail did not author glass at (6,245,0): $rvw_state"
+fi
+rvw_reply=$(lc "fill 0 242 0 16 247 16 minecraft:air replace minecraft:glass" 2>&1 || true)
+rvw_chat=$(echo "$rvw_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vertical-water fill: $(echo "$rvw_reply" | jq -c . 2>/dev/null | head -c 180)"
+rvw_count=$(echo "$rvw_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+rvw_count=${rvw_count:-0}
+echo "vertical-water-authored glass count: $rvw_count"
+vanilla_rvw_reply=$(ctl command "fill 0 242 0 16 247 16 minecraft:air replace minecraft:glass" 2>&1 || true)
+vanilla_rvw_chat=$(echo "$vanilla_rvw_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise glass control (twentieth band): $(echo "$vanilla_rvw_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_rvw_count=$(echo "$vanilla_rvw_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_rvw_count=${vanilla_rvw_count:-0}
+echo "vanilla-noise glass count (twentieth band): $vanilla_rvw_count"
+if [ "$RAILVERTWATER_SELFTEST" = 1 ]; then
+    [ "$rvw_count" -eq 0 ] \
+        || fail "RAILVERTWATER_SELFTEST: the part authored $rvw_count glass block(s); the inverted assertion expected 0"
+    echo "RAILVERTWATER_SELFTEST: no glass-authored blocks (unexpected)"
+else
+    [ "$rvw_count" -eq 85 ] \
+        || fail "the water-filled vertical rail authored $rvw_count glass block(s), expected exactly 85: $rvw_reply"
+    [ "$vanilla_rvw_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_rvw_count glass block(s): $vanilla_rvw_reply"
+fi
+
 say "carried block tag #lostcities:notbreakable matches bedrock"
 end "setblock 50 80 50 minecraft:bedrock" >/dev/null
 ctl wait 5
@@ -812,4 +901,4 @@ echo "tags=$(find "$PORT/data/lostcities/tags" -name '*.json' | wc -l) " \
      "loot=$(find "$PORT/data/lostcities/loot_table" -name '*.json' | wc -l) " \
      "lang=$(find "$PORT/assets/lostcities/lang" -name '*.json' | wc -l)"
 
-echo "PASS: the lostcity dimension answered, all eighteen decoded parts authored their own blocks in it (slabs, bookshelves, east_west rails, the bend's north_south rails, the split's north_east rails, the descent's ascending_east rails, the first descent's iron bars, the second building's quartz blocks, the city centre's quartz stairs, the shopping part's cobblestone walls, the stair part's stone stairs, the large stair's stone stairs in its own height band, the third building's water, the second city centre's north-facing chest, the library's oak fences and oak pressure plates, the rail dungeon's seventeen iron blocks, the second rail dungeon's three iron blocks in its own height band and the rail end cap's east-west rails in its own height band), #lostcities:notbreakable matched bedrock, and both carried loot tables yielded items"
+echo "PASS: the lostcity dimension answered, all twenty decoded parts authored their own blocks in it (slabs, bookshelves, east_west rails, the bend's north_south rails, the split's north_east rails, the descent's ascending_east rails, the first descent's iron bars, the second building's quartz blocks, the city centre's quartz stairs, the shopping part's cobblestone walls, the stair part's stone stairs, the large stair's stone stairs in its own height band, the third building's water, the second city centre's north-facing chest, the library's oak fences and oak pressure plates, the rail dungeon's seventeen iron blocks, the second rail dungeon's three iron blocks in its own height band, the rail end cap's east-west rails in its own height band and the vertical rail's north-south rails in its own height band), #lostcities:notbreakable matched bedrock, and both carried loot tables yielded items"
