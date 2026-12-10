@@ -20,7 +20,8 @@ and the six-layer rail-dungeon part as **0.1.16**, the second six-layer
 rail-dungeon part as **0.1.17**, the six-layer rail end cap as **0.1.18**,
 the six-layer vertical rail as **0.1.19**, the six-layer water-filled vertical
 rail as **0.1.20**, the Rule 4/3/7 fix as **0.1.21**, and the six-layer
-water-filled horizontal rail as **0.1.22**.
+water-filled horizontal rail as **0.1.22**, and the two-layer station part as
+**0.1.23**.
 
 ## What this version implements
 
@@ -282,10 +283,25 @@ water-filled horizontal rail as **0.1.22**.
   the vanilla-noise Overworld as control and `RAILHORZWATER_SELFTEST=1`
   inverting the count. No new decoder form, SDK API or manifest key was needed.
 
-- **The other 186 parts, 38 buildings, 31 palettes, 15 multibuildings, the
+- **A twenty-second, two-layer station part** (0.1.23):
+  `parts/station_open.json` (16x16, two slices, 512 non-space cells:
+  `Q` 112, `y` 350, `e` 45, `f` 3, `g` 2, embedded byte-identically from the
+  jar, sha256 `43a16559…`) adds the one verbatim `palettes/default.json` entry
+  `Q` → `minecraft:quartz_block` on a merged station palette; the shared rail
+  palette stays untouched (a unit test pins both, and that the part refuses to
+  decode against the shared palette). It is laid at y=30..31, the free band
+  between the horizontal-water part (y=24..29) and the rail bend (y=36..41);
+  the in-game assertion fill-replaces `minecraft:quartz_block` there and
+  requires exactly **119** blocks (112 in-chunk `Q` cells plus 7 from the
+  inclusive 17x17 window's x=16 rim; no `Q` sits at local z=0), with a
+  read-back at (0,31,1), the vanilla-noise Overworld as control and
+  `STATIONOPEN_SELFTEST=1` inverting the count. No new decoder form, SDK API
+  or manifest key was needed.
+
+- **The other 185 parts, 38 buildings, 31 palettes, 15 multibuildings, the
   spheres and the remaining rail-dungeon parts, and Java-assembled structures**
   — still `blocked(no-city-data-decoder)` / `blocked(no-structure-type-for-cities)`:
-  this port decodes exactly twenty-one parts (of 207 part files in the jar) and
+  this port decodes exactly twenty-two parts (of 207 part files in the jar) and
   the palette entries they use.
 - **Replacing vanilla terrain in the Overworld** — `blocked(level_reset:R11)`:
   the Java mod's mixins replace vanilla levels; the pin has no `levels_reset`

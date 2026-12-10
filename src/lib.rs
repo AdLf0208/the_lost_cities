@@ -182,10 +182,20 @@ const RAILVERTWATER_BASE_Y: i32 = 242;
 /// inclusive 17x17 fill window picks up at world x=16 (none at local z=0).
 const RAILHORZWATER_BASE_Y: i32 = 24;
 
+/// The twenty-second part — the two-layer station sibling of the horizontal
+/// rail line — is laid at y=30..31, the free band between the water-filled
+/// horizontal rail (y=24..29) and the rail bend (y=36..41). Its `Q` char
+/// resolves through the merged station palette to `minecraft:quartz_block`,
+/// an id earlier parts write only at y=116..121 and above (already cleared by
+/// their legs), so the in-game assertion is an exact count in this disjoint
+/// height band: 112 in-chunk `Q` cells plus the seven local-x=0 cells the
+/// inclusive 17x17 fill window picks up at world x=16 (none at local z=0).
+const STATIONOPEN_BASE_Y: i32 = 30;
+
 #[derive(Default)]
 struct Mod;
 
-/// The stateless city generator: the twenty-one decoded parts plus
+/// The stateless city generator: the twenty-two decoded parts plus
 /// process-stable block keys, requested once at registration. Two worldgen workers may fill
 /// neighbouring chunks at once, so nothing here is mutable.
 struct CityGenerator {
@@ -210,6 +220,7 @@ struct CityGenerator {
     rail_vertical: Vec<runtime::Placement>,
     rail_vertical_water: Vec<runtime::Placement>,
     rail_horizontal_water: Vec<runtime::Placement>,
+    station_open: Vec<runtime::Placement>,
     keys: HashMap<String, BlockKey>,
 }
 
@@ -272,6 +283,7 @@ impl ChunkGenerator for CityGenerator {
         self.write_part(chunk, &self.rail_vertical, RAILVERT_BASE_Y);
         self.write_part(chunk, &self.rail_vertical_water, RAILVERTWATER_BASE_Y);
         self.write_part(chunk, &self.rail_horizontal_water, RAILHORZWATER_BASE_Y);
+        self.write_part(chunk, &self.station_open, STATIONOPEN_BASE_Y);
     }
 
     fn vanilla_stages(&self) -> VanillaStages {
@@ -498,6 +510,18 @@ impl Hooks for Mod {
             &variants,
         )
         .expect("the embedded horizontal-water part and merged rail palette decode");
+        // The twenty-second part is the two-layer station sibling of the
+        // horizontal rail line. Four of its five chars are already carried
+        // verbatim in `RAILS_PALETTE_JSON`; the `Q` char is not, and the jar's
+        // `palettes/default.json` declares it `minecraft:quartz_block`, which
+        // the merged station palette appends. It is laid at y=30..31, between
+        // the horizontal-water part (y=24..29) and the bend (y=36..41).
+        let station_open = runtime::decode_city_with_variants(
+            runtime::STATION_OPEN_PART_JSON,
+            runtime::STATION_OPEN_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded station part and merged station palette decode");
 
         // Request each distinct block id once. The registrar checks it against
         // the game's registry at load; an unknown id refuses the mod by name.
@@ -523,6 +547,7 @@ impl Hooks for Mod {
             .chain(rail_vertical.iter())
             .chain(rail_vertical_water.iter())
             .chain(rail_horizontal_water.iter())
+            .chain(station_open.iter())
             .map(|p| p.block.clone())
             .collect();
         blocks.sort();
@@ -558,6 +583,7 @@ impl Hooks for Mod {
                 rail_vertical,
                 rail_vertical_water,
                 rail_horizontal_water,
+                station_open,
                 keys,
             },
         );

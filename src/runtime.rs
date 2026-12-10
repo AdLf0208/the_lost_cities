@@ -2905,6 +2905,68 @@ pub const RAILS_HORIZONTAL_WATER_PART_JSON: &str = r#"{
 /// decode against it.
 pub const RAILS_HORIZONTAL_WATER_PALETTE_JSON: &str = RAILS_VERTICAL_WATER_PALETTE_JSON;
 
+/// The station sibling of the horizontal rail line:
+/// `parts/station_open.json` in the cached jar (931 B, sha256
+/// `43a165596ee109a9df267ecd177d068cfd1b774ba70e12d8c1d0a82be75cfc45`): 16x16,
+/// two slices, `refpalette: "rails"`, 512 non-space cells with the byte census
+/// `Q` 112 / `y` 350 / `e` 45 / `f` 3 / `g` 2. Four of the five chars are
+/// already carried verbatim by `RAILS_PALETTE_JSON`; the `Q` char is the
+/// verbatim `palettes/default.json` entry (`minecraft:quartz_block`, with its
+/// `damaged` field) that the merged station palette below appends, so the
+/// shared rail palette stays untouched. It is a raw string literal: no row
+/// contains the `"#` sequence that would close `r#"..."#`.
+pub const STATION_OPEN_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "rails",
+  "slices": [
+    [
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyy"
+    ],
+    [
+      "yyyyyyyyyyyyyyyy",
+      "QQQQQQQQQQQQQQQQ",
+      "QQQQQQQQQQQQQQQQ",
+      "QQQQQQQQQQQQQQQQ",
+      "yyyyyyyyyyyyyyyy",
+      "eeeeeeefeeeeeeee",
+      "yyyyyyygyyyyyyyy",
+      "eeeeeeefeeeeeeee",
+      "yyyyyyygyyyyyyyy",
+      "eeeeeeefeeeeeeee",
+      "yyyyyyyyyyyyyyyy",
+      "QQQQQQQQQQQQQQQQ",
+      "QQQQQQQQQQQQQQQQ",
+      "QQQQQQQQQQQQQQQQ",
+      "QQQQQQQQQQQQQQQQ",
+      "yyyyyyyyyyyyyyyy"
+    ]
+  ]
+}"#;
+
+/// `RAILS_PALETTE_JSON` (every entry byte-identical, in the same order) plus
+/// the one verbatim entry the jar's `palettes/default.json` supplies for `Q`:
+/// `{"char": "Q", "block": "minecraft:quartz_block", "damaged":
+/// "minecraft:iron_bars"}`. The shared rail palette is left untouched so the
+/// twenty-one earlier parts cannot change; this merged constant is what the
+/// station part decodes against, and a unit test pins that.
+pub const STATION_OPEN_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"k\",\"block\": \"minecraft:rail[shape=north_south]\"},{\"char\": \"e\",\"block\": \"minecraft:rail[shape=east_west]\"},{\"char\": \"j\",\"block\": \"minecraft:rail[shape=ascending_east]\"},{\"char\": \"q\",\"block\": \"minecraft:rail[shape=south_east]\"},{\"char\": \"s\",\"block\": \"minecraft:rail[shape=south_west]\"},{\"char\": \"r\",\"block\": \"minecraft:rail[shape=north_west]\"},{\"char\": \"n\",\"block\": \"minecraft:rail[shape=north_east]\"},{\"char\": \"m\",\"block\": \"minecraft:powered_rail[powered=true,shape=north_south]\"},{\"char\": \"E\",\"block\": \"minecraft:powered_rail[powered=true,shape=ascending_south]\"},{\"char\": \"H\",\"block\": \"minecraft:powered_rail[powered=true,shape=ascending_north]\"},{\"char\": \"f\",\"block\": \"minecraft:powered_rail[powered=true,shape=east_west]\"},{\"char\": \"i\",\"block\": \"minecraft:powered_rail[powered=true,shape=ascending_east]\"},{\"char\": \"y\",\"variant\": \"stonebrick\",\"damaged\": \"minecraft:iron_bars\"},{\"char\": \"T\",\"block\": \"minecraft:wall_torch[facing=north]\",\"torch\": true},{\"char\": \"g\",\"block\": \"minecraft:redstone_torch[lit=true]\"},{\"char\": \"~\",\"block\": \"minecraft:structure_void\"},{\"char\": \" \",\"block\": \"minecraft:air\"},{\"char\":\"Q\",\"block\":\"minecraft:quartz_block\",\"damaged\":\"minecraft:iron_bars\"}]}";
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -5565,6 +5627,195 @@ mod rails_horizontal_water_tests {
             )
             .is_err(),
             "the part refuses to decode against the shared rail palette without +"
+        );
+    }
+}
+
+#[cfg(test)]
+mod station_open_tests {
+    use super::*;
+
+    /// The station sibling of the horizontal rail line:
+    /// `parts/station_open.json` (931 B, sha256 `43a16559…`),
+    /// `xsize: 16`, `zsize: 16`, `refpalette: "rails"`, two slices,
+    /// 512 non-space cells. Census re-derived from the jar bytes.
+    #[test]
+    fn embedded_station_open_part_has_two_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(STATION_OPEN_PART_JSON).expect("jar station_open part parses"),
+        )
+        .expect("jar station_open part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 2, "the part has two slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 512, "the part has 512 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('Q'), 112, "112 quartz cells");
+        assert_eq!(census('y'), 350, "350 stonebrick-variant cells");
+        assert_eq!(census('e'), 45, "45 east-west rail cells");
+        assert_eq!(census('f'), 3, "3 powered east-west rail cells");
+        assert_eq!(census('g'), 2, "two redstone-torch cells");
+
+        // Rim arithmetic behind the in-game 119: seven `Q` cells at local
+        // x=0 (world x=16 from chunk (1,0)) and none at local z=0.
+        let quartz: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'Q')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(quartz.len(), 112, "112 Q cells collected");
+        assert_eq!(
+            quartz.iter().filter(|(dx, _, _)| *dx == 0).count(),
+            7,
+            "7 Q cells at local x=0 give the x=16 rim"
+        );
+        assert_eq!(
+            quartz.iter().filter(|(_, _, dz)| *dz == 0).count(),
+            0,
+            "no Q cell at local z=0, so no z=16 rim"
+        );
+        assert_eq!(quartz[0], (0, 1, 1), "the first Q cell is at (0,1,1)");
+    }
+
+    /// Every `Q` cell resolves through the merged station palette to
+    /// `minecraft:quartz_block`; the rail chars keep their verbatim ids.
+    #[test]
+    fn station_open_q_resolves_to_112_quartz_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(STATION_OPEN_PART_JSON, STATION_OPEN_PALETTE_JSON, &variants)
+                .expect("the embedded jar station part and merged palette decode");
+
+        let quartz: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:quartz_block")
+            .collect();
+        assert_eq!(
+            quartz.len(),
+            112,
+            "the 112 Q cells resolve to quartz blocks"
+        );
+        for dz in [1usize, 2, 3, 11, 12, 13, 14] {
+            let n = quartz.iter().filter(|p| p.dy == 1 && p.dz == dz).count();
+            assert_eq!(n, 16, "the Q cells at (dy=1,dz={dz}) span all 16 x values");
+        }
+        for p in &quartz {
+            assert!(
+                p.properties.is_empty(),
+                "quartz carries no state properties"
+            );
+            assert_eq!(p.dy, 1, "every Q cell sits in slice 1");
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(
+            count("minecraft:rail"),
+            45,
+            "the 45 e cells resolve to east-west rails"
+        );
+        assert_eq!(
+            count("minecraft:powered_rail"),
+            3,
+            "the 3 f cells resolve to powered east-west rails"
+        );
+        assert_eq!(
+            count("minecraft:redstone_torch"),
+            2,
+            "two g cells resolve to redstone torches"
+        );
+        assert_eq!(placements.len(), 512, "every non-space cell is a placement");
+
+        // Differential: the second building writes only 3 quartz blocks, at
+        // its own band; this part writes 112.
+        let building12 =
+            decode_city_with_variants(BUILDING_1_2_PART_JSON, BUILDING_1_2_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_2 part decodes");
+        assert_eq!(
+            building12
+                .iter()
+                .filter(|p| p.block == "minecraft:quartz_block")
+                .count(),
+            3,
+            "the second building writes three quartz blocks"
+        );
+    }
+
+    /// The station palette is the rail palette plus exactly the one verbatim
+    /// `Q` entry: the shared rail palette itself has no `Q` entry and must
+    /// stay untouched, so this part cannot decode against it.
+    #[test]
+    fn station_open_palette_adds_only_the_q_entry() {
+        let entries = |json: &str| -> Vec<(char, Json)> {
+            let v = parse_json(json).expect("the palette parses");
+            v.get("palette")
+                .and_then(Json::as_arr)
+                .expect("a palette array")
+                .iter()
+                .map(|e| {
+                    let ch = e
+                        .get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        .expect("a char field");
+                    (ch, e.clone())
+                })
+                .collect()
+        };
+        let base = entries(RAILS_PALETTE_JSON);
+        let all = entries(STATION_OPEN_PALETTE_JSON);
+        assert!(
+            !base.iter().any(|(c, _)| *c == 'Q'),
+            "the shared rail palette has no Q entry (that is why the merged one exists)"
+        );
+        assert_eq!(
+            all.len(),
+            base.len() + 1,
+            "the merged palette is the rail palette plus exactly one entry"
+        );
+        let q = all
+            .iter()
+            .find(|(c, _)| *c == 'Q')
+            .expect("the merged palette carries Q");
+        assert_eq!(
+            q.1.get("block").and_then(Json::as_str),
+            Some("minecraft:quartz_block"),
+            "Q is the jar default.json quartz block"
+        );
+        assert_eq!(
+            q.1.get("damaged").and_then(Json::as_str),
+            Some("minecraft:iron_bars"),
+            "Q keeps the jar damaged field verbatim"
+        );
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        assert!(
+            decode_city_with_variants(STATION_OPEN_PART_JSON, RAILS_PALETTE_JSON, &variants)
+                .is_err(),
+            "the part refuses to decode against the shared rail palette without Q"
         );
     }
 }

@@ -1,9 +1,9 @@
 id = "the_lost_cities"
 name = "The Lost Cities"
-version = "0.1.22"
+version = "0.1.23"
 description = """Generate cities all over the world. This slice registers the lostcities:lostcity
 dimension from the jar's dimension_type values with a deterministic city chunk generator:
-twenty-one jar parts are decoded by a clean-room Rust decoder and laid at their own heights — the street
+twenty-two jar parts are decoded by a clean-room Rust decoder and laid at their own heights — the street
 (parts/street_straight.json) at y=90, a six-layer building (parts/building1_1.json) at y=72 whose
 # char resolves through a jar variant file, the six-layer horizontal rail line
 (parts/rails_horizontal.json) at y=54 whose e/f chars come verbatim from palettes/rails.json,
@@ -54,9 +54,14 @@ plus the jar's palettes/glass_full.json + entry. A twenty-first, six-layer
 water-filled horizontal rail (parts/rails_horizontal_water.json) at y=24..29
 reuses that merged glass palette verbatim; its 144 + cells write
 minecraft:glass, the same id the vertical-water part writes, so its assertion
-is a count in a disjoint height band. Block tags, chest loot tables and the
-language file are carried as before. The other 186 parts (207 part files in
-the jar, 21 decoded) and Java-assembled structures remain blocked: the pin has
+is a count in a disjoint height band. A twenty-second, two-layer station part
+(parts/station_open.json) at y=30..31 reuses the verbatim rail palette plus
+the one palettes/default.json Q entry on a merged station palette; its 112 Q
+cells write minecraft:quartz_block, so its assertion is an exact count (119
+in the inclusive 17x17 window) in a disjoint height band. Block tags, chest
+loot tables and the language file are carried as before. The other 185 parts
+(207 part files in the jar, 22 decoded) and Java-assembled structures remain
+blocked: the pin has
 no configured-feature registrar and R11 refuses a level reset."""
 authors = ["McJty (upstream, MIT)", "AdLf0208 (port)"]
 api = "0.2"
