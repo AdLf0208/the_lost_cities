@@ -31,6 +31,7 @@
 #   RAILEND_SELFTEST=1 -> FAIL EXIT:1 (inverted east-west rail count of the rail end cap)
 #   RAILVERT_SELFTEST=1 -> FAIL EXIT:1 (inverted north_south rail count of the vertical rail)
 #   RAILVERTWATER_SELFTEST=1 -> FAIL EXIT:1 (inverted glass count of the water-filled vertical rail)
+#   EASYBREAKABLE_SELFTEST=1 -> FAIL EXIT:1 (inverted absence assertion of the omitted tag)
 set -euo pipefail
 export LC_ALL=C
 
@@ -63,6 +64,7 @@ RAILDUNGEON2_SELFTEST=${RAILDUNGEON2_SELFTEST:-0}
 RAILEND_SELFTEST=${RAILEND_SELFTEST:-0}
 RAILVERT_SELFTEST=${RAILVERT_SELFTEST:-0}
 RAILVERTWATER_SELFTEST=${RAILVERTWATER_SELFTEST:-0}
+EASYBREAKABLE_SELFTEST=${EASYBREAKABLE_SELFTEST:-0}
 
 [ -n "$CTL" ] && [ -n "$GAME" ] || { echo "missing CTL/GAME: eval \"\$(ports/tools/launcher-game.sh env the_lost_cities)\"" >&2; exit 1; }
 [ -x "$CTL" ] || { echo "missing horizon-ctl: $CTL" >&2; exit 1; }
@@ -874,6 +876,37 @@ echo "unknown tag differential: $unknown_chat"
 grep -q 'Unknown block tag' <<<"$unknown_chat" \
     || fail "an unknown tag id was not refused: $unknown"
 
+say "omitted #lostcities:easybreakable tag is absent while carried tags resolve"
+# The jar's easybreakable table is generated from Minecraft's registry, so it is
+# omitted from the archive (Rule 4); deriving it at data load was measured
+# impossible at this pin (destroy-speed reads answer None during
+# data_pack_files — see notes.md). Bedrock (50 80 50, set above), dirt and
+# glass were all members of the jar's table; the tag itself must now be refused
+# as unknown, in the same game where #lostcities:notbreakable matched bedrock
+# above — that pair is the differential.
+end "setblock 51 80 50 minecraft:dirt" >/dev/null
+end "setblock 53 80 50 minecraft:glass" >/dev/null
+ctl wait 5
+easy_bedrock=$(ctl command "execute if block 50 80 50 #lostcities:easybreakable" 2>&1 || true)
+easy_bedrock_chat=$(echo "$easy_bedrock" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+easy_dirt=$(ctl command "execute if block 51 80 50 #lostcities:easybreakable" 2>&1 || true)
+easy_dirt_chat=$(echo "$easy_dirt" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+easy_glass=$(ctl command "execute if block 53 80 50 #lostcities:easybreakable" 2>&1 || true)
+easy_glass_chat=$(echo "$easy_glass" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "easybreakable bedrock: $easy_bedrock_chat | dirt: $easy_dirt_chat | glass: $easy_glass_chat"
+if [ "$EASYBREAKABLE_SELFTEST" = 1 ]; then
+    grep -q 'Unknown block tag' <<<"$easy_dirt_chat" \
+        && fail "EASYBREAKABLE_SELFTEST: #lostcities:easybreakable is absent (unknown tag at dirt, destroy speed 0.5); the inverted assertion expected the tag to match"
+    echo "EASYBREAKABLE_SELFTEST: tag unexpectedly present (unexpected)"
+else
+    grep -q 'Unknown block tag' <<<"$easy_bedrock_chat" \
+        || fail "the omitted easybreakable tag unexpectedly resolves for bedrock: $easy_bedrock"
+    grep -q 'Unknown block tag' <<<"$easy_dirt_chat" \
+        || fail "the omitted easybreakable tag unexpectedly resolves for dirt: $easy_dirt"
+    grep -q 'Unknown block tag' <<<"$easy_glass_chat" \
+        || fail "the omitted easybreakable tag unexpectedly resolves for glass: $easy_glass"
+fi
+
 say "carried loot tables yield items (26.3 entry shape)"
 inv_before=$(ctl inventory 2>/dev/null | jq -r '[.slots[]? | select(.id != null)] | length' 2>/dev/null || echo 0)
 echo "inventory before loot: $inv_before"
@@ -901,4 +934,4 @@ echo "tags=$(find "$PORT/data/lostcities/tags" -name '*.json' | wc -l) " \
      "loot=$(find "$PORT/data/lostcities/loot_table" -name '*.json' | wc -l) " \
      "lang=$(find "$PORT/assets/lostcities/lang" -name '*.json' | wc -l)"
 
-echo "PASS: the lostcity dimension answered, all twenty decoded parts authored their own blocks in it (slabs, bookshelves, east_west rails, the bend's north_south rails, the split's north_east rails, the descent's ascending_east rails, the first descent's iron bars, the second building's quartz blocks, the city centre's quartz stairs, the shopping part's cobblestone walls, the stair part's stone stairs, the large stair's stone stairs in its own height band, the third building's water, the second city centre's north-facing chest, the library's oak fences and oak pressure plates, the rail dungeon's seventeen iron blocks, the second rail dungeon's three iron blocks in its own height band, the rail end cap's east-west rails in its own height band and the vertical rail's north-south rails in its own height band), #lostcities:notbreakable matched bedrock, and both carried loot tables yielded items"
+echo "PASS: the lostcity dimension answered, all twenty decoded parts authored their own blocks in it (slabs, bookshelves, east_west rails, the bend's north_south rails, the split's north_east rails, the descent's ascending_east rails, the first descent's iron bars, the second building's quartz blocks, the city centre's quartz stairs, the shopping part's cobblestone walls, the stair part's stone stairs, the large stair's stone stairs in its own height band, the third building's water, the second city centre's north-facing chest, the library's oak fences and oak pressure plates, the rail dungeon's seventeen iron blocks, the second rail dungeon's three iron blocks in its own height band, the rail end cap's east-west rails in its own height band and the vertical rail's north-south rails in its own height band), #lostcities:notbreakable matched bedrock, #lostcities:easybreakable is absent (the generated table is omitted), and both carried loot tables yielded items"

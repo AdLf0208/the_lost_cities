@@ -1469,6 +1469,98 @@ bad-exit=0` (the 0.1.20 default + selftest legs are the two new logs in
 
 Skills: superpowers/using-superpowers, brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
 
+## Slice 22 — PR #1861 Rule 4 omission, Rule 3 notice, Rule 7 proof (0.1.21)
+
+Reviewer items on #1861 (review 6040157988): (4) the generated Minecraft block
+table at `data/lostcities/tags/block/easybreakable.json:4`, (3) the original MIT
+copyright line at `LICENSE:3`, (7) launcher build evidence bound to the staged
+digest. Pin `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be` + mixins
+`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, game 26.3.
+
+### The defect, named (file:lines)
+
+`easybreakable.json` (13,695 B, 420 entries) was carried verbatim by
+`tools/carry.py` (`TAGS`, formerly line 40) and packed in every archive
+0.1.0–0.1.20. It is generated upstream: `LCBlockTags.java` (branch `1.21_neo`,
+fetched 2026-12-10) streams `BuiltInRegistries.BLOCK` keeping
+`defaultBlockState().getDestroySpeed(null, null) < 0.6f`, plus `#c:glass_blocks`
+— which is why bedrock (-1) is a member and gravel (exactly 0.6) is not. No
+code in `src/` consumed the tag (0 hits); the generator writes fixed parts and
+never runs upstream's terrain-clearing pass.
+
+### Derivation attempted, measured impossible, then omitted
+
+The pin nominally supports runtime derivation at data load
+(`KeysHost::block_keys` `host/keys.rs:55`; `block_state_default`
+`host/block_states.rs:39`; `BlockStates::destroy_speed`
+`block/block_states.rs:125`; `Hooks::data_pack_files`
+`hooks/data_pack_files.rs:13`). A red-first derivation (pure
+`is_easybreakable`/`easybreakable_tag_json` + the hook) plus three in-game
+probes (`evidence/the_lost_cities/easybreakable-probe{,2,3}.log`) measured:
+
+- the hook fires and the overlay path `tags/lostcities:block/...` merges
+  (probe tag resolved);
+- `block_keys()` + `name()` answer during `data_pack_files` (Reloading):
+  probe3 encoded `rows > 100` and the dirt probe matched;
+- every `block_state_default`/`destroy_speed` read answers `None` there
+  (probe2 encoded the no-speeds branch; the pushed document matched nothing).
+  Engine side needs `pack.assets.registry.state(state)` + generation facts
+  (`native_block_states.rs:229-232`), unpublished during reload preparation.
+
+So the set cannot be derived at the only phase files can be contributed:
+`blocked(no-block-metadata-at-data-load)`, and the feature is **omitted** per
+the reviewer's "or omit the affected behavior". The hook and helpers were
+removed again; `tools/carry.py` now bans the path (red first:
+`easybreakable-carry-red.log` exit 1 while carried; green: 8 carried files,
+5 verbatim tags). The archive holds 16 entries — no generated table.
+
+### Rule 3 and Rule 7
+
+- `LICENSE:3` now restores upstream's line verbatim, `Copyright (c) 2017`
+  (upstream names no holder; same branch's `LICENSE`), with the port's notice
+  alongside at line 4. `LICENSE-NOTICE.md` records the verbatim line and its
+  source and covers the upstream parts/palettes/variants embedded in
+  `src/runtime.rs`.
+- Rule 7 (same run): launcher log `native-11cd443-3ba97287672c built and
+  selected for its instance` + `native build nightly-2026-12-06-11cd443 on
+  11cd443: the_lost_cities 0.1.21`
+  (`evidence/the_lost_cities/repin-11cd443/launcher-build-031.log`), and its
+  same-run `native-mods-031.json`: horizon `11cd4438…`, mixins `e59da909…`,
+  rust `1.99.1`, profile `optimized`, target `client`, mod `the_lost_cities`
+  `0.1.21` (launcher source sha256 `86adc2a9…`; the staged archive digest is
+  `bea49ee0…` below and in the tag's `RECEIPT.md`).
+
+### Evidence (0.1.21, pin 11cd443)
+
+Delivered `the_lost_cities.hmod` **52,859 B**, SHA-256
+`bea49ee03f338e4684710cd1e65fcf5432d7fae58af390ecbd0858b9a61c4bd4`, 16 entries
+(5 tags + 2 loot + lang + manifest/Cargo/LICENSE×2/README/src×2/uses.json; no
+`easybreakable.json`). `cargo test --offline` → **48 passed / 0 failed**;
+clippy `-D warnings` clean; rustfmt clean; `cargo horizon-mod check` →
+*156 API items, Made for 11cd443*; `fits --build 11cd443…` → **`made for`**;
+`verify-sdk-package.py the_lost_cities` → **1/1**. Derivation-attempt logs
+(`sdk-*-030.log`, launcher tag `native-11cd443-b11c159c1aea`) are retained as
+the attempt record; the final logs are the `-031` set. One exit-10 launcher
+collision (another port's native build) was retried green.
+
+```
+ctl command "execute if block 50 80 50 #lostcities:easybreakable"
+   -> {"chat":["Unknown block tag 'lostcities:easybreakable'",…]}   # bedrock, formerly a member
+ctl command "execute if block 51 80 50 #lostcities:easybreakable"
+   -> {"chat":["Unknown block tag 'lostcities:easybreakable'",…]}   # dirt (0.5), formerly a member
+ctl command "execute if block 50 80 50 #lostcities:notbreakable"
+   -> {"chat":["Test passed"]}                                       # same game, carried tag resolves
+EASYBREAKABLE_SELFTEST=1 -> FAIL: EASYBREAKABLE_SELFTEST: #lostcities:easybreakable is absent …
+   the inverted assertion expected the tag to match + EXIT:1
+PASS: … #lostcities:notbreakable matched bedrock, #lostcities:easybreakable is absent
+(the generated table is omitted), and both carried loot tables yielded items
+EXIT:0
+```
+
+Logs: `evidence/the_lost_cities/repin-11cd443/e2e-0.1.21-{default,easybreakable-selftest}.log`.
+
+Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
+
 ## Gaps / blocked symbols (measured, not guessed)
 
 - **`configured-feature-not-registered`** — the two carried `worldgen/feature/*.json`
@@ -1481,6 +1573,15 @@ Skills: superpowers/using-superpowers, brainstorming, writing-plans, test-driven
   exists. The feature JSONs are carried for provenance but are **not** claimed as
   working features; the biome modifiers are not packed (adding a feature id the
   game cannot decode is a load-time refusal).
+- **`blocked(no-block-metadata-at-data-load)`** — deriving
+  `lostcities:easybreakable` at runtime needs destroy speeds during
+  `Hooks::data_pack_files` (Reloading), the only phase a derived file can be
+  contributed. Measured in game at pin `11cd443`: `block_keys()` answers
+  (>100 rows, names resolve) but `block_state_default`/`destroy_speed` answer
+  `None` for every block (`evidence/the_lost_cities/easybreakable-probe2.log`,
+  `easybreakable-probe3.log`). The tag is therefore omitted, not carried
+  (Rule 4). Re-check when a pin publishes block facts during reload
+  preparation.
 - **`blocked(level_reset:R11)`** — the Java mod's `mixin` classes replace
   **vanilla's three levels** with cities. The pin has 0 matches for
   `levels_reset`/`RuntimeLevels::reset_vanilla`, and R11 refuses a
@@ -1530,7 +1631,8 @@ Skills: superpowers/using-superpowers, brainstorming, writing-plans, test-driven
 |---|---|---|
 | `lostcities:lostcity` dimension + its dimension type | **tested** | `register_dimension` from the jar's 18 values (Rust unit test); in-game `execute in lostcities:lostcity run say` → `LC_DIM_PRESENT`, plus a block written/read in that level |
 | city chunk generator (part `street_straight` + 2 palette entries) | **tested** | clean-room decoder + 5 unit tests; `register_chunk_generator`; fill-replace of the palette's slab in the generated level → **136 blocks**, vanilla-noise Overworld control → **0**, `CITY_SELFTEST=1` inverts → `EXIT:1` |
-| block tags (6 files) | **tested** | verbatim carry + data contract; `#lostcities:notbreakable` matches bedrock in game, unknown tag id refused |
+| block tags (5 carried files) | **tested** | verbatim carry + data contract (`tools/carry.py --check`, 8 files); `#lostcities:notbreakable` matches bedrock in game, unknown tag id refused |
+| `lostcities:easybreakable` block tag | not ported — `blocked(no-block-metadata-at-data-load)` | the jar's table is generated from Minecraft's registry (destroy speed < 0.6 over every block, upstream `LCBlockTags` datagen), so since 0.1.21 it is omitted from the archive (Rule 4, PR #1861) and `tools/carry.py --check` bans the path; runtime derivation was built and measured impossible at this pin — during `data_pack_files` (Reloading) `block_keys()`/`name()` answer but every `block_state_default`/`destroy_speed` read is `None` (probes `easybreakable-probe{,2,3}.log`); in game the tag is refused as unknown for bedrock/dirt/glass while `#lostcities:notbreakable` matches bedrock, and `EASYBREAKABLE_SELFTEST=1` → `EXIT:1` |
 | chest loot tables (2 files) | **tested** | shape fix + data contract; both tables yield 3–4 items in game, unknown loot id refused |
 | language file (`en_us.json`) | carried | verbatim, data contract; no in-game text assertion (the key is a generator name, not surfaced by the pin) |
 | custom features (2) + biome modifiers (2) | `blocked(configured-feature-not-registered)` | 0 API matches for a feature/placement registrar; not packed |
@@ -1797,49 +1899,39 @@ the 0.1.2 logs are retired to `retired-0.1.2/`.
 
 ## Next slice
 
-**Prerequisite:** the launcher SDK outage must clear first — as soon as
-`runtime-x86_64-unknown-linux-gnu.tar.xz` downloads again (or the offline repair
-is accepted for this port), re-run the already-authored 0.1.19 in-game leg and
-verify its `EXIT:` lines before starting a new part. That is a re-verification
-slice in its own right and is the first thing to dispatch.
+**Family:** decode `parts/rails_horizontal_water.json`, the water-filled
+sibling of the horizontal rail line. Measured from the cached jar before this
+proposal (jar sha `666cd25d…`): **2,643 B**, sha256
+`f7f9d9c23a4384f26905a6b1c14ff7c8a2051ef0fd99f041059c3564f4c17278`;
+`xsize: 16`, `zsize: 16`, `refpalette: "rails"`, **6 slices**, 998 non-space
+cells. Exact census: `~` 336, `y` 334, `+` 144, `e` 45, `f` 3, `g` 2. All six
+chars are already carried: `y`/`~`/`e`/`f`/`g` by `RAILS_PALETTE_JSON` and `+`
+by the merged `RAILS_VERTICAL_WATER_PALETTE_JSON` (slice 21's
+`palettes/glass_full.json` glass entry), so this slice adds only the part
+bytes — no new id, palette entry, decoder form, SDK API or manifest key.
+Red first: a `rails_horizontal_water_tests` module whose 6-layer/998-cell
+shape assertion and 144-cell `minecraft:glass` assertion reference the missing
+`RAILS_HORIZONTAL_WATER_PART_JSON` must fail to compile.
 
-**Family:** decode `parts/rails_vertical_water.json`, the water-filled sibling
-of the vertical rail. Measured from the cached jar before this proposal (sha
-`666cd25d…`, `unzip -p` + byte census): **2,643 B**, sha256
-`7e2f949d8e27a293b94a36e904d9c713750267900a12888ca68ad617f33bdfc5`;
-`xsize: 16`, `zsize: 16`, `refpalette: "rails"`, **6 slices**, 480 non-space
-cells. Exact census: `+` 80, `y` 238, `~` 143, `k` 15, `g` 2, `m` 1, `T` 1.
-The `+` char is **absent** from `RAILS_PALETTE_JSON`; the jar's
-`palettes/glass_full.json` declares it verbatim as
-`{"char": "+", "block": "minecraft:glass"}`. That one entry must be copied
-byte-for-byte onto the rail palette (as earlier slices did for `W`/`Q`/`C`),
-making `minecraft:glass` the clean in-game differential. Red first: a
-`rails_vertical_water_tests` module with a 6-layer/480-cell shape assertion and
-an 80-cell `minecraft:glass` assertion against missing
-`RAILS_VERTICAL_WATER_PART_JSON` must fail to compile.
-
-**Gap line:** the coverage table above, *"19 parts decoded / 189
-`blocked(no-city-data-decoder)` … the other 189 parts and all buildings/
-palettes/multibuildings have no decoder"*. The new slice moves the count to 20 / 188.
+**Gap line:** the coverage table above, *"20 parts decoded / 188
+`blocked(no-city-data-decoder)` … the other 188 parts and all
+buildings/palettes/multibuildings have no decoder"*. The new slice moves the
+count to 21 / 187 (207 parts measured in the jar).
 
 **Tier fit:** `deep` worldgen; the registrar/`ChunkAccess` surface and the
-generic `variant`/`frompalette`/weighted/multi-layer decoder are proven by
-slices 2–20. One more 16x16 six-layer part needs no new decoder form, SDK API,
-renderer or manifest key — only the one verbatim glass-palette entry. There is
-no free six-layer band above y=248..253 inside the dimension's 256 height, so
-lay it at y=242..247, the sealed band directly below the vertical rail and
-above the end cap (y=236..241); the two parts remain disjoint.
+generic decoder are proven by slices 2–21. Lay the part at y=24..29
+(`RAILHORZWATER_BASE_Y`), the free six-layer band between the three-way split
+(y=18..23) and the rail bend (y=36..41); bands stay disjoint. Its 144 `+`
+cells write `minecraft:glass`, the same id the vertical-water part writes at
+y=242..247 (already cleared by its leg), so the assertion is a count in a
+disjoint height band.
 
 **Concrete `ctl` assertion:** run
-`ctl command "execute in lostcities:lostcity run fill 0 242 0 16 247 16 minecraft:air replace minecraft:glass"`
-and assert a parsed count of exactly **85** — 80 in-chunk `+` cells (x=6/10 at
-dy=3/4 and x=8 at dy=5, all z=0..15) plus **5** cells picked up from the z=16
-rim of chunk (0,1) by the inclusive 17×17 window; every `+` cell is at local
-x=6/8/10, so the x=16 rim contributes none. Repeat on the vanilla-noise
-control and assert `No blocks were filled`, then
-`RAILVERTWATER_SELFTEST=1` inverts the count and ends `EXIT:1`. A
-property-exact
-`execute in lostcities:lostcity run execute if block 6 245 0 minecraft:glass`
-read-back at a measured `+` coordinate returns `Test passed`. All 22 existing
-logged legs stay green (`check-e2e-logs.py the_lost_cities-e2e --strict` →
-23/23 logs once the 0.1.19 leg is green).
+`ctl command "execute in lostcities:lostcity run fill 0 24 0 16 29 16 minecraft:air replace minecraft:glass"`
+and assert a parsed count of exactly **153** — 144 in-chunk `+` cells plus
+**9** picked up by the inclusive 17×17 window from the local x=0 column of
+chunk (1,0) (9 `+` cells sit at local x=0; none at local z=0, so no z rim),
+byte-derived from the part as the 0.1.18 end-cap calibration was. Repeat the
+fill on the vanilla-noise Overworld control and assert
+`No blocks were filled`, then `RAILHORZWATER_SELFTEST=1` inverts the count and
+ends `EXIT:1`. The 0.1.21 default and inverted legs stay green.

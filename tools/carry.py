@@ -2,8 +2,13 @@
 """Carry The Lost Cities' expressible data from the cached jar into a 26.3 tree.
 
 The jar ships a Java core plus data. This tool copies only the families the pinned
-SDK actually decodes: the six block tags, the one JSON language file and the two
-vanilla-format chest loot tables. The dimension is registered from Rust (its values
+SDK actually decodes: the five carried block tags, the one JSON language file and
+the two vanilla-format chest loot tables. The sixth jar tag, `easybreakable`, is a
+generated vanilla block table (upstream datagen: destroy speed < 0.6 over the whole
+registry); it is omitted — deriving it at data load was measured impossible at
+this pin (destroy-speed reads answer None during `data_pack_files`; see notes.md
+and the BANNED entry below). The dimension is
+registered from Rust (its values
 come from the jar's `dimension_type/lostcity.json`, pinned in `src/runtime.rs`), and
 the custom feature types, biome modifiers, internal generator JSON and Java classes
 are deliberately NOT packed — each has a `blocked(<symbol>)` row in `notes.md`.
@@ -37,7 +42,7 @@ JAR = CAMPAIGN / "ports/_shared/licence-cache/the-lost-cities.jar"
 
 # Exact carried set (measured from the jar, 2026-11-24).
 TAGS = [
-    "easybreakable", "foliage", "lights", "needspoi", "notbreakable", "rotatable",
+    "foliage", "lights", "needspoi", "notbreakable", "rotatable",
 ]
 LOOT = ["lostcitychest", "raildungeonchest"]
 LANG = "en_us.json"
@@ -50,6 +55,11 @@ CARRIED = (
 
 # Families present in the jar but not packed: see notes.md for the measurements.
 BANNED = [
+    # Rule 4 (PR #1861): the generated easybreakable table is omitted; deriving
+    # it at data load was measured impossible at this pin (destroy-speed reads
+    # answer None during data_pack_files — notes.md). Carrying the jar's copy
+    # would ship a generated vanilla table in the archive.
+    "data/lostcities/tags/block/easybreakable.json",
     "data/lostcities/lostcities",       # blocked(no-city-data-decoder)
     "data/lostcities/neoforge",         # blocked(configured-feature-not-registered)
     "data/lostcities/worldgen",         # blocked(configured-feature-not-registered)
@@ -134,7 +144,7 @@ def check_tree():
                 problems.append(f"{name}: entry type {entry.get('type')!r} is not decodable")
             if "modifier" not in entry:
                 problems.append(f"{name}: entry has no modifier list")
-    # The six tags must be non-empty and name the expected ids (a truncated
+    # The five carried tags must be non-empty and name the expected ids (a truncated
     # re-carry that silently drops members must fail here, not in game).
     for name in TAGS:
         target = ROOT / f"data/lostcities/tags/block/{name}.json"

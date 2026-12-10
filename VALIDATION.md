@@ -1,4 +1,45 @@
-# The Lost Cities — validation record (v0.1.19)
+# The Lost Cities — validation record (v0.1.21)
+
+## 0.1.21 — PR #1861 Rule 4/3/7 fix (current)
+
+Pin `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be` + mixins
+`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, game 26.3, `api = "0.2"`.
+
+| | |
+|---|---|
+| package | `ports/the_lost_cities/the_lost_cities.hmod` |
+| size | **52,859 B** |
+| SHA-256 | `bea49ee03f338e4684710cd1e65fcf5432d7fae58af390ecbd0858b9a61c4bd4` |
+| version | 0.1.21 (manifest + Cargo.toml) |
+| entries | 16 (5 carried tags + 2 loot tables + 1 lang + manifest/Cargo/LICENSE/LICENSE-NOTICE/README/src/lib.rs/src/runtime.rs/uses.json) |
+| generated easybreakable table | **absent** (omitted; derivation measured impossible at data load — see notes.md slice 22) |
+
+Rule 7 build proof (same launcher run, evidence in
+`ports/_shared/evidence/the_lost_cities/repin-11cd443/`):
+
+- launcher log (`launcher-build-031.log`): `Compiling the_lost_cities (1 of 1)`,
+  `native-11cd443-3ba97287672c built and selected for its instance.`,
+  `native build nightly-2026-12-06-11cd443 on 11cd443: the_lost_cities 0.1.21`.
+- same-run `native-mods-031.json`: base `nightly-2026-12-06-11cd443`, horizon
+  `11cd4438f756aa5ed1fb90802dfde0cf7a9e38be`, horizon_mixins
+  `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, rust `1.99.1`, profile
+  `optimized`, target `client`, mods `[{id: the_lost_cities, version: 0.1.21,
+  sha256: 86adc2a9534bf3570cdc60d66a162a02a3c1ab13b88302226b433de14cc03619}]`
+  (the launcher's source-tree hash; the staged archive digest is the
+  SHA-256 above and in this tag's `RECEIPT.md`).
+
+Gates (fresh on the delivered bytes): `cargo test --offline` **48 passed /
+0 failed**; clippy `-D warnings` clean; rustfmt clean;
+`tools/carry.py --check` OK (8 carried files, easybreakable path banned);
+`cargo horizon-mod check` (156 API items, Made for 11cd443);
+`fits --build 11cd443…` → **`made for`**; `verify-sdk-package.py` → **1/1**.
+In game (`e2e-0.1.21-{default,easybreakable-selftest}.log`): default **PASS +
+EXIT:0** (all twenty parts; `#lostcities:notbreakable` matched bedrock;
+`#lostcities:easybreakable` refused as unknown for bedrock/dirt/glass), inverted
+leg **FAIL + EXIT:1**.
+Rule 3: `LICENSE:3` is upstream's verbatim `Copyright (c) 2017`, port notice at
+line 4; `LICENSE-NOTICE.md` covers the upstream parts/palettes in
+`src/runtime.rs`. The record below this section is the historical v0.1.19 one.
 
 Pin **`0a875da91dbb0fdcb7ba8c42c11341aa229af51a`**, mixins
 `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`, game 26.3 (Nightly

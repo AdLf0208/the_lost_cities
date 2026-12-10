@@ -1,6 +1,6 @@
 id = "the_lost_cities"
 name = "The Lost Cities"
-version = "0.1.20"
+version = "0.1.21"
 description = """Generate cities all over the world. This slice registers the lostcities:lostcity
 dimension from the jar's dimension_type values with a deterministic city chunk generator:
 eighteen jar parts are decoded by a clean-room Rust decoder and laid at eighteen heights — the street

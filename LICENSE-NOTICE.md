@@ -18,6 +18,12 @@ by **McJty** (`McJtyMods`).
 | Jar `META-INF/neoforge.mods.toml` → `authors` | `McJty` |
 | Modrinth project `8VDCUS3b` licence | MIT |
 | Dispatch gate (`dispatch-gate.py the_lost_cities`) | exit 0 (MIT, rank 0) |
+| Upstream `LICENSE` line 3 (verbatim) | `Copyright (c) 2017` |
+
+The upstream copyright line names no holder — only the year, exactly as
+Upstream's `LICENSE` (branch `1.21_neo`, the file the jar's `mods.toml` links)
+writes it. This package's `LICENSE` preserves that line verbatim at line 3 and
+keeps the port's own notice alongside it at line 4.
 
 MIT permits redistribution with the copyright and permission notice, so this
 package ships `LICENSE` and this notice. No asset is regenerated because no art
@@ -26,12 +32,21 @@ does not implement, and they are deliberately **not** packed.
 
 ## What travels with this package
 
-- `data/lostcities/tags/block/*.json` — six block tags, **verbatim**.
+- `data/lostcities/tags/block/*.json` — five block tags, **verbatim**
+  (`foliage`, `lights`, `needspoi`, `notbreakable`, `rotatable`). The jar's sixth
+  tag, `easybreakable`, is **not** carried and not derived: it is a table
+  generated from Minecraft's built-in registry, and the pin answers no destroy
+  speeds during data load, so the feature is omitted (see `notes.md`).
 - `data/lostcities/loot_table/chests/*.json` — two chest loot tables, with one
   documented 1.21.1 → 26.3 entry-type fix (see `notes.md`).
 - `assets/lostcities/lang/en_us.json` — the language file, **verbatim**.
-- `src/` — the clean-room Rust glue registering the `lostcities:lostcity`
-  dimension from the jar's `dimension_type` values.
+- `src/runtime.rs` — the clean-room Rust decoder and glue registering the
+  `lostcities:lostcity` dimension from the jar's `dimension_type` values. The
+  upstream generator data embedded in it — the twenty decoded `parts/*.json`
+  city parts and the `palettes/*.json` / `variants/*.json` entries they resolve
+  through, copied byte-for-byte from the jar — is McJty's MIT-licensed data and
+  is covered by the upstream copyright line above; the decoder itself is the
+  port's clean-room rewrite.
 
 No Java source, no `.class` file, no Mojang file and no art from the jar is
 shipped. The cached jar under `ports/_shared/licence-cache/` is evidence and is

@@ -22,8 +22,14 @@ and the six-layer vertical rail as **0.1.19**.
 
 ## What this version implements
 
-- Carries the mod's six block tags (`lostcities:lights`, `notbreakable`,
-  `easybreakable`, `foliage`, `needspoi`, `rotatable`) verbatim from the jar.
+- Carries the mod's five authored block tags (`lostcities:lights`, `notbreakable`,
+  `foliage`, `needspoi`, `rotatable`) verbatim from the jar. The sixth jar tag,
+  `lostcities:easybreakable`, is a table generated from Minecraft's built-in
+  registry (upstream datagen: every block whose destroy speed is < 0.6), so it
+  is omitted since 0.1.21: deriving it at data load was measured impossible at
+  this pin (destroy-speed reads answer `None` during `data_pack_files`), and
+  the archive contains no generated table
+  (`blocked(no-block-metadata-at-data-load)` in `notes.md`).
 - Carries the two chest loot tables (`lostcitychest`, `raildungeonchest`) and the
   `en_us.json` language file. The loot tables need one 26.3 entry-type fix
   (`"item"` → `"minecraft:item"`), recorded under *Upstream defects fixed* in
