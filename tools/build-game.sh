@@ -9,7 +9,7 @@
 #   tools/build-game.sh build           # stage, native-build, export
 #   tools/build-game.sh env             # print the exports for tools/e2e.sh
 #
-# EXPORTED GAME/CTL/CONTROL_GAME/RES match `launcher-game.sh env` so the port's
+# EXPORTED GAME/CTL/CONTROL_GAME/RES match `hosted workflow env (gh-slice.sh)` so the port's
 # tools/e2e.sh needs no change.
 set -uo pipefail
 

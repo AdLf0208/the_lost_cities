@@ -36,12 +36,45 @@
 #   STREETBEND_SELFTEST=1 -> FAIL EXIT:1 (inverted slab count of the street bend)
 #   STREETEND_SELFTEST=1 -> FAIL EXIT:1 (inverted slab count of the street end)
 #   STREETT_SELFTEST=1 -> FAIL EXIT:1 (inverted slab count of the street T)
+#   STREETALL_SELFTEST=1 -> FAIL EXIT:1 (inverted slab count of street all)
+#   BUILDING14_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the fourth building)
+#   BUILDING15_SELFTEST=1 -> FAIL EXIT:1 (inverted chest count of the fifth building)
+#   BUILDING16_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the sixth building)
+#   BUILDING17_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the seventh building)
+#   BUILDING18_SELFTEST=1 -> FAIL EXIT:1 (inverted iron-bars count of the eighth building)
+#   BUILDING19_SELFTEST=1 -> FAIL EXIT:1 (inverted infested-stone-bricks count of the ninth building)
+#   BUILDING21_SELFTEST=1 -> FAIL EXIT:1 (inverted double-slab count of the second building family's first part)
+#   BUILDING22_SELFTEST=1 -> FAIL EXIT:1 (inverted double-slab count of the second building family's second part)
+#   BUILDING23_SELFTEST=1 -> FAIL EXIT:1 (inverted double-slab count of the second building family's third part)
+#   BUILDING24_SELFTEST=1 -> FAIL EXIT:1 (inverted double-slab count of the second building family's fourth part)
+#   BUILDING31_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the third building family's first part)
+#   BUILDING32_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the third building family's second part)
+#   BUILDING33_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the third building family's third part)
+#   BUILDING34_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the third building family's fourth part)
+#   BUILDING41_SELFTEST=1 -> FAIL EXIT:1 (inverted stone-brick-stair count of the fourth building family's first part)
+#   BUILDING42_SELFTEST=1 -> FAIL EXIT:1 (inverted stone-brick-stair count of the fourth building family's second part)
+#   BUILDING43_SELFTEST=1 -> FAIL EXIT:1 (inverted stone-brick-stair count of the fourth building family's third part)
+#   BUILDING44_SELFTEST=1 -> FAIL EXIT:1 (inverted stone-brick-stair count of the fourth building family's fourth part)
+#   BUILDING51_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the fifth building family's first part)
+#   BUILDING52_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the fifth building family's second part)
+#   BUILDING53_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the fifth building family's third part)
+#   BUILDING54_SELFTEST=1 -> FAIL EXIT:1 (inverted ladder count of the fifth building family's fourth part)
+#   CENTER003_SELFTEST=1 -> FAIL EXIT:1 (inverted quartz-stairs count of the third city centre)
+#   CENTER011_SELFTEST=1 -> FAIL EXIT:1 (inverted glass count of the second centre family's first part)
+#   CENTER012_SELFTEST=1 -> FAIL EXIT:1 (inverted iron-bars count of the second centre family's second part)
+#   CENTER101_SELFTEST=1 -> FAIL EXIT:1 (inverted slab count of the third centre family's first part)
+#   CENTER102_SELFTEST=1 -> FAIL EXIT:1 (inverted spawner count of the third centre family's second part)
+#   CENTER103_SELFTEST=1 -> FAIL EXIT:1 (inverted iron-bars count of the third centre family's third part)
+#   CENTER104_SELFTEST=1 -> FAIL EXIT:1 (inverted quartz count of the third centre family's fourth part)
+#   CENTER111_SELFTEST=1 -> FAIL EXIT:1 (inverted iron-bars count of the fourth centre family's first part)
+#   LIBRARY1003_SELFTEST=1 -> FAIL EXIT:1 (inverted bookshelf count of the second library part)
+#   LIBRARY1004_SELFTEST=1 -> FAIL EXIT:1 (inverted quartz count of the third library part's band)
 #   EASYBREAKABLE_SELFTEST=1 -> FAIL EXIT:1 (inverted absence assertion of the omitted tag)
 set -euo pipefail
 export LC_ALL=C
 
-CAMPAIGN=/home/adlf/Desktop/all_the_mods_10_rust_rewrite
-PORT=$CAMPAIGN/ports/the_lost_cities
+CAMPAIGN=${CAMPAIGN:-$PWD}
+PORT=${PORT:-$CAMPAIGN}
 CTL=${CTL:-}
 GAME=${GAME:-}
 RES=${RES:-${HORIZON_RES:-/home/adlf/Desktop/horizon/.local/horizon-client/26.3}}
@@ -74,7 +107,59 @@ STATIONOPEN_SELFTEST=${STATIONOPEN_SELFTEST:-0}
 STREETBEND_SELFTEST=${STREETBEND_SELFTEST:-0}
 STREETEND_SELFTEST=${STREETEND_SELFTEST:-0}
 STREETT_SELFTEST=${STREETT_SELFTEST:-0}
+STREETALL_SELFTEST=${STREETALL_SELFTEST:-0}
+BUILDING14_SELFTEST=${BUILDING14_SELFTEST:-0}
+BUILDING15_SELFTEST=${BUILDING15_SELFTEST:-0}
+BUILDING16_SELFTEST=${BUILDING16_SELFTEST:-0}
+BUILDING17_SELFTEST=${BUILDING17_SELFTEST:-0}
+BUILDING18_SELFTEST=${BUILDING18_SELFTEST:-0}
+BUILDING19_SELFTEST=${BUILDING19_SELFTEST:-0}
+BUILDING21_SELFTEST=${BUILDING21_SELFTEST:-0}
+BUILDING22_SELFTEST=${BUILDING22_SELFTEST:-0}
+BUILDING23_SELFTEST=${BUILDING23_SELFTEST:-0}
+BUILDING24_SELFTEST=${BUILDING24_SELFTEST:-0}
+BUILDING31_SELFTEST=${BUILDING31_SELFTEST:-0}
+BUILDING32_SELFTEST=${BUILDING32_SELFTEST:-0}
+BUILDING33_SELFTEST=${BUILDING33_SELFTEST:-0}
+BUILDING34_SELFTEST=${BUILDING34_SELFTEST:-0}
+BUILDING41_SELFTEST=${BUILDING41_SELFTEST:-0}
+BUILDING42_SELFTEST=${BUILDING42_SELFTEST:-0}
+BUILDING43_SELFTEST=${BUILDING43_SELFTEST:-0}
+BUILDING44_SELFTEST=${BUILDING44_SELFTEST:-0}
+BUILDING51_SELFTEST=${BUILDING51_SELFTEST:-0}
+BUILDING52_SELFTEST=${BUILDING52_SELFTEST:-0}
+BUILDING53_SELFTEST=${BUILDING53_SELFTEST:-0}
+BUILDING54_SELFTEST=${BUILDING54_SELFTEST:-0}
+CENTER003_SELFTEST=${CENTER003_SELFTEST:-0}
+CENTER011_SELFTEST=${CENTER011_SELFTEST:-0}
+CENTER012_SELFTEST=${CENTER012_SELFTEST:-0}
+CENTER101_SELFTEST=${CENTER101_SELFTEST:-0}
+CENTER102_SELFTEST=${CENTER102_SELFTEST:-0}
+CENTER103_SELFTEST=${CENTER103_SELFTEST:-0}
+CENTER104_SELFTEST=${CENTER104_SELFTEST:-0}
+CENTER111_SELFTEST=${CENTER111_SELFTEST:-0}
+LIBRARY1003_SELFTEST=${LIBRARY1003_SELFTEST:-0}
+LIBRARY1004_SELFTEST=${LIBRARY1004_SELFTEST:-0}
 EASYBREAKABLE_SELFTEST=${EASYBREAKABLE_SELFTEST:-0}
+
+# The hosted workflow's inverted leg passes one SELFTEST value
+# (gh workflow run -f selftest_name=<name>): a family name selects that
+# family's own counterfactual, "1" keeps the generic dimension inversion.
+case "$SELFTEST" in
+    BUILDING52) BUILDING52_SELFTEST=1 ;;
+    BUILDING53) BUILDING53_SELFTEST=1 ;;
+    BUILDING54) BUILDING54_SELFTEST=1 ;;
+    CENTER003) CENTER003_SELFTEST=1 ;;
+    CENTER011) CENTER011_SELFTEST=1 ;;
+    CENTER012) CENTER012_SELFTEST=1 ;;
+    CENTER101) CENTER101_SELFTEST=1 ;;
+    CENTER102) CENTER102_SELFTEST=1 ;;
+    CENTER103) CENTER103_SELFTEST=1 ;;
+    CENTER104) CENTER104_SELFTEST=1 ;;
+    CENTER111) CENTER111_SELFTEST=1 ;;
+    LIBRARY1003) LIBRARY1003_SELFTEST=1 ;;
+    LIBRARY1004) LIBRARY1004_SELFTEST=1 ;;
+esac
 
 [ -n "$CTL" ] && [ -n "$GAME" ] || { echo "missing CTL/GAME: eval \"\$(ports/tools/launcher-game.sh env the_lost_cities)\"" >&2; exit 1; }
 [ -x "$CTL" ] || { echo "missing horizon-ctl: $CTL" >&2; exit 1; }
@@ -144,7 +229,7 @@ dim_chat=$(echo "$dim_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
 echo "dimension reply: $(echo "$dim_reply" | jq -c . 2>/dev/null | head -c 180)"
 if [ "$SELFTEST" = 1 ]; then
     grep -q 'LC_DIM_PRESENT' <<<"$dim_chat" \
-        && fail "SELFTEST: the dimension answered; the inverted assertion expected no answer"
+        && fail "SELFTEST (selftest, must fail): the dimension answered; the inverted assertion expected no answer"
     echo "SELFTEST: no dimension reply (unexpected)"
 else
     grep -q 'LC_DIM_PRESENT' <<<"$dim_chat" \
@@ -183,7 +268,7 @@ vanilla_count=${vanilla_count:-0}
 echo "vanilla-noise slab count: $vanilla_count"
 if [ "$CITY_SELFTEST" = 1 ]; then
     [ "$city_count" -eq 0 ] \
-        || fail "CITY_SELFTEST: the generator authored $city_count slab(s); the inverted assertion expected 0"
+        || fail "CITY_SELFTEST (selftest: must fail): the generator authored $city_count slab(s); the inverted assertion expected 0"
     echo "CITY_SELFTEST: no generator-authored blocks (unexpected)"
 else
     [ "$city_count" -gt 0 ] \
@@ -212,7 +297,7 @@ vanilla_bldg_count=${vanilla_bldg_count:-0}
 echo "vanilla-noise bookshelf count: $vanilla_bldg_count"
 if [ "$BUILDING_SELFTEST" = 1 ]; then
     [ "$bldg_count" -eq 0 ] \
-        || fail "BUILDING_SELFTEST: the building authored $bldg_count bookshelf(s); the inverted assertion expected 0"
+        || fail "BUILDING_SELFTEST (selftest: must fail): the building authored $bldg_count bookshelf(s); the inverted assertion expected 0"
     echo "BUILDING_SELFTEST: no building-authored bookshelves (unexpected)"
 else
     [ "$bldg_count" -gt 0 ] \
@@ -241,7 +326,7 @@ vanilla_rails_count=${vanilla_rails_count:-0}
 echo "vanilla-noise rail count: $vanilla_rails_count"
 if [ "$RAILS_SELFTEST" = 1 ]; then
     [ "$rails_count" -eq 0 ] \
-        || fail "RAILS_SELFTEST: the rail part authored $rails_count rail(s); the inverted assertion expected 0"
+        || fail "RAILS_SELFTEST (selftest: must fail): the rail part authored $rails_count rail(s); the inverted assertion expected 0"
     echo "RAILS_SELFTEST: no rail-authored blocks (unexpected)"
 else
     [ "$rails_count" -gt 0 ] \
@@ -271,7 +356,7 @@ vanilla_bend_count=${vanilla_bend_count:-0}
 echo "vanilla-noise north_south rail count: $vanilla_bend_count"
 if [ "$BEND_SELFTEST" = 1 ]; then
     [ "$bend_count" -eq 0 ] \
-        || fail "BEND_SELFTEST: the bend authored $bend_count north_south rail(s); the inverted assertion expected 0"
+        || fail "BEND_SELFTEST (selftest: must fail): the bend authored $bend_count north_south rail(s); the inverted assertion expected 0"
     echo "BEND_SELFTEST: no bend-authored north_south rails (unexpected)"
 else
     [ "$bend_count" -gt 0 ] \
@@ -302,7 +387,7 @@ vanilla_split_count=${vanilla_split_count:-0}
 echo "vanilla-noise north_east rail count: $vanilla_split_count"
 if [ "$SPLIT_SELFTEST" = 1 ]; then
     [ "$split_count" -eq 0 ] \
-        || fail "SPLIT_SELFTEST: the split authored $split_count north_east rail(s); the inverted assertion expected 0"
+        || fail "SPLIT_SELFTEST (selftest: must fail): the split authored $split_count north_east rail(s); the inverted assertion expected 0"
     echo "SPLIT_SELFTEST: no split-authored north_east rails (unexpected)"
 else
     [ "$split_count" -gt 0 ] \
@@ -333,7 +418,7 @@ vanilla_down2_count=${vanilla_down2_count:-0}
 echo "vanilla-noise ascending_east rail count: $vanilla_down2_count"
 if [ "$DOWN2_SELFTEST" = 1 ]; then
     [ "$down2_count" -eq 0 ] \
-        || fail "DOWN2_SELFTEST: the descent authored $down2_count ascending_east rail(s); the inverted assertion expected 0"
+        || fail "DOWN2_SELFTEST (selftest: must fail): the descent authored $down2_count ascending_east rail(s); the inverted assertion expected 0"
     echo "DOWN2_SELFTEST: no descent-authored ascending_east rails (unexpected)"
 else
     [ "$down2_count" -gt 0 ] \
@@ -364,7 +449,7 @@ vanilla_down1_count=${vanilla_down1_count:-0}
 echo "vanilla-noise iron-bar count: $vanilla_down1_count"
 if [ "$DOWN1_SELFTEST" = 1 ]; then
     [ "$down1_count" -eq 0 ] \
-        || fail "DOWN1_SELFTEST: the first descent authored $down1_count iron-bar(s); the inverted assertion expected 0"
+        || fail "DOWN1_SELFTEST (selftest: must fail): the first descent authored $down1_count iron-bar(s); the inverted assertion expected 0"
     echo "DOWN1_SELFTEST: no first-descent-authored iron bars (unexpected)"
 else
     [ "$down1_count" -gt 0 ] \
@@ -395,7 +480,7 @@ vanilla_b12_count=${vanilla_b12_count:-0}
 echo "vanilla-noise quartz count: $vanilla_b12_count"
 if [ "$BUILDING12_SELFTEST" = 1 ]; then
     [ "$b12_count" -eq 0 ] \
-        || fail "BUILDING12_SELFTEST: the part authored $b12_count quartz block(s); the inverted assertion expected 0"
+        || fail "BUILDING12_SELFTEST (selftest: must fail): the part authored $b12_count quartz block(s); the inverted assertion expected 0"
     echo "BUILDING12_SELFTEST: no quartz-authored blocks (unexpected)"
 else
     [ "$b12_count" -gt 0 ] \
@@ -426,7 +511,7 @@ vanilla_c001_count=${vanilla_c001_count:-0}
 echo "vanilla-noise quartz-stairs count: $vanilla_c001_count"
 if [ "$CENTER001_SELFTEST" = 1 ]; then
     [ "$c001_count" -eq 0 ] \
-        || fail "CENTER001_SELFTEST: the part authored $c001_count quartz staircase(s); the inverted assertion expected 0"
+        || fail "CENTER001_SELFTEST (selftest: must fail): the part authored $c001_count quartz staircase(s); the inverted assertion expected 0"
     echo "CENTER001_SELFTEST: no quartz-stairs-authored blocks (unexpected)"
 else
     [ "$c001_count" -gt 0 ] \
@@ -456,7 +541,7 @@ vanilla_shop1_count=${vanilla_shop1_count:-0}
 echo "vanilla-noise cobblestone-wall count: $vanilla_shop1_count"
 if [ "$SHOPPING1_SELFTEST" = 1 ]; then
     [ "$shop1_count" -eq 0 ] \
-        || fail "SHOPPING1_SELFTEST: the part authored $shop1_count cobblestone wall(s); the inverted assertion expected 0"
+        || fail "SHOPPING1_SELFTEST (selftest: must fail): the part authored $shop1_count cobblestone wall(s); the inverted assertion expected 0"
     echo "SHOPPING1_SELFTEST: no cobblestone-wall-authored blocks (unexpected)"
 else
     [ "$shop1_count" -gt 0 ] \
@@ -487,7 +572,7 @@ vanilla_stairs_count=${vanilla_stairs_count:-0}
 echo "vanilla-noise stone-stairs count: $vanilla_stairs_count"
 if [ "$STAIRS_SELFTEST" = 1 ]; then
     [ "$stairs_count" -eq 0 ] \
-        || fail "STAIRS_SELFTEST: the part authored $stairs_count stone stair(s); the inverted assertion expected 0"
+        || fail "STAIRS_SELFTEST (selftest: must fail): the part authored $stairs_count stone stair(s); the inverted assertion expected 0"
     echo "STAIRS_SELFTEST: no stone-stairs-authored blocks (unexpected)"
 else
     [ "$stairs_count" -gt 0 ] \
@@ -518,7 +603,7 @@ vanilla_stairsbig_count=${vanilla_stairsbig_count:-0}
 echo "vanilla-noise large-stair stone-stairs count: $vanilla_stairsbig_count"
 if [ "$STAIRSBIG_SELFTEST" = 1 ]; then
     [ "$stairsbig_count" -eq 0 ] \
-        || fail "STAIRSBIG_SELFTEST: the part authored $stairsbig_count stone stair(s); the inverted assertion expected 0"
+        || fail "STAIRSBIG_SELFTEST (selftest: must fail): the part authored $stairsbig_count stone stair(s); the inverted assertion expected 0"
     echo "STAIRSBIG_SELFTEST: no stone-stairs-authored blocks (unexpected)"
 else
     [ "$stairsbig_count" -gt 0 ] \
@@ -548,7 +633,7 @@ vanilla_b13_count=${vanilla_b13_count:-0}
 echo "vanilla-noise water count: $vanilla_b13_count"
 if [ "$BUILDING13_SELFTEST" = 1 ]; then
     [ "$b13_count" -eq 0 ] \
-        || fail "BUILDING13_SELFTEST: the part authored $b13_count water block(s); the inverted assertion expected 0"
+        || fail "BUILDING13_SELFTEST (selftest: must fail): the part authored $b13_count water block(s); the inverted assertion expected 0"
     echo "BUILDING13_SELFTEST: no water-authored blocks (unexpected)"
 else
     [ "$b13_count" -gt 0 ] \
@@ -581,7 +666,7 @@ vanilla_c002_count=${vanilla_c002_count:-0}
 echo "vanilla-noise chest count: $vanilla_c002_count"
 if [ "$CENTER002_SELFTEST" = 1 ]; then
     [ "$c002_count" -eq 0 ] \
-        || fail "CENTER002_SELFTEST: the part authored $c002_count chest block(s); the inverted assertion expected 0"
+        || fail "CENTER002_SELFTEST (selftest: must fail): the part authored $c002_count chest block(s); the inverted assertion expected 0"
     echo "CENTER002_SELFTEST: no chest-authored blocks (unexpected)"
 else
     [ "$c002_count" -gt 0 ] \
@@ -640,7 +725,7 @@ vanilla_lib_count=${vanilla_lib_count:-0}
 echo "vanilla-noise oak-fence count: $vanilla_lib_count"
 if [ "$LIBRARY1002_SELFTEST" = 1 ]; then
     [ "$lib_count" -eq 0 ] \
-        || fail "LIBRARY1002_SELFTEST: the part authored $lib_count oak-fence block(s); the inverted assertion expected 0"
+        || fail "LIBRARY1002_SELFTEST (selftest: must fail): the part authored $lib_count oak-fence block(s); the inverted assertion expected 0"
     echo "LIBRARY1002_SELFTEST: no fence-authored blocks (unexpected)"
 else
     [ "$lib_count" -gt 0 ] \
@@ -685,7 +770,7 @@ vanilla_rd_count=${vanilla_rd_count:-0}
 echo "vanilla-noise iron-block count: $vanilla_rd_count"
 if [ "$RAILDUNGEON1_SELFTEST" = 1 ]; then
     [ "$rd_count" -eq 0 ] \
-        || fail "RAILDUNGEON1_SELFTEST: the part authored $rd_count iron block(s); the inverted assertion expected 0"
+        || fail "RAILDUNGEON1_SELFTEST (selftest: must fail): the part authored $rd_count iron block(s); the inverted assertion expected 0"
     echo "RAILDUNGEON1_SELFTEST: no iron-block-authored blocks (unexpected)"
 else
     [ "$rd_count" -gt 0 ] \
@@ -728,7 +813,7 @@ vanilla_rd2_count=${vanilla_rd2_count:-0}
 echo "vanilla-noise iron-block count (second band): $vanilla_rd2_count"
 if [ "$RAILDUNGEON2_SELFTEST" = 1 ]; then
     [ "$rd2_count" -eq 0 ] \
-        || fail "RAILDUNGEON2_SELFTEST: the part authored $rd2_count iron block(s); the inverted assertion expected 0"
+        || fail "RAILDUNGEON2_SELFTEST (selftest: must fail): the part authored $rd2_count iron block(s); the inverted assertion expected 0"
     echo "RAILDUNGEON2_SELFTEST: no iron-block-authored blocks (unexpected)"
 else
     [ "$rd2_count" -eq 3 ] \
@@ -770,7 +855,7 @@ vanilla_rend_count=${vanilla_rend_count:-0}
 echo "vanilla-noise rail count (eighteenth band): $vanilla_rend_count"
 if [ "$RAILEND_SELFTEST" = 1 ]; then
     [ "$rend_count" -eq 0 ] \
-        || fail "RAILEND_SELFTEST: the part authored $rend_count rail(s); the inverted assertion expected 0"
+        || fail "RAILEND_SELFTEST (selftest: must fail): the part authored $rend_count rail(s); the inverted assertion expected 0"
     echo "RAILEND_SELFTEST: no rail-authored blocks (unexpected)"
 else
     [ "$rend_count" -eq 36 ] \
@@ -812,7 +897,7 @@ vanilla_rvert_count=${vanilla_rvert_count:-0}
 echo "vanilla-noise rail count (nineteenth band): $vanilla_rvert_count"
 if [ "$RAILVERT_SELFTEST" = 1 ]; then
     [ "$rvert_count" -eq 0 ] \
-        || fail "RAILVERT_SELFTEST: the part authored $rvert_count north-south rail(s); the inverted assertion expected 0"
+        || fail "RAILVERT_SELFTEST (selftest: must fail): the part authored $rvert_count north-south rail(s); the inverted assertion expected 0"
     echo "RAILVERT_SELFTEST: no north-south rail-authored blocks (unexpected)"
 else
     [ "$rvert_count" -eq 16 ] \
@@ -855,7 +940,7 @@ vanilla_rvw_count=${vanilla_rvw_count:-0}
 echo "vanilla-noise glass count (twentieth band): $vanilla_rvw_count"
 if [ "$RAILVERTWATER_SELFTEST" = 1 ]; then
     [ "$rvw_count" -eq 0 ] \
-        || fail "RAILVERTWATER_SELFTEST: the part authored $rvw_count glass block(s); the inverted assertion expected 0"
+        || fail "RAILVERTWATER_SELFTEST (selftest: must fail): the part authored $rvw_count glass block(s); the inverted assertion expected 0"
     echo "RAILVERTWATER_SELFTEST: no glass-authored blocks (unexpected)"
 else
     [ "$rvw_count" -eq 85 ] \
@@ -900,7 +985,7 @@ vanilla_rhw_count=${vanilla_rhw_count:-0}
 echo "vanilla-noise glass count (twenty-first band): $vanilla_rhw_count"
 if [ "$RAILHORZWATER_SELFTEST" = 1 ]; then
     [ "$rhw_count" -eq 0 ] \
-        || fail "RAILHORZWATER_SELFTEST: the part authored $rhw_count glass block(s); the inverted assertion expected 0"
+        || fail "RAILHORZWATER_SELFTEST (selftest: must fail): the part authored $rhw_count glass block(s); the inverted assertion expected 0"
     echo "RAILHORZWATER_SELFTEST: no glass-authored blocks (unexpected)"
 else
     [ "$rhw_count" -eq 153 ] \
@@ -944,7 +1029,7 @@ vanilla_so_count=${vanilla_so_count:-0}
 echo "vanilla-noise quartz count (twenty-second band): $vanilla_so_count"
 if [ "$STATIONOPEN_SELFTEST" = 1 ]; then
     [ "$so_count" -eq 0 ] \
-        || fail "STATIONOPEN_SELFTEST: the part authored $so_count quartz block(s); the inverted assertion expected 0"
+        || fail "STATIONOPEN_SELFTEST (selftest: must fail): the part authored $so_count quartz block(s); the inverted assertion expected 0"
     echo "STATIONOPEN_SELFTEST: no quartz-authored blocks (unexpected)"
 else
     [ "$so_count" -eq 119 ] \
@@ -990,7 +1075,7 @@ vanilla_sb_count=${vanilla_sb_count:-0}
 echo "vanilla-noise slab count (twenty-third band): $vanilla_sb_count"
 if [ "$STREETBEND_SELFTEST" = 1 ]; then
     [ "$sb_count" -eq 0 ] \
-        || fail "STREETBEND_SELFTEST: the part authored $sb_count smooth stone slab(s); the inverted assertion expected 0"
+        || fail "STREETBEND_SELFTEST (selftest: must fail): the part authored $sb_count smooth stone slab(s); the inverted assertion expected 0"
     echo "STREETBEND_SELFTEST: no slab-authored blocks (unexpected)"
 else
     [ "$sb_count" -eq 144 ] \
@@ -1035,7 +1120,7 @@ vanilla_se_count=${vanilla_se_count:-0}
 echo "vanilla-noise slab count (twenty-fourth band): $vanilla_se_count"
 if [ "$STREETEND_SELFTEST" = 1 ]; then
     [ "$se_count" -eq 0 ] \
-        || fail "STREETEND_SELFTEST: the part authored $se_count smooth stone slab(s); the inverted assertion expected 0"
+        || fail "STREETEND_SELFTEST (selftest: must fail): the part authored $se_count smooth stone slab(s); the inverted assertion expected 0"
     echo "STREETEND_SELFTEST: no slab-authored blocks (unexpected)"
 else
     [ "$se_count" -eq 104 ] \
@@ -1081,13 +1166,1502 @@ vanilla_st_count=${vanilla_st_count:-0}
 echo "vanilla-noise slab count (twenty-fifth band): $vanilla_st_count"
 if [ "$STREETT_SELFTEST" = 1 ]; then
     [ "$st_count" -eq 0 ] \
-        || fail "STREETT_SELFTEST: the part authored $st_count smooth stone slab(s); the inverted assertion expected 0"
+        || fail "STREETT_SELFTEST (selftest: must fail): the part authored $st_count smooth stone slab(s); the inverted assertion expected 0"
     echo "STREETT_SELFTEST: no slab-authored blocks (unexpected)"
 else
     [ "$st_count" -eq 176 ] \
         || fail "the street-T part authored $st_count smooth stone slab(s), expected exactly 176: $st_reply"
     [ "$vanilla_st_count" -eq 0 ] \
         || fail "the vanilla-noise control unexpectedly had $vanilla_st_count smooth stone slab(s): $vanilla_st_reply"
+fi
+
+# Slice 29: the twenty-sixth, one-layer street-all part is laid at
+# STREETALL_BASE_Y=35 (spanning y=35..35, the free band between the
+# street T at y=34..34 and the rail bend at y=36..41). Its `S` char
+# resolves through the carried street palette (the same verbatim
+# palettes/default.json entry the straight street uses at y=90) to
+# minecraft:smooth_stone_slab[type=double] — an id earlier parts write
+# only at y=90 and above slab cells elsewhere, already cleared by their
+# legs — so the y=35 fill counts this part alone: 192 in-chunk `S`
+# cells plus the eight local-x=0 cells at world x=16 from chunk (1,0)
+# and the eight local-z=0 cells at world z=16 from chunk (0,1), and
+# nothing at the (16,16) corner (the (0,0) cell is `b`): exactly 208,
+# verified by simulating the inclusive 17x17 window over the part
+# bytes (gate log). The read-back at (4,35,0) pins the first `S` cell;
+# the vanilla-noise control must report `No blocks were filled`;
+# STREETALL_SELFTEST inverts the count.
+say "one-layer street-all part authors double slabs at y=35"
+sa_state=$(lc "execute if block 4 35 0 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+sa_state_chat=$(echo "$sa_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "slab read-back at (4,35,0): $(echo "$sa_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$STREETALL_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$sa_state_chat" \
+        || fail "the street-all part did not author a double slab at (4,35,0): $sa_state"
+fi
+sa_reply=$(lc "fill 0 35 0 16 35 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+sa_chat=$(echo "$sa_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "street-all slab fill: $(echo "$sa_reply" | jq -c . 2>/dev/null | head -c 180)"
+sa_count=$(echo "$sa_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+sa_count=${sa_count:-0}
+echo "street-all-authored slab count: $sa_count"
+vanilla_sa_reply=$(ctl command "fill 0 35 0 16 35 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+vanilla_sa_chat=$(echo "$vanilla_sa_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise slab control (twenty-sixth band): $(echo "$vanilla_sa_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_sa_count=$(echo "$vanilla_sa_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_sa_count=${vanilla_sa_count:-0}
+echo "vanilla-noise slab count (twenty-sixth band): $vanilla_sa_count"
+if [ "$STREETALL_SELFTEST" = 1 ]; then
+    [ "$sa_count" -eq 0 ] \
+        || fail "STREETALL_SELFTEST (selftest: must fail): the part authored $sa_count smooth stone slab(s); the inverted assertion expected 0"
+    echo "STREETALL_SELFTEST: no slab-authored blocks (unexpected)"
+else
+    [ "$sa_count" -eq 208 ] \
+        || fail "the street-all part authored $sa_count smooth stone slab(s), expected exactly 208: $sa_reply"
+    [ "$vanilla_sa_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_sa_count smooth stone slab(s): $vanilla_sa_reply"
+fi
+
+# Slice 30: the twenty-seventh, six-layer fourth building part is laid
+# at BUILDING14_BASE_Y=42 (spanning y=42..47, the free band between the
+# rail bend at y=36..41 and the horizontal rail line at y=54..59). Its
+# `l` char resolves through the carried building palette to
+# minecraft:ladder[facing=north] — earlier buildings write ladders only
+# at their own bands (y=72.., y=176..), already cleared by their legs —
+# so the y=42..47 fill counts this part alone: exactly the six `l`
+# cells at (7, dy 0..5, 9), and no rim contribution, because no ladder
+# cell sits at local x=0 or z=0 (byte-derived in the gate log). The
+# read-back at (7,42,9) pins the first ladder cell; the vanilla-noise
+# control must report `No blocks were filled`; BUILDING14_SELFTEST
+# inverts the count.
+say "six-layer fourth building part authors ladders at y=42..47"
+b14_state=$(lc "execute if block 7 42 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b14_state_chat=$(echo "$b14_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,42,9): $(echo "$b14_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING14_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b14_state_chat" \
+        || fail "the fourth building part did not author a ladder at (7,42,9): $b14_state"
+fi
+b14_reply=$(lc "fill 0 42 0 16 47 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b14_chat=$(echo "$b14_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fourth-building ladder fill: $(echo "$b14_reply" | jq -c . 2>/dev/null | head -c 180)"
+b14_count=$(echo "$b14_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b14_count=${b14_count:-0}
+echo "fourth-building-authored ladder count: $b14_count"
+vanilla_b14_reply=$(ctl command "fill 0 42 0 16 47 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b14_chat=$(echo "$vanilla_b14_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (twenty-seventh band): $(echo "$vanilla_b14_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b14_count=$(echo "$vanilla_b14_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b14_count=${vanilla_b14_count:-0}
+echo "vanilla-noise ladder count (twenty-seventh band): $vanilla_b14_count"
+if [ "$BUILDING14_SELFTEST" = 1 ]; then
+    [ "$b14_count" -eq 0 ] \
+        || fail "BUILDING14_SELFTEST (selftest: must fail): the part authored $b14_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING14_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b14_count" -eq 6 ] \
+        || fail "the fourth building part authored $b14_count ladder(s), expected exactly 6: $b14_reply"
+    [ "$vanilla_b14_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b14_count ladder(s): $vanilla_b14_reply"
+fi
+
+# Slice 31: the twenty-eighth, six-layer fifth building part is laid at
+# BUILDING15_BASE_Y=48 (spanning y=48..53, the free band between the
+# fourth building at y=42..47 and the horizontal rail line at y=54..59).
+# Its one `C` char resolves through the merged building palette to
+# minecraft:chest[facing=north] and its six `X` cells to
+# minecraft:infested_stone_bricks; neither id is written by any other
+# decoded part, so the y=48..53 fill counts this part alone: exactly the
+# one `C` cell at (7, dy 1, 11), and no rim contribution, because no
+# chest cell sits at local x=0 or z=0 (byte-derived in the gate log).
+# The read-back at (7,49,11) pins it; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING15_SELFTEST inverts the count.
+say "six-layer fifth building part authors a chest at y=48..53"
+b15_state=$(lc "execute if block 7 49 11 minecraft:chest[facing=north]" 2>&1 || true)
+b15_state_chat=$(echo "$b15_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "chest read-back at (7,49,11): $(echo "$b15_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING15_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b15_state_chat" \
+        || fail "the fifth building part did not author a chest at (7,49,11): $b15_state"
+fi
+b15_reply=$(lc "fill 0 48 0 16 53 16 minecraft:air replace minecraft:chest" 2>&1 || true)
+b15_chat=$(echo "$b15_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fifth-building chest fill: $(echo "$b15_reply" | jq -c . 2>/dev/null | head -c 180)"
+b15_count=$(echo "$b15_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b15_count=${b15_count:-0}
+echo "fifth-building-authored chest count: $b15_count"
+vanilla_b15_reply=$(ctl command "fill 0 48 0 16 53 16 minecraft:air replace minecraft:chest" 2>&1 || true)
+vanilla_b15_chat=$(echo "$vanilla_b15_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise chest control (twenty-eighth band): $(echo "$vanilla_b15_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b15_count=$(echo "$vanilla_b15_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b15_count=${vanilla_b15_count:-0}
+echo "vanilla-noise chest count (twenty-eighth band): $vanilla_b15_count"
+if [ "$BUILDING15_SELFTEST" = 1 ]; then
+    [ "$b15_count" -eq 0 ] \
+        || fail "BUILDING15_SELFTEST (selftest: must fail): the part authored $b15_count chest(s); the inverted assertion expected 0"
+    echo "BUILDING15_SELFTEST: no chest-authored blocks (unexpected)"
+else
+    [ "$b15_count" -eq 1 ] \
+        || fail "the fifth building part authored $b15_count chest(s), expected exactly 1: $b15_reply"
+    [ "$vanilla_b15_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b15_count chest(s): $vanilla_b15_reply"
+fi
+
+# Slice 32: the twenty-ninth, six-layer sixth building part is laid at
+# BUILDING16_BASE_Y=60 (spanning y=60..65, the free band between the
+# horizontal rail line at y=54..59 and the first building at y=72..77).
+# Its six `l` chars resolve through the carried building palette to
+# minecraft:ladder[facing=north]; no other decoded part writes a ladder in
+# this band, so the y=60..65 fill counts this part alone: exactly the six
+# `l` cells at (7, dy 0..5, 9), and no rim contribution, because no ladder
+# cell sits at local x=0 or z=0 (byte-derived in the gate log).
+# The read-back at (7,60,9) pins it; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING16_SELFTEST inverts the count.
+say "six-layer sixth building part authors ladders at y=60..65"
+b16_state=$(lc "execute if block 7 60 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b16_state_chat=$(echo "$b16_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,60,9): $(echo "$b16_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING16_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b16_state_chat" \
+        || fail "the sixth building part did not author a ladder at (7,60,9): $b16_state"
+fi
+b16_reply=$(lc "fill 0 60 0 16 65 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b16_chat=$(echo "$b16_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "sixth-building ladder fill: $(echo "$b16_reply" | jq -c . 2>/dev/null | head -c 180)"
+b16_count=$(echo "$b16_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b16_count=${b16_count:-0}
+echo "sixth-building-authored ladder count: $b16_count"
+vanilla_b16_reply=$(ctl command "fill 0 60 0 16 65 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b16_chat=$(echo "$vanilla_b16_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (twenty-ninth band): $(echo "$vanilla_b16_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b16_count=$(echo "$vanilla_b16_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b16_count=${vanilla_b16_count:-0}
+echo "vanilla-noise ladder count (twenty-ninth band): $vanilla_b16_count"
+if [ "$BUILDING16_SELFTEST" = 1 ]; then
+    [ "$b16_count" -eq 0 ] \
+        || fail "BUILDING16_SELFTEST (selftest: must fail): the part authored $b16_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING16_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b16_count" -eq 6 ] \
+        || fail "the sixth building part authored $b16_count ladder(s), expected exactly 6: $b16_reply"
+    [ "$vanilla_b16_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b16_count ladder(s): $vanilla_b16_reply"
+fi
+
+# Slice 33: the thirtieth, six-layer seventh building part is laid at
+# BUILDING17_BASE_Y=66 (spanning y=66..71, the free band between the
+# sixth building at y=60..65 and the big building at y=72..77).
+# Its six `l` chars resolve through the carried building palette to
+# minecraft:ladder[facing=north]; the sixth building's ladder fill already
+# cleared its own y=60..65 band, so the y=66..71 fill counts this part
+# alone: exactly the six `l` cells at (7, dy 0..5, 9), and no rim
+# contribution, because no ladder cell sits at local x=0 or z=0
+# (byte-derived in the gate log).
+# The read-back at (7,66,9) pins it; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING17_SELFTEST inverts the count.
+say "six-layer seventh building part authors ladders at y=66..71"
+b17_state=$(lc "execute if block 7 66 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b17_state_chat=$(echo "$b17_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,66,9): $(echo "$b17_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING17_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b17_state_chat" \
+        || fail "the seventh building part did not author a ladder at (7,66,9): $b17_state"
+fi
+b17_reply=$(lc "fill 0 66 0 16 71 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b17_chat=$(echo "$b17_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "seventh-building ladder fill: $(echo "$b17_reply" | jq -c . 2>/dev/null | head -c 180)"
+b17_count=$(echo "$b17_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b17_count=${b17_count:-0}
+echo "seventh-building-authored ladder count: $b17_count"
+vanilla_b17_reply=$(ctl command "fill 0 66 0 16 71 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b17_chat=$(echo "$vanilla_b17_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (thirtieth band): $(echo "$vanilla_b17_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b17_count=$(echo "$vanilla_b17_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b17_count=${vanilla_b17_count:-0}
+echo "vanilla-noise ladder count (thirtieth band): $vanilla_b17_count"
+if [ "$BUILDING17_SELFTEST" = 1 ]; then
+    [ "$b17_count" -eq 0 ] \
+        || fail "BUILDING17_SELFTEST (selftest: must fail): the part authored $b17_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING17_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b17_count" -eq 6 ] \
+        || fail "the seventh building part authored $b17_count ladder(s), expected exactly 6: $b17_reply"
+    [ "$vanilla_b17_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b17_count ladder(s): $vanilla_b17_reply"
+fi
+
+# Slice 34: the thirty-first, six-layer eighth building part is laid at
+# BUILDING18_BASE_Y=78 (spanning y=78..83, the free band between the
+# big building at y=72..77 and the street at y=90).
+# Its fifteen `:` chars resolve through the carried building palette to
+# minecraft:iron_bars; no other part spans the band, so the y=78..83 fill
+# counts this part alone: exactly the fifteen `:` cells at
+# (x=10..14, dy 1..3, z=6), and no rim contribution, because no iron-bars
+# cell sits at local x=0 or z=0 (byte-derived in the gate log).
+# The read-back at (10,79,6) pins it; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING18_SELFTEST inverts the count.
+say "six-layer eighth building part authors iron bars at y=78..83"
+b18_state=$(lc "execute if block 10 79 6 minecraft:iron_bars" 2>&1 || true)
+b18_state_chat=$(echo "$b18_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "iron-bars read-back at (10,79,6): $(echo "$b18_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING18_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b18_state_chat" \
+        || fail "the eighth building part did not author iron bars at (10,79,6): $b18_state"
+fi
+b18_reply=$(lc "fill 0 78 0 16 83 16 minecraft:air replace minecraft:iron_bars" 2>&1 || true)
+b18_chat=$(echo "$b18_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "eighth-building iron-bars fill: $(echo "$b18_reply" | jq -c . 2>/dev/null | head -c 180)"
+b18_count=$(echo "$b18_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b18_count=${b18_count:-0}
+echo "eighth-building-authored iron-bars count: $b18_count"
+vanilla_b18_reply=$(ctl command "fill 0 78 0 16 83 16 minecraft:air replace minecraft:iron_bars" 2>&1 || true)
+vanilla_b18_chat=$(echo "$vanilla_b18_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise iron-bars control (thirty-first band): $(echo "$vanilla_b18_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b18_count=$(echo "$vanilla_b18_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b18_count=${vanilla_b18_count:-0}
+echo "vanilla-noise iron-bars count (thirty-first band): $vanilla_b18_count"
+if [ "$BUILDING18_SELFTEST" = 1 ]; then
+    [ "$b18_count" -eq 0 ] \
+        || fail "BUILDING18_SELFTEST (selftest: must fail): the part authored $b18_count iron bar(s); the inverted assertion expected 0"
+    echo "BUILDING18_SELFTEST: no iron-bars-authored blocks (unexpected)"
+else
+    [ "$b18_count" -eq 15 ] \
+        || fail "the eighth building part authored $b18_count iron bar(s), expected exactly 15: $b18_reply"
+    [ "$vanilla_b18_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b18_count iron bar(s): $vanilla_b18_reply"
+fi
+
+# Slice 35: the thirty-second, six-layer ninth building part is laid at
+# BUILDING19_BASE_Y=84 (spanning y=84..89, the free band between the
+# eighth building at y=78..83 and the street at y=90).
+# Its seven `X` chars resolve through the aliased building1_5 palette to
+# minecraft:infested_stone_bricks; no other part spans the band, so the
+# y=84..89 fill counts this part alone: exactly the seven `X` cells at
+# dy 0..1, and no rim contribution, because no X cell sits at local x=0
+# or z=0 (byte-derived in the gate log).
+# The read-back at (4,84,10) pins it; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING19_SELFTEST inverts the count.
+say "six-layer ninth building part authors infested stone bricks at y=84..89"
+b19_state=$(lc "execute if block 4 84 10 minecraft:infested_stone_bricks" 2>&1 || true)
+b19_state_chat=$(echo "$b19_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "infested-stone-bricks read-back at (4,84,10): $(echo "$b19_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING19_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b19_state_chat" \
+        || fail "the ninth building part did not author infested stone bricks at (4,84,10): $b19_state"
+fi
+b19_reply=$(lc "fill 0 84 0 16 89 16 minecraft:air replace minecraft:infested_stone_bricks" 2>&1 || true)
+b19_chat=$(echo "$b19_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ninth-building infested-stone-bricks fill: $(echo "$b19_reply" | jq -c . 2>/dev/null | head -c 180)"
+b19_count=$(echo "$b19_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b19_count=${b19_count:-0}
+echo "ninth-building-authored infested-stone-bricks count: $b19_count"
+vanilla_b19_reply=$(ctl command "fill 0 84 0 16 89 16 minecraft:air replace minecraft:infested_stone_bricks" 2>&1 || true)
+vanilla_b19_chat=$(echo "$vanilla_b19_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise infested-stone-bricks control (thirty-second band): $(echo "$vanilla_b19_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b19_count=$(echo "$vanilla_b19_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b19_count=${vanilla_b19_count:-0}
+echo "vanilla-noise infested-stone-bricks count (thirty-second band): $vanilla_b19_count"
+if [ "$BUILDING19_SELFTEST" = 1 ]; then
+    [ "$b19_count" -eq 0 ] \
+        || fail "BUILDING19_SELFTEST (selftest: must fail): the part authored $b19_count infested stone brick(s); the inverted assertion expected 0"
+    echo "BUILDING19_SELFTEST: no infested-stone-bricks-authored blocks (unexpected)"
+else
+    [ "$b19_count" -eq 7 ] \
+        || fail "the ninth building part authored $b19_count infested stone brick(s), expected exactly 7: $b19_reply"
+    [ "$vanilla_b19_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b19_count infested stone brick(s): $vanilla_b19_reply"
+fi
+
+# Slice 36: the thirty-third part, the first part of the second building family,
+# is laid at BUILDING21_BASE_Y=122 (spanning y=122..127, the free band between
+# the second building at y=116..121 and the first city centre at y=128..133).
+# Its forty `$` chars resolve through the merged palette to
+# minecraft:smooth_stone_slab[type=double]; no other part spans the band, so the
+# y=122..127 fill counts this part alone: forty in-chunk `$` cells plus ten
+# local-x=0 and ten local-z=0 rim cells (no corner is a $ cell) = 60.
+# The read-back at (1,122,0) pins it; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING21_SELFTEST inverts the count.
+say "second building family part authors double slabs at y=122..127"
+b21_state=$(lc "execute if block 1 122 0 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+b21_state_chat=$(echo "$b21_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "double-slab read-back at (1,122,0): $(echo "$b21_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING21_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b21_state_chat" \
+        || fail "the second building family's first part did not author a double slab at (1,122,0): $b21_state"
+fi
+b21_reply=$(lc "fill 0 122 0 16 127 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+b21_chat=$(echo "$b21_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "second-building-family double-slab fill: $(echo "$b21_reply" | jq -c . 2>/dev/null | head -c 180)"
+b21_count=$(echo "$b21_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b21_count=${b21_count:-0}
+echo "second-building-family-authored double-slab count: $b21_count"
+vanilla_b21_reply=$(ctl command "fill 0 122 0 16 127 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+vanilla_b21_chat=$(echo "$vanilla_b21_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise double-slab control (thirty-third band): $(echo "$vanilla_b21_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b21_count=$(echo "$vanilla_b21_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b21_count=${vanilla_b21_count:-0}
+echo "vanilla-noise double-slab count (thirty-third band): $vanilla_b21_count"
+if [ "$BUILDING21_SELFTEST" = 1 ]; then
+    [ "$b21_count" -eq 0 ] \
+        || fail "BUILDING21_SELFTEST (selftest: must fail): the part authored $b21_count double slab(s); the inverted assertion expected 0"
+    echo "BUILDING21_SELFTEST: no double-slab-authored blocks (unexpected)"
+else
+    [ "$b21_count" -eq 60 ] \
+        || fail "the second building family's first part authored $b21_count double slab(s), expected exactly 60: $b21_reply"
+    [ "$vanilla_b21_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b21_count double slab(s): $vanilla_b21_reply"
+fi
+
+# Slice 37: the thirty-fourth part, the second part of the second building family,
+# is laid at BUILDING22_BASE_Y=134 (spanning y=134..139, the free band between
+# the first city centre at y=128..133 and the shopping-open front at y=140..145).
+# Its forty `$` chars resolve through the merged palette to
+# minecraft:smooth_stone_slab[type=double]; no other part spans the band, so the
+# y=134..139 fill counts this part alone: forty in-chunk `$` cells plus ten
+# local-x=0 and ten local-z=0 rim cells (no corner is a $ cell) = 60.
+# The read-back at (1,134,0) pins it; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING22_SELFTEST inverts the count.
+say "second building family second part authors double slabs at y=134..139"
+b22_state=$(lc "execute if block 1 134 0 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+b22_state_chat=$(echo "$b22_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "double-slab read-back at (1,134,0): $(echo "$b22_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING22_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b22_state_chat" \
+        || fail "the second building family's second part did not author a double slab at (1,134,0): $b22_state"
+fi
+b22_reply=$(lc "fill 0 134 0 16 139 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+b22_chat=$(echo "$b22_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "second-building-family-second-part double-slab fill: $(echo "$b22_reply" | jq -c . 2>/dev/null | head -c 180)"
+b22_count=$(echo "$b22_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b22_count=${b22_count:-0}
+echo "second-building-family-second-part-authored double-slab count: $b22_count"
+vanilla_b22_reply=$(ctl command "fill 0 134 0 16 139 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+vanilla_b22_chat=$(echo "$vanilla_b22_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise double-slab control (thirty-fourth band): $(echo "$vanilla_b22_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b22_count=$(echo "$vanilla_b22_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b22_count=${vanilla_b22_count:-0}
+echo "vanilla-noise double-slab count (thirty-fourth band): $vanilla_b22_count"
+if [ "$BUILDING22_SELFTEST" = 1 ]; then
+    [ "$b22_count" -eq 0 ] \
+        || fail "BUILDING22_SELFTEST (selftest: must fail): the part authored $b22_count double slab(s); the inverted assertion expected 0"
+    echo "BUILDING22_SELFTEST: no double-slab-authored blocks (unexpected)"
+else
+    [ "$b22_count" -eq 60 ] \
+        || fail "the second building family's second part authored $b22_count double slab(s), expected exactly 60: $b22_reply"
+    [ "$vanilla_b22_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b22_count double slab(s): $vanilla_b22_reply"
+fi
+
+# Slice 38: the thirty-fifth part, the third part of the second building family,
+# is laid at BUILDING23_BASE_Y=146 (spanning y=146..151, the free band between
+# the shopping-open front at y=140..145 and the stone stair at y=152..158).
+# Its forty `$` chars resolve through the merged palette to
+# minecraft:smooth_stone_slab[type=double]; no other part spans the band, so the
+# y=146..151 fill counts this part alone: forty in-chunk `$` cells plus ten
+# local-x=0 and ten local-z=0 rim cells (no corner is a $ cell) = 60.
+# The read-back at (1,146,0) pins it; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING23_SELFTEST inverts the count.
+say "second building family third part authors double slabs at y=146..151"
+b23_state=$(lc "execute if block 1 146 0 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+b23_state_chat=$(echo "$b23_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "double-slab read-back at (1,146,0): $(echo "$b23_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING23_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b23_state_chat" \
+        || fail "the second building family's third part did not author a double slab at (1,146,0): $b23_state"
+fi
+b23_reply=$(lc "fill 0 146 0 16 151 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+b23_chat=$(echo "$b23_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "second-building-family-third-part double-slab fill: $(echo "$b23_reply" | jq -c . 2>/dev/null | head -c 180)"
+b23_count=$(echo "$b23_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b23_count=${b23_count:-0}
+echo "second-building-family-third-part-authored double-slab count: $b23_count"
+vanilla_b23_reply=$(ctl command "fill 0 146 0 16 151 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+vanilla_b23_chat=$(echo "$vanilla_b23_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise double-slab control (thirty-fifth band): $(echo "$vanilla_b23_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b23_count=$(echo "$vanilla_b23_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b23_count=${vanilla_b23_count:-0}
+echo "vanilla-noise double-slab count (thirty-fifth band): $vanilla_b23_count"
+if [ "$BUILDING23_SELFTEST" = 1 ]; then
+    [ "$b23_count" -eq 0 ] \
+        || fail "BUILDING23_SELFTEST (selftest: must fail): the part authored $b23_count double slab(s); the inverted assertion expected 0"
+    echo "BUILDING23_SELFTEST: no double-slab-authored blocks (unexpected)"
+else
+    [ "$b23_count" -eq 60 ] \
+        || fail "the second building family's third part authored $b23_count double slab(s), expected exactly 60: $b23_reply"
+    [ "$vanilla_b23_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b23_count double slab(s): $vanilla_b23_reply"
+fi
+
+# Slice 39: the thirty-sixth part, the fourth part of the second building family,
+# is laid at BUILDING24_BASE_Y=206 (spanning y=206..211, the free band between
+# the library at y=200..205 and the first rail dungeon at y=212..217).
+# Its forty `$` chars resolve through the merged palette to
+# minecraft:smooth_stone_slab[type=double]; no other part spans the band, so the
+# y=206..211 fill counts this part alone: forty in-chunk `$` cells plus ten
+# local-x=0 and ten local-z=0 rim cells (no corner is a $ cell) = 60.
+# The read-back at (1,206,0) pins it; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING24_SELFTEST inverts the count.
+say "second building family fourth part authors double slabs at y=206..211"
+b24_state=$(lc "execute if block 1 206 0 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+b24_state_chat=$(echo "$b24_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "double-slab read-back at (1,206,0): $(echo "$b24_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING24_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b24_state_chat" \
+        || fail "the second building family's fourth part did not author a double slab at (1,206,0): $b24_state"
+fi
+b24_reply=$(lc "fill 0 206 0 16 211 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+b24_chat=$(echo "$b24_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "second-building-family-fourth-part double-slab fill: $(echo "$b24_reply" | jq -c . 2>/dev/null | head -c 180)"
+b24_count=$(echo "$b24_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b24_count=${b24_count:-0}
+echo "second-building-family-fourth-part-authored double-slab count: $b24_count"
+vanilla_b24_reply=$(ctl command "fill 0 206 0 16 211 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+vanilla_b24_chat=$(echo "$vanilla_b24_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise double-slab control (thirty-sixth band): $(echo "$vanilla_b24_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b24_count=$(echo "$vanilla_b24_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b24_count=${vanilla_b24_count:-0}
+echo "vanilla-noise double-slab count (thirty-sixth band): $vanilla_b24_count"
+if [ "$BUILDING24_SELFTEST" = 1 ]; then
+    [ "$b24_count" -eq 0 ] \
+        || fail "BUILDING24_SELFTEST (selftest: must fail): the part authored $b24_count double slab(s); the inverted assertion expected 0"
+    echo "BUILDING24_SELFTEST: no double-slab-authored blocks (unexpected)"
+else
+    [ "$b24_count" -eq 60 ] \
+        || fail "the second building family's fourth part authored $b24_count double slab(s), expected exactly 60: $b24_reply"
+    [ "$vanilla_b24_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b24_count double slab(s): $vanilla_b24_reply"
+fi
+
+# Slice 40: the thirty-seventh part, the first part of the third building
+# family, is laid at BUILDING31_BASE_Y=218 (spanning y=218..223, the free band
+# between the first rail dungeon at y=212..217 and the second at y=224..229).
+# Its six `l` chars resolve through the merged palette to
+# minecraft:ladder[facing=north]; no other part spans the band, so the
+# y=218..223 fill counts this part alone: exactly the six `l` cells at
+# (7, dy 0..5, 9), and no rim contribution, because no ladder cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-back at (7,218,9)
+# pins the first ladder cell; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING31_SELFTEST inverts the count.
+say "third building family first part authors ladders at y=218..223"
+b31_state=$(lc "execute if block 7 218 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b31_state_chat=$(echo "$b31_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,218,9): $(echo "$b31_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING31_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b31_state_chat" \
+        || fail "the third building family's first part did not author a ladder at (7,218,9): $b31_state"
+fi
+b31_reply=$(lc "fill 0 218 0 16 223 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b31_chat=$(echo "$b31_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-building-family-first-part ladder fill: $(echo "$b31_reply" | jq -c . 2>/dev/null | head -c 180)"
+b31_count=$(echo "$b31_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b31_count=${b31_count:-0}
+echo "third-building-family-first-part-authored ladder count: $b31_count"
+vanilla_b31_reply=$(ctl command "fill 0 218 0 16 223 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b31_chat=$(echo "$vanilla_b31_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (thirty-seventh band): $(echo "$vanilla_b31_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b31_count=$(echo "$vanilla_b31_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b31_count=${vanilla_b31_count:-0}
+echo "vanilla-noise ladder count (thirty-seventh band): $vanilla_b31_count"
+if [ "$BUILDING31_SELFTEST" = 1 ]; then
+    [ "$b31_count" -eq 0 ] \
+        || fail "BUILDING31_SELFTEST (selftest: must fail): the part authored $b31_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING31_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b31_count" -eq 6 ] \
+        || fail "the third building family's first part authored $b31_count ladder(s), expected exactly 6: $b31_reply"
+    [ "$vanilla_b31_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b31_count ladder(s): $vanilla_b31_reply"
+fi
+
+# Slice 41: the thirty-eighth part, the second part of the third building
+# family, is laid at BUILDING32_BASE_Y=230 (spanning y=230..235, the first free
+# six-layer band above the second rail dungeon at y=224..229 and below the rail
+# end cap at y=236..241).
+# Its six `l` chars resolve through the merged palette to
+# minecraft:ladder[facing=north]; no other part spans the band, so the
+# y=230..235 fill counts this part alone: exactly the six `l` cells at
+# (7, dy 0..5, 9), and no rim contribution, because no ladder cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-back at (7,230,9)
+# pins the first ladder cell; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING32_SELFTEST inverts the count.
+say "third building family second part authors ladders at y=230..235"
+b32_state=$(lc "execute if block 7 230 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b32_state_chat=$(echo "$b32_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,230,9): $(echo "$b32_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING32_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b32_state_chat" \
+        || fail "the third building family's second part did not author a ladder at (7,230,9): $b32_state"
+fi
+b32_reply=$(lc "fill 0 230 0 16 235 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b32_chat=$(echo "$b32_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-building-family-second-part ladder fill: $(echo "$b32_reply" | jq -c . 2>/dev/null | head -c 180)"
+b32_count=$(echo "$b32_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b32_count=${b32_count:-0}
+echo "third-building-family-second-part-authored ladder count: $b32_count"
+vanilla_b32_reply=$(ctl command "fill 0 230 0 16 235 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b32_chat=$(echo "$vanilla_b32_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (thirty-eighth band): $(echo "$vanilla_b32_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b32_count=$(echo "$vanilla_b32_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b32_count=${vanilla_b32_count:-0}
+echo "vanilla-noise ladder count (thirty-eighth band): $vanilla_b32_count"
+if [ "$BUILDING32_SELFTEST" = 1 ]; then
+    [ "$b32_count" -eq 0 ] \
+        || fail "BUILDING32_SELFTEST (selftest: must fail): the part authored $b32_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING32_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b32_count" -eq 6 ] \
+        || fail "the third building family's second part authored $b32_count ladder(s), expected exactly 6: $b32_reply"
+    [ "$vanilla_b32_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b32_count ladder(s): $vanilla_b32_reply"
+fi
+
+# Slice 42: the thirty-ninth part, the third part of the third building
+# family, is laid at BUILDING33_BASE_Y=182 (spanning y=182..187, the first
+# exactly-six free band re-derived against all thirty-eight existing parts;
+# above y=235 only 254..255 remains, two layers, so no six-layer slot exists
+# there).
+# Its six `l` chars resolve through the merged palette to
+# minecraft:ladder[facing=north]; no other part spans the band, so the
+# y=182..187 fill counts this part alone: exactly the six `l` cells at
+# (7, dy 0..5, 9), and no rim contribution, because no ladder cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-back at (7,182,9)
+# pins the first ladder cell; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING33_SELFTEST inverts the count.
+say "third building family third part authors ladders at y=182..187"
+b33_state=$(lc "execute if block 7 182 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b33_state_chat=$(echo "$b33_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,182,9): $(echo "$b33_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING33_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b33_state_chat" \
+        || fail "the third building family's third part did not author a ladder at (7,182,9): $b33_state"
+fi
+b33_reply=$(lc "fill 0 182 0 16 187 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b33_chat=$(echo "$b33_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-building-family-third-part ladder fill: $(echo "$b33_reply" | jq -c . 2>/dev/null | head -c 180)"
+b33_count=$(echo "$b33_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b33_count=${b33_count:-0}
+echo "third-building-family-third-part-authored ladder count: $b33_count"
+vanilla_b33_reply=$(ctl command "fill 0 182 0 16 187 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b33_chat=$(echo "$vanilla_b33_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (thirty-ninth band): $(echo "$vanilla_b33_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b33_count=$(echo "$vanilla_b33_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b33_count=${vanilla_b33_count:-0}
+echo "vanilla-noise ladder count (thirty-ninth band): $vanilla_b33_count"
+if [ "$BUILDING33_SELFTEST" = 1 ]; then
+    [ "$b33_count" -eq 0 ] \
+        || fail "BUILDING33_SELFTEST (selftest: must fail): the part authored $b33_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING33_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b33_count" -eq 6 ] \
+        || fail "the third building family's third part authored $b33_count ladder(s), expected exactly 6: $b33_reply"
+    [ "$vanilla_b33_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b33_count ladder(s): $vanilla_b33_reply"
+fi
+
+# Slice 43: the fortieth part, the fourth and last part of the third building
+# family, is laid at BUILDING34_BASE_Y=194 (spanning y=194..199, the only
+# exactly-six free band left after 182..187; between center00_2's 188..193 and
+# library10_2's 200..205).
+# Its six `l` chars resolve through the merged palette to
+# minecraft:ladder[facing=north]; no other part spans the band, so the
+# y=194..199 fill counts this part alone: exactly the six `l` cells at
+# (7, dy 0..5, 9), and no rim contribution, because no ladder cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-back at (7,194,9)
+# pins the first ladder cell; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING34_SELFTEST inverts the count.
+say "third building family fourth part authors ladders at y=194..199"
+b34_state=$(lc "execute if block 7 194 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b34_state_chat=$(echo "$b34_state" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,194,9): $(echo "$b34_state" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING34_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b34_state_chat" \
+        || fail "the third building family's fourth part did not author a ladder at (7,194,9): $b34_state"
+fi
+b34_reply=$(lc "fill 0 194 0 16 199 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b34_chat=$(echo "$b34_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-building-family-fourth-part ladder fill: $(echo "$b34_reply" | jq -c . 2>/dev/null | head -c 180)"
+b34_count=$(echo "$b34_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b34_count=${b34_count:-0}
+echo "third-building-family-fourth-part-authored ladder count: $b34_count"
+vanilla_b34_reply=$(ctl command "fill 0 194 0 16 199 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b34_chat=$(echo "$vanilla_b34_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (fortieth band): $(echo "$vanilla_b34_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b34_count=$(echo "$vanilla_b34_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b34_count=${vanilla_b34_count:-0}
+echo "vanilla-noise ladder count (fortieth band): $vanilla_b34_count"
+if [ "$BUILDING34_SELFTEST" = 1 ]; then
+    [ "$b34_count" -eq 0 ] \
+        || fail "BUILDING34_SELFTEST (selftest: must fail): the part authored $b34_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING34_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b34_count" -eq 6 ] \
+        || fail "the third building family's fourth part authored $b34_count ladder(s), expected exactly 6: $b34_reply"
+    [ "$vanilla_b34_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b34_count ladder(s): $vanilla_b34_reply"
+fi
+
+# Slice 44: the forty-first part, the first part of the fourth building
+# family, is laid at BUILDING41_BASE_Y=91 (spanning y=91..96, the bottom six
+# layers of the first free run with at least six layers, 91..99, after the
+# full base-y table is re-derived against all forty existing parts).
+# Its twelve `c` and six `d` chars resolve through the merged palette to
+# minecraft:stone_brick_stairs (south/bottom/straight and north/top/straight);
+# no other part spans the band, so the y=91..96 fill counts this part alone:
+# exactly 18 cells, and no rim contribution, because no stair cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-backs at
+# (10,91,13) (a c cell) and (10,92,9) (a d cell) pin both property sets; the
+# vanilla-noise control must report `No blocks were filled`;
+# BUILDING41_SELFTEST inverts the count.
+say "fourth building family first part authors stone-brick stairs at y=91..96"
+b41_c=$(lc "execute if block 10 91 13 minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]" 2>&1 || true)
+b41_c_chat=$(echo "$b41_c" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "stone-brick stair c read-back at (10,91,13): $(echo "$b41_c" | jq -c . 2>/dev/null | head -c 180)"
+b41_d=$(lc "execute if block 10 92 9 minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]" 2>&1 || true)
+b41_d_chat=$(echo "$b41_d" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "stone-brick stair d read-back at (10,92,9): $(echo "$b41_d" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING41_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b41_c_chat" \
+        || fail "the fourth building family's first part did not author the c stair at (10,91,13): $b41_c"
+    grep -q 'Test passed' <<<"$b41_d_chat" \
+        || fail "the fourth building family's first part did not author the d stair at (10,92,9): $b41_d"
+fi
+b41_reply=$(lc "fill 0 91 0 16 96 16 minecraft:air replace minecraft:stone_brick_stairs" 2>&1 || true)
+b41_chat=$(echo "$b41_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fourth-building-family-first-part stair fill: $(echo "$b41_reply" | jq -c . 2>/dev/null | head -c 180)"
+b41_count=$(echo "$b41_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b41_count=${b41_count:-0}
+echo "fourth-building-family-first-part-authored stair count: $b41_count"
+vanilla_b41_reply=$(ctl command "fill 0 91 0 16 96 16 minecraft:air replace minecraft:stone_brick_stairs" 2>&1 || true)
+vanilla_b41_chat=$(echo "$vanilla_b41_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise stair control (forty-first band): $(echo "$vanilla_b41_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b41_count=$(echo "$vanilla_b41_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b41_count=${vanilla_b41_count:-0}
+echo "vanilla-noise stair count (forty-first band): $vanilla_b41_count"
+if [ "$BUILDING41_SELFTEST" = 1 ]; then
+    [ "$b41_count" -eq 0 ] \
+        || fail "BUILDING41_SELFTEST (selftest: must fail): the part authored $b41_count stone-brick stair(s); the inverted assertion expected 0"
+    echo "BUILDING41_SELFTEST: no stair-authored blocks (unexpected)"
+else
+    [ "$b41_count" -eq 18 ] \
+        || fail "the fourth building family's first part authored $b41_count stone-brick stair(s), expected exactly 18: $b41_reply"
+    [ "$vanilla_b41_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b41_count stone-brick stair(s): $vanilla_b41_reply"
+fi
+
+# Slice 46: the forty-third part, the third part of the fourth building
+# family, is laid at BUILDING43_BASE_Y=171 (spanning y=171..176; the full
+# forty-two-part base-y table re-derived at this gate has no six-layer free
+# run, so y=176 is shared with building13's 176..181 - whose counted id is
+# water, which this part does not author - and every existing band count
+# stays unchanged).
+# Its twelve `c` and six `d` chars resolve through the merged palette to
+# minecraft:stone_brick_stairs (south/bottom/straight and north/top/straight);
+# the y=171..176 fill counts this part alone: exactly 18 cells, and no rim
+# contribution, because no stair cell sits at local x=0 or z=0 (byte-derived
+# in the gate log). The read-backs at (10,171,13) (a c cell) and (10,172,9)
+# (a d cell) pin both property sets; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING43_SELFTEST inverts the count.
+say "fourth building family third part authors stone-brick stairs at y=171..176"
+b43_c=$(lc "execute if block 10 171 13 minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]" 2>&1 || true)
+b43_c_chat=$(echo "$b43_c" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "stone-brick stair c read-back at (10,171,13): $(echo "$b43_c" | jq -c . 2>/dev/null | head -c 180)"
+b43_d=$(lc "execute if block 10 172 9 minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]" 2>&1 || true)
+b43_d_chat=$(echo "$b43_d" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "stone-brick stair d read-back at (10,172,9): $(echo "$b43_d" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING43_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b43_c_chat" \
+        || fail "the fourth building family's third part did not author the c stair at (10,171,13): $b43_c"
+    grep -q 'Test passed' <<<"$b43_d_chat" \
+        || fail "the fourth building family's third part did not author the d stair at (10,172,9): $b43_d"
+fi
+b43_reply=$(lc "fill 0 171 0 16 176 16 minecraft:air replace minecraft:stone_brick_stairs" 2>&1 || true)
+b43_chat=$(echo "$b43_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fourth-building-family-third-part stair fill: $(echo "$b43_reply" | jq -c . 2>/dev/null | head -c 180)"
+b43_count=$(echo "$b43_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b43_count=${b43_count:-0}
+echo "fourth-building-family-third-part-authored stair count: $b43_count"
+vanilla_b43_reply=$(ctl command "fill 0 171 0 16 176 16 minecraft:air replace minecraft:stone_brick_stairs" 2>&1 || true)
+vanilla_b43_chat=$(echo "$vanilla_b43_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise stair control (forty-third band): $(echo "$vanilla_b43_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b43_count=$(echo "$vanilla_b43_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b43_count=${vanilla_b43_count:-0}
+echo "vanilla-noise stair count (forty-third band): $vanilla_b43_count"
+if [ "$BUILDING43_SELFTEST" = 1 ]; then
+    [ "$b43_count" -eq 0 ] \
+        || fail "BUILDING43_SELFTEST (selftest: must fail): the part authored $b43_count stone-brick stair(s); the inverted assertion expected 0"
+    echo "BUILDING43_SELFTEST: no stair-authored blocks (unexpected)"
+else
+    [ "$b43_count" -eq 18 ] \
+        || fail "the fourth building family's third part authored $b43_count stone-brick stair(s), expected exactly 18: $b43_reply"
+    [ "$vanilla_b43_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b43_count stone-brick stair(s): $vanilla_b43_reply"
+fi
+
+# Slice 47: the forty-fourth part, the fourth and last part of the fourth
+# building family, is laid at BUILDING44_BASE_Y=0 (spanning y=0..5; the full
+# forty-three-part base-y table re-derived at this gate has no six-layer free
+# run, so y=4..5 is shared with rails_down2's 4..21 - whose counted id is a
+# rail, which this part does not author - and every existing band count stays
+# unchanged).
+# Its twelve `c` and six `d` chars resolve through the merged palette to
+# minecraft:stone_brick_stairs (south/bottom/straight and north/top/straight);
+# the y=0..5 fill counts this part alone: exactly 18 cells, and no rim
+# contribution, because no stair cell sits at local x=0 or z=0 (byte-derived
+# in the gate log). The read-backs at (10,0,13) (a c cell) and (10,1,9)
+# (a d cell) pin both property sets; the vanilla-noise control must report
+# `No blocks were filled`; BUILDING44_SELFTEST inverts the count.
+say "fourth building family fourth part authors stone-brick stairs at y=0..5"
+b44_c=$(lc "execute if block 10 0 13 minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]" 2>&1 || true)
+b44_c_chat=$(echo "$b44_c" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "stone-brick stair c read-back at (10,0,13): $(echo "$b44_c" | jq -c . 2>/dev/null | head -c 180)"
+b44_d=$(lc "execute if block 10 1 9 minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]" 2>&1 || true)
+b44_d_chat=$(echo "$b44_d" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "stone-brick stair d read-back at (10,1,9): $(echo "$b44_d" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING44_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b44_c_chat" \
+        || fail "the fourth building family's fourth part did not author the c stair at (10,0,13): $b44_c"
+    grep -q 'Test passed' <<<"$b44_d_chat" \
+        || fail "the fourth building family's fourth part did not author the d stair at (10,1,9): $b44_d"
+fi
+b44_reply=$(lc "fill 0 0 0 16 5 16 minecraft:air replace minecraft:stone_brick_stairs" 2>&1 || true)
+b44_chat=$(echo "$b44_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fourth-building-family-fourth-part stair fill: $(echo "$b44_reply" | jq -c . 2>/dev/null | head -c 180)"
+b44_count=$(echo "$b44_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b44_count=${b44_count:-0}
+echo "fourth-building-family-fourth-part-authored stair count: $b44_count"
+vanilla_b44_reply=$(ctl command "fill 0 0 0 16 5 16 minecraft:air replace minecraft:stone_brick_stairs" 2>&1 || true)
+vanilla_b44_chat=$(echo "$vanilla_b44_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise stair control (forty-fourth band): $(echo "$vanilla_b44_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b44_count=$(echo "$vanilla_b44_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b44_count=${vanilla_b44_count:-0}
+echo "vanilla-noise stair count (forty-fourth band): $vanilla_b44_count"
+if [ "$BUILDING44_SELFTEST" = 1 ]; then
+    [ "$b44_count" -eq 0 ] \
+        || fail "BUILDING44_SELFTEST (selftest: must fail): the part authored $b44_count stone-brick stair(s); the inverted assertion expected 0"
+    echo "BUILDING44_SELFTEST: no stair-authored blocks (unexpected)"
+else
+    [ "$b44_count" -eq 18 ] \
+        || fail "the fourth building family's fourth part authored $b44_count stone-brick stair(s), expected exactly 18: $b44_reply"
+    [ "$vanilla_b44_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b44_count stone-brick stair(s): $vanilla_b44_reply"
+fi
+
+# Slice 48: the forty-fifth part, the first part of the fifth building
+# family, is laid at BUILDING51_BASE_Y=110 (spanning y=110..115; the full
+# forty-four-part base-y table re-derived at this gate has no six-layer free
+# run, so y=110..111 is shared with rails_down1's 100..111 - whose counted id
+# is iron bars, which this part does not author - and every existing band
+# count stays unchanged).
+# Its six `l` chars resolve through the merged palette to
+# minecraft:ladder[facing=north]; the y=110..115 fill counts this part alone:
+# exactly 6 cells, and no rim contribution, because no ladder cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-backs at
+# (7,110,9) and (7,115,9) pin the property; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING51_SELFTEST inverts the count.
+say "fifth building family first part authors ladders at y=110..115"
+b51_a=$(lc "execute if block 7 110 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b51_a_chat=$(echo "$b51_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,110,9): $(echo "$b51_a" | jq -c . 2>/dev/null | head -c 180)"
+b51_b=$(lc "execute if block 7 115 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b51_b_chat=$(echo "$b51_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,115,9): $(echo "$b51_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING51_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b51_a_chat" \
+        || fail "the fifth building family's first part did not author the ladder at (7,110,9): $b51_a"
+    grep -q 'Test passed' <<<"$b51_b_chat" \
+        || fail "the fifth building family's first part did not author the ladder at (7,115,9): $b51_b"
+fi
+b51_reply=$(lc "fill 0 110 0 16 115 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b51_chat=$(echo "$b51_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fifth-building-family-first-part ladder fill: $(echo "$b51_reply" | jq -c . 2>/dev/null | head -c 180)"
+b51_count=$(echo "$b51_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b51_count=${b51_count:-0}
+echo "fifth-building-family-first-part-authored ladder count: $b51_count"
+vanilla_b51_reply=$(ctl command "fill 0 110 0 16 115 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b51_chat=$(echo "$vanilla_b51_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (forty-fifth band): $(echo "$vanilla_b51_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b51_count=$(echo "$vanilla_b51_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b51_count=${vanilla_b51_count:-0}
+echo "vanilla-noise ladder count (forty-fifth band): $vanilla_b51_count"
+if [ "$BUILDING51_SELFTEST" = 1 ]; then
+    [ "$b51_count" -eq 0 ] \
+        || fail "BUILDING51_SELFTEST (selftest: must fail): the part authored $b51_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING51_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b51_count" -eq 6 ] \
+        || fail "the fifth building family's first part authored $b51_count ladder(s), expected exactly 6: $b51_reply"
+    [ "$vanilla_b51_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b51_count ladder(s): $vanilla_b51_reply"
+fi
+
+# Slice 49: the forty-sixth part, the second part of the fifth building
+# family, is laid at BUILDING52_BASE_Y=97 (spanning y=97..102; the full
+# forty-five-part base-y table re-derived at this gate has no six-layer free
+# run, so y=100..102 is shared with rails_down1's 100..111 - whose counted id
+# is iron bars, which this part does not author - and every existing band
+# count stays unchanged).
+# Its six `l` chars resolve through the carried fifth-family palette to
+# minecraft:ladder[facing=north]; the y=97..102 fill counts this part alone:
+# exactly 6 cells, and no rim contribution, because no ladder cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-backs at
+# (7,97,9) and (7,102,9) pin the property; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING52_SELFTEST inverts the count.
+say "fifth building family second part authors ladders at y=97..102"
+b52_a=$(lc "execute if block 7 97 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b52_a_chat=$(echo "$b52_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,97,9): $(echo "$b52_a" | jq -c . 2>/dev/null | head -c 180)"
+b52_b=$(lc "execute if block 7 102 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b52_b_chat=$(echo "$b52_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,102,9): $(echo "$b52_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING52_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b52_a_chat" \
+        || fail "the fifth building family's second part did not author the ladder at (7,97,9): $b52_a"
+    grep -q 'Test passed' <<<"$b52_b_chat" \
+        || fail "the fifth building family's second part did not author the ladder at (7,102,9): $b52_b"
+fi
+b52_reply=$(lc "fill 0 97 0 16 102 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b52_chat=$(echo "$b52_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fifth-building-family-second-part ladder fill: $(echo "$b52_reply" | jq -c . 2>/dev/null | head -c 180)"
+b52_count=$(echo "$b52_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b52_count=${b52_count:-0}
+echo "fifth-building-family-second-part-authored ladder count: $b52_count"
+vanilla_b52_reply=$(ctl command "fill 0 97 0 16 102 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b52_chat=$(echo "$vanilla_b52_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (forty-sixth band): $(echo "$vanilla_b52_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b52_count=$(echo "$vanilla_b52_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b52_count=${vanilla_b52_count:-0}
+echo "vanilla-noise ladder count (forty-sixth band): $vanilla_b52_count"
+if [ "$BUILDING52_SELFTEST" = 1 ]; then
+    [ "$b52_count" -eq 0 ] \
+        || fail "BUILDING52_SELFTEST (selftest: must fail): the part authored $b52_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING52_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b52_count" -eq 6 ] \
+        || fail "the fifth building family's second part authored $b52_count ladder(s), expected exactly 6: $b52_reply"
+    [ "$vanilla_b52_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b52_count ladder(s): $vanilla_b52_reply"
+fi
+
+# Slice 50: the forty-seventh part, the third part of the fifth building
+# family, is laid at BUILDING53_BASE_Y=250 (spanning y=250..255; the full
+# forty-six-part base-y table re-derived at this gate has no six-layer free
+# run, so y=250..253 is shared with rails_vertical's 248..253 - whose counted
+# id is a rail, which this part does not author - and every existing band
+# count stays unchanged; the two free layers 254..255 are filled).
+# Its six `l` chars resolve through the carried fifth-family palette to
+# minecraft:ladder[facing=north]; the y=250..255 fill counts this part alone:
+# exactly 6 cells, and no rim contribution, because no ladder cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-backs at
+# (7,250,9) and (7,255,9) pin the property; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING53_SELFTEST inverts the count.
+say "fifth building family third part authors ladders at y=250..255"
+b53_a=$(lc "execute if block 7 250 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b53_a_chat=$(echo "$b53_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,250,9): $(echo "$b53_a" | jq -c . 2>/dev/null | head -c 180)"
+b53_b=$(lc "execute if block 7 255 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b53_b_chat=$(echo "$b53_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,255,9): $(echo "$b53_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING53_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b53_a_chat" \
+        || fail "the fifth building family's third part did not author the ladder at (7,250,9): $b53_a"
+    grep -q 'Test passed' <<<"$b53_b_chat" \
+        || fail "the fifth building family's third part did not author the ladder at (7,255,9): $b53_b"
+fi
+b53_reply=$(lc "fill 0 250 0 16 255 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b53_chat=$(echo "$b53_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fifth-building-family-third-part ladder fill: $(echo "$b53_reply" | jq -c . 2>/dev/null | head -c 180)"
+b53_count=$(echo "$b53_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b53_count=${b53_count:-0}
+echo "fifth-building-family-third-part-authored ladder count: $b53_count"
+vanilla_b53_reply=$(ctl command "fill 0 250 0 16 255 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b53_chat=$(echo "$vanilla_b53_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (forty-seventh band): $(echo "$vanilla_b53_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b53_count=$(echo "$vanilla_b53_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b53_count=${vanilla_b53_count:-0}
+echo "vanilla-noise ladder count (forty-seventh band): $vanilla_b53_count"
+if [ "$BUILDING53_SELFTEST" = 1 ]; then
+    [ "$b53_count" -eq 0 ] \
+        || fail "BUILDING53_SELFTEST (selftest: must fail): the part authored $b53_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING53_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b53_count" -eq 6 ] \
+        || fail "the fifth building family's third part authored $b53_count ladder(s), expected exactly 6: $b53_reply"
+    [ "$vanilla_b53_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b53_count ladder(s): $vanilla_b53_reply"
+fi
+
+# Slice 51: the forty-eighth part, the fourth and last part of the fifth
+# building family, is laid at BUILDING54_BASE_Y=6 (spanning y=6..11; the full
+# forty-seven-part base-y table re-derived at this gate is occupied 256 of
+# 256 - no free run at all - so all six layers are shared with rails_down2's
+# 4..21, whose counted id is an ascending-east rail, which this part does not
+# author, and every existing band count stays unchanged).
+# Its six `l` chars resolve through the carried fifth-family palette to
+# minecraft:ladder[facing=north]; the y=6..11 fill counts this part alone:
+# exactly 6 cells, and no rim contribution, because no ladder cell sits at
+# local x=0 or z=0 (byte-derived in the gate log). The read-backs at
+# (7,6,9) and (7,11,9) pin the property; the vanilla-noise control must
+# report `No blocks were filled`; BUILDING54_SELFTEST inverts the count.
+say "fifth building family fourth part authors ladders at y=6..11"
+b54_a=$(lc "execute if block 7 6 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b54_a_chat=$(echo "$b54_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,6,9): $(echo "$b54_a" | jq -c . 2>/dev/null | head -c 180)"
+b54_b=$(lc "execute if block 7 11 9 minecraft:ladder[facing=north]" 2>&1 || true)
+b54_b_chat=$(echo "$b54_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "ladder read-back at (7,11,9): $(echo "$b54_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$BUILDING54_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$b54_a_chat" \
+        || fail "the fifth building family's fourth part did not author the ladder at (7,6,9): $b54_a"
+    grep -q 'Test passed' <<<"$b54_b_chat" \
+        || fail "the fifth building family's fourth part did not author the ladder at (7,11,9): $b54_b"
+fi
+b54_reply=$(lc "fill 0 6 0 16 11 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+b54_chat=$(echo "$b54_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fifth-building-family-fourth-part ladder fill: $(echo "$b54_reply" | jq -c . 2>/dev/null | head -c 180)"
+b54_count=$(echo "$b54_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+b54_count=${b54_count:-0}
+echo "fifth-building-family-fourth-part-authored ladder count: $b54_count"
+vanilla_b54_reply=$(ctl command "fill 0 6 0 16 11 16 minecraft:air replace minecraft:ladder" 2>&1 || true)
+vanilla_b54_chat=$(echo "$vanilla_b54_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise ladder control (forty-eighth band): $(echo "$vanilla_b54_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_b54_count=$(echo "$vanilla_b54_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_b54_count=${vanilla_b54_count:-0}
+echo "vanilla-noise ladder count (forty-eighth band): $vanilla_b54_count"
+if [ "$BUILDING54_SELFTEST" = 1 ]; then
+    [ "$b54_count" -eq 0 ] \
+        || fail "BUILDING54_SELFTEST (selftest: must fail): the part authored $b54_count ladder(s); the inverted assertion expected 0"
+    echo "BUILDING54_SELFTEST: no ladder-authored blocks (unexpected)"
+else
+    [ "$b54_count" -eq 6 ] \
+        || fail "the fifth building family's fourth part authored $b54_count ladder(s), expected exactly 6: $b54_reply"
+    [ "$vanilla_b54_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_b54_count ladder(s): $vanilla_b54_reply"
+fi
+
+# Slice 52: the forty-ninth part, the third and last city-centre variant, is
+# laid at CENTER003_BASE_Y=12 (spanning y=12..17; the full forty-eight-part
+# base-y table re-derived at this gate is occupied 256 of 256 - no free run -
+# so the band is shared with rails_down2's 4..21, whose counted id is an
+# ascending-east rail this part does not author; the full e2e re-simulation
+# shows every existing count unchanged and this part's own quartz-stair
+# window empty before it).
+# Its twelve `)` chars resolve through the carried second-centre palette to
+# minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]; the
+# y=12..17 fill counts this part alone (its only band; the two sibling
+# centres sit at 128..133 and 188..193) and requires exactly 12, with no rim
+# contribution, because no `)` cell sits at local x=0 or z=0 (byte-derived in
+# the gate log). The read-backs at (13,12,14) and (14,17,13) pin the
+# property; the vanilla-noise control must report `No blocks were filled`;
+# CENTER003_SELFTEST inverts the count.
+say "third city-centre part authors quartz stairs at its own Y"
+c003_a=$(lc "execute if block 13 12 14 minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]" 2>&1 || true)
+c003_a_chat=$(echo "$c003_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "quartz-stairs read-back at (13,12,14): $(echo "$c003_a" | jq -c . 2>/dev/null | head -c 180)"
+c003_b=$(lc "execute if block 14 17 13 minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]" 2>&1 || true)
+c003_b_chat=$(echo "$c003_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "quartz-stairs read-back at (14,17,13): $(echo "$c003_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$CENTER003_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$c003_a_chat" \
+        || fail "the third city-centre part did not author the quartz stairs at (13,12,14): $c003_a"
+    grep -q 'Test passed' <<<"$c003_b_chat" \
+        || fail "the third city-centre part did not author the quartz stairs at (14,17,13): $c003_b"
+fi
+c003_reply=$(lc "fill 0 12 0 16 17 16 minecraft:air replace minecraft:quartz_stairs" 2>&1 || true)
+c003_chat=$(echo "$c003_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-centre quartz-stairs fill: $(echo "$c003_reply" | jq -c . 2>/dev/null | head -c 180)"
+c003_count=$(echo "$c003_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+c003_count=${c003_count:-0}
+echo "third-centre-authored quartz-stairs count: $c003_count"
+vanilla_c003_reply=$(ctl command "fill 0 12 0 16 17 16 minecraft:air replace minecraft:quartz_stairs" 2>&1 || true)
+vanilla_c003_chat=$(echo "$vanilla_c003_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise quartz-stairs control (forty-ninth band): $(echo "$vanilla_c003_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_c003_count=$(echo "$vanilla_c003_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_c003_count=${vanilla_c003_count:-0}
+echo "vanilla-noise quartz-stairs count (forty-ninth band): $vanilla_c003_count"
+if [ "$CENTER003_SELFTEST" = 1 ]; then
+    [ "$c003_count" -eq 0 ] \
+        || fail "CENTER003_SELFTEST (selftest: must fail): the part authored $c003_count quartz staircase(s); the inverted assertion expected 0"
+    echo "CENTER003_SELFTEST: no quartz-stairs-authored blocks (unexpected)"
+else
+    [ "$c003_count" -eq 12 ] \
+        || fail "the third city-centre part authored $c003_count quartz staircase(s), expected exactly 12: $c003_reply"
+    [ "$vanilla_c003_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_c003_count quartz staircase(s): $vanilla_c003_reply"
+fi
+
+# Slice 53: the fiftieth part, the first of the second centre family, is laid
+# at CENTER011_BASE_Y=18 (spanning y=18..23; the full forty-nine-part base-y
+# table re-derived at this gate is occupied 256 of 256 - no free run - so the
+# band is shared with rails_3split's 18..23 and rails_down2's 4..21, whose
+# counted ids are rails this part does not author; the full e2e re-simulation
+# shows every existing count unchanged and this part's own glass window empty
+# before it).
+# Its 96 `a` chars resolve through the carried first-centre palette to
+# minecraft:glass; the y=18..23 fill counts this part alone (its only band; no
+# other window overlaps it) and requires exactly 120: 96 in-chunk cells plus
+# the 24 at local x=0, which the inclusive 17x17 window counts twice.
+# The read-backs at (6,18,15) and (8,23,15) span the band; the vanilla-noise
+# control must report `No blocks were filled`; CENTER011_SELFTEST inverts the
+# count.
+say "second centre family's first part authors glass at its own Y"
+c011_a=$(lc "execute if block 6 18 15 minecraft:glass" 2>&1 || true)
+c011_a_chat=$(echo "$c011_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "glass read-back at (6,18,15): $(echo "$c011_a" | jq -c . 2>/dev/null | head -c 180)"
+c011_b=$(lc "execute if block 8 23 15 minecraft:glass" 2>&1 || true)
+c011_b_chat=$(echo "$c011_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "glass read-back at (8,23,15): $(echo "$c011_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$CENTER011_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$c011_a_chat" \
+        || fail "the second centre family's first part did not author glass at (6,18,15): $c011_a"
+    grep -q 'Test passed' <<<"$c011_b_chat" \
+        || fail "the second centre family's first part did not author glass at (8,23,15): $c011_b"
+fi
+c011_reply=$(lc "fill 0 18 0 16 23 16 minecraft:air replace minecraft:glass" 2>&1 || true)
+c011_chat=$(echo "$c011_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "second-centre-family first-part glass fill: $(echo "$c011_reply" | jq -c . 2>/dev/null | head -c 180)"
+c011_count=$(echo "$c011_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+c011_count=${c011_count:-0}
+echo "second-centre-family-first-part-authored glass count: $c011_count"
+vanilla_c011_reply=$(ctl command "fill 0 18 0 16 23 16 minecraft:air replace minecraft:glass" 2>&1 || true)
+vanilla_c011_chat=$(echo "$vanilla_c011_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise glass control (fiftieth band): $(echo "$vanilla_c011_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_c011_count=$(echo "$vanilla_c011_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_c011_count=${vanilla_c011_count:-0}
+echo "vanilla-noise glass count (fiftieth band): $vanilla_c011_count"
+if [ "$CENTER011_SELFTEST" = 1 ]; then
+    [ "$c011_count" -eq 0 ] \
+        || fail "CENTER011_SELFTEST (selftest: must fail): the part authored $c011_count glass block(s); the inverted assertion expected 0"
+    echo "CENTER011_SELFTEST: no glass-authored blocks (unexpected)"
+else
+    [ "$c011_count" -eq 120 ] \
+        || fail "the second centre family's first part authored $c011_count glass block(s), expected exactly 120: $c011_reply"
+    [ "$vanilla_c011_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_c011_count glass block(s): $vanilla_c011_reply"
+fi
+
+# Slice 54: the fifty-first part, the second of the second centre family, is
+# laid at CENTER012_BASE_Y=188 (spanning y=188..193; the full fifty-part base-y
+# table re-derived at this gate is occupied 256 of 256 - no free run - so the
+# band is shared with the second city centre's 188..193, whose counted id is a
+# chest this part does not author; the full e2e re-simulation shows every
+# existing count unchanged and this part's own iron-bars window empty before
+# it).
+# Its 72 `:` chars resolve through the merged centre palette to
+# minecraft:iron_bars; the y=188..193 fill counts this part alone and requires
+# exactly 72, with no rim contribution, because no `:` cell sits at local x=0
+# or z=0 (byte-derived in the gate log). The read-backs at (8,189,1) and
+# (12,192,11) pin the iron bars and (2,188,0) the property-exact double slab;
+# the vanilla-noise control must report `No blocks were filled`;
+# CENTER012_SELFTEST inverts the count.
+say "second centre family's second part authors iron bars at its own Y"
+c012_a=$(lc "execute if block 8 189 1 minecraft:iron_bars" 2>&1 || true)
+c012_a_chat=$(echo "$c012_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "iron-bars read-back at (8,189,1): $(echo "$c012_a" | jq -c . 2>/dev/null | head -c 180)"
+c012_b=$(lc "execute if block 12 192 11 minecraft:iron_bars" 2>&1 || true)
+c012_b_chat=$(echo "$c012_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "iron-bars read-back at (12,192,11): $(echo "$c012_b" | jq -c . 2>/dev/null | head -c 180)"
+c012_c=$(lc "execute if block 2 188 0 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+c012_c_chat=$(echo "$c012_c" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "double-slab read-back at (2,188,0): $(echo "$c012_c" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$CENTER012_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$c012_a_chat" \
+        || fail "the second centre family's second part did not author iron bars at (8,189,1): $c012_a"
+    grep -q 'Test passed' <<<"$c012_b_chat" \
+        || fail "the second centre family's second part did not author iron bars at (12,192,11): $c012_b"
+    grep -q 'Test passed' <<<"$c012_c_chat" \
+        || fail "the double slab at (2,188,0) is not type=double: $c012_c"
+fi
+c012_reply=$(lc "fill 0 188 0 16 193 16 minecraft:air replace minecraft:iron_bars" 2>&1 || true)
+c012_chat=$(echo "$c012_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "second-centre-family second-part iron-bars fill: $(echo "$c012_reply" | jq -c . 2>/dev/null | head -c 180)"
+c012_count=$(echo "$c012_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+c012_count=${c012_count:-0}
+echo "second-centre-family-second-part-authored iron-bars count: $c012_count"
+vanilla_c012_reply=$(ctl command "fill 0 188 0 16 193 16 minecraft:air replace minecraft:iron_bars" 2>&1 || true)
+vanilla_c012_chat=$(echo "$vanilla_c012_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise iron-bars control (fifty-first band): $(echo "$vanilla_c012_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_c012_count=$(echo "$vanilla_c012_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_c012_count=${vanilla_c012_count:-0}
+echo "vanilla-noise iron-bars count (fifty-first band): $vanilla_c012_count"
+if [ "$CENTER012_SELFTEST" = 1 ]; then
+    [ "$c012_count" -eq 0 ] \
+        || fail "CENTER012_SELFTEST (selftest: must fail): the part authored $c012_count iron-bars block(s); the inverted assertion expected 0"
+    echo "CENTER012_SELFTEST: no iron-bars-authored blocks (unexpected)"
+else
+    [ "$c012_count" -eq 72 ] \
+        || fail "the second centre family's second part authored $c012_count iron-bars block(s), expected exactly 72: $c012_reply"
+    [ "$vanilla_c012_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_c012_count iron-bars block(s): $vanilla_c012_reply"
+fi
+
+# Slice 55: the fifty-second part, the first of the third centre family, is
+# laid at CENTER101_BASE_Y=48 (spanning y=48..53; the full fifty-one-part
+# base-y table re-derived at this gate is occupied 256 of 256 - no free run
+# at all - so the band is shared with the fifth building's 48..53, whose
+# counted id is a chest this part does not author; the full e2e re-simulation
+# shows every existing count unchanged and this part's own slab window empty
+# before it).
+# Its 102 `S` chars resolve through the carried first-centre palette to
+# minecraft:smooth_stone_slab[type=double]; the y=48..53 fill counts this part
+# alone and requires exactly 109: 102 in-chunk cells plus the 7 at local x=0,
+# which the inclusive 17x17 window counts (no `S` cell is at local z=0, so the
+# corner adds nothing). The read-backs at (7,48,1) and (13,48,15) pin the
+# property-exact double slabs; the vanilla-noise control must report
+# `No blocks were filled`; CENTER101_SELFTEST inverts the count.
+say "third centre family's first part authors double slabs at its own Y"
+c101_a=$(lc "execute if block 7 48 1 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+c101_a_chat=$(echo "$c101_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "double-slab read-back at (7,48,1): $(echo "$c101_a" | jq -c . 2>/dev/null | head -c 180)"
+c101_b=$(lc "execute if block 13 48 15 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+c101_b_chat=$(echo "$c101_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "double-slab read-back at (13,48,15): $(echo "$c101_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$CENTER101_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$c101_a_chat" \
+        || fail "the third centre family's first part did not author a double slab at (7,48,1): $c101_a"
+    grep -q 'Test passed' <<<"$c101_b_chat" \
+        || fail "the third centre family's first part did not author a double slab at (13,48,15): $c101_b"
+fi
+c101_reply=$(lc "fill 0 48 0 16 53 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+c101_chat=$(echo "$c101_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-centre-family first-part slab fill: $(echo "$c101_reply" | jq -c . 2>/dev/null | head -c 180)"
+c101_count=$(echo "$c101_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+c101_count=${c101_count:-0}
+echo "third-centre-family-first-part-authored slab count: $c101_count"
+vanilla_c101_reply=$(ctl command "fill 0 48 0 16 53 16 minecraft:air replace minecraft:smooth_stone_slab" 2>&1 || true)
+vanilla_c101_chat=$(echo "$vanilla_c101_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise slab control (fifty-second band): $(echo "$vanilla_c101_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_c101_count=$(echo "$vanilla_c101_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_c101_count=${vanilla_c101_count:-0}
+echo "vanilla-noise slab count (fifty-second band): $vanilla_c101_count"
+if [ "$CENTER101_SELFTEST" = 1 ]; then
+    [ "$c101_count" -eq 0 ] \
+        || fail "CENTER101_SELFTEST (selftest: must fail): the part authored $c101_count double slab(s); the inverted assertion expected 0"
+    echo "CENTER101_SELFTEST: no slab-authored blocks (unexpected)"
+else
+    [ "$c101_count" -eq 109 ] \
+        || fail "the third centre family's first part authored $c101_count double slab(s), expected exactly 109: $c101_reply"
+    [ "$vanilla_c101_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_c101_count double slab(s): $vanilla_c101_reply"
+fi
+
+# Slice 56: the fifty-third part, the second of the third centre family, is
+# laid at CENTER102_BASE_Y=48 (spanning y=48..53; the full fifty-two-part
+# base-y table re-derived at this gate is occupied 256 of 256 - no free run at
+# all - so the band is shared with the fifth building's 48..53, whose counted id
+# is a chest this part does not author, and with the third centre family's
+# first part, whose slab window stays exactly 109 because every center10_1
+# slab cell is also a center10_2 slab cell; the full e2e re-simulation shows
+# every existing count unchanged and this part's own spawner window empty
+# before it).
+# Its two `1` chars resolve through the carried second-centre palette to
+# minecraft:spawner; the y=48..53 fill counts this part alone and requires
+# exactly 2. Spawners have no state properties, so the read-back is the
+# id-exact form (an empty property set). The vanilla-noise control must report
+# `No blocks were filled`; CENTER102_SELFTEST inverts the count.
+say "third centre family's second part authors spawners at its own Y"
+c102_a=$(lc "execute if block 5 49 7 minecraft:spawner" 2>&1 || true)
+c102_a_chat=$(echo "$c102_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "spawner read-back at (5,49,7): $(echo "$c102_a" | jq -c . 2>/dev/null | head -c 180)"
+c102_b=$(lc "execute if block 7 49 8 minecraft:spawner" 2>&1 || true)
+c102_b_chat=$(echo "$c102_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "spawner read-back at (7,49,8): $(echo "$c102_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$CENTER102_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$c102_a_chat" \
+        || fail "the third centre family's second part did not author a spawner at (5,49,7): $c102_a"
+    grep -q 'Test passed' <<<"$c102_b_chat" \
+        || fail "the third centre family's second part did not author a spawner at (7,49,8): $c102_b"
+fi
+c102_reply=$(lc "fill 0 48 0 16 53 16 minecraft:air replace minecraft:spawner" 2>&1 || true)
+c102_chat=$(echo "$c102_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-centre-family second-part spawner fill: $(echo "$c102_reply" | jq -c . 2>/dev/null | head -c 180)"
+c102_count=$(echo "$c102_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+c102_count=${c102_count:-0}
+echo "third-centre-family-second-part-authored spawner count: $c102_count"
+vanilla_c102_reply=$(ctl command "fill 0 48 0 16 53 16 minecraft:air replace minecraft:spawner" 2>&1 || true)
+vanilla_c102_chat=$(echo "$vanilla_c102_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise spawner control (fifty-third band): $(echo "$vanilla_c102_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_c102_count=$(echo "$vanilla_c102_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_c102_count=${vanilla_c102_count:-0}
+echo "vanilla-noise spawner count (fifty-third band): $vanilla_c102_count"
+if [ "$CENTER102_SELFTEST" = 1 ]; then
+    [ "$c102_count" -eq 0 ] \
+        || fail "CENTER102_SELFTEST (selftest: must fail): the part authored $c102_count spawner(s); the inverted assertion expected 0"
+    echo "CENTER102_SELFTEST: no spawner-authored blocks (unexpected)"
+else
+    [ "$c102_count" -eq 2 ] \
+        || fail "the third centre family's second part authored $c102_count spawner(s), expected exactly 2: $c102_reply"
+    [ "$vanilla_c102_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_c102_count spawner(s): $vanilla_c102_reply"
+fi
+
+# Slice 57: the fifty-fourth part, the third of the third centre family, is
+# laid at CENTER103_BASE_Y=48 (spanning y=48..53; the full fifty-three-part
+# base-y table re-derived at this gate is occupied 256 of 256 - no free run at
+# all - so the band is shared with the fifth building's 48..53, whose counted id
+# is a chest this part does not author, and with the third centre family's first
+# and second parts; the full e2e re-simulation shows every existing count
+# unchanged and this part's own iron-bars window empty before it).
+# Its `:` chars resolve through the carried second-centre palette to
+# minecraft:iron_bars; the y=48..53 fill counts this part alone and requires
+# exactly 64 (none on the rim). `T` is minecraft:wall_torch[facing=north], so
+# the read-back is property-exact. The vanilla-noise control must report
+# `No blocks were filled`; CENTER103_SELFTEST inverts the count.
+say "third centre family's third part authors iron bars at its own Y"
+c103_a=$(lc "execute if block 3 50 4 minecraft:wall_torch[facing=north]" 2>&1 || true)
+c103_a_chat=$(echo "$c103_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "wall-torch read-back at (3,50,4): $(echo "$c103_a" | jq -c . 2>/dev/null | head -c 180)"
+c103_b=$(lc "execute if block 9 50 4 minecraft:wall_torch[facing=north]" 2>&1 || true)
+c103_b_chat=$(echo "$c103_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "wall-torch read-back at (9,50,4): $(echo "$c103_b" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$CENTER103_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$c103_a_chat" \
+        || fail "the third centre family's third part did not author a wall torch at (3,50,4): $c103_a"
+    grep -q 'Test passed' <<<"$c103_b_chat" \
+        || fail "the third centre family's third part did not author a wall torch at (9,50,4): $c103_b"
+fi
+c103_reply=$(lc "fill 0 48 0 16 53 16 minecraft:air replace minecraft:iron_bars" 2>&1 || true)
+c103_chat=$(echo "$c103_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-centre-family third-part iron-bars fill: $(echo "$c103_reply" | jq -c . 2>/dev/null | head -c 180)"
+c103_count=$(echo "$c103_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+c103_count=${c103_count:-0}
+echo "third-centre-family-third-part-authored iron-bars count: $c103_count"
+vanilla_c103_reply=$(ctl command "fill 0 48 0 16 53 16 minecraft:air replace minecraft:iron_bars" 2>&1 || true)
+vanilla_c103_chat=$(echo "$vanilla_c103_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise iron-bars control (fifty-fourth band): $(echo "$vanilla_c103_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_c103_count=$(echo "$vanilla_c103_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_c103_count=${vanilla_c103_count:-0}
+echo "vanilla-noise iron-bars count (fifty-fourth band): $vanilla_c103_count"
+if [ "$CENTER103_SELFTEST" = 1 ]; then
+    [ "$c103_count" -eq 0 ] \
+        || fail "CENTER103_SELFTEST (selftest: must fail): the part authored $c103_count iron bar(s); the inverted assertion expected 0"
+    echo "CENTER103_SELFTEST: no iron-bars-authored blocks (unexpected)"
+else
+    [ "$c103_count" -eq 64 ] \
+        || fail "the third centre family's third part authored $c103_count iron bar(s), expected exactly 64: $c103_reply"
+    [ "$vanilla_c103_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_c103_count iron bar(s): $vanilla_c103_reply"
+fi
+
+# Slice 58: the fifty-fifth part, the fourth of the third centre family, is
+# laid at CENTER104_BASE_Y=158 (spanning y=158..163; the full fifty-four-part
+# base-y table re-derived at this gate is occupied 256 of 256 - no free run at
+# all - so the band is shared with the stair part's 152..158 and the fourth
+# building family's second part's 158..163, whose counted ids (stone stairs and
+# stone-brick stairs) this part does not author; the full e2e re-simulation
+# shows every existing count unchanged and this part's own quartz window empty
+# before it).
+# Its `Q` chars resolve through the merged centre palette to
+# minecraft:quartz_block; the y=158..163 fill counts this part alone and
+# requires exactly 109 (102 in-chunk + 7 at local x=0, no Q at local z=0).
+# `T` is minecraft:wall_torch[facing=north], `C` a north-facing chest and `4` a
+# spawner, so the read-backs are property-exact (torch/chest) and id-exact
+# (quartz/spawner). The vanilla-noise control must report `No blocks were
+# filled`; CENTER104_SELFTEST inverts the count.
+say "third centre family's fourth part authors quartz at its own Y"
+c104_q=$(lc "execute if block 6 158 1 minecraft:quartz_block" 2>&1 || true)
+c104_q_chat=$(echo "$c104_q" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "quartz read-back at (6,158,1): $(echo "$c104_q" | jq -c . 2>/dev/null | head -c 180)"
+c104_t=$(lc "execute if block 7 160 4 minecraft:wall_torch[facing=north]" 2>&1 || true)
+c104_t_chat=$(echo "$c104_t" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "wall-torch read-back at (7,160,4): $(echo "$c104_t" | jq -c . 2>/dev/null | head -c 180)"
+c104_c=$(lc "execute if block 8 159 6 minecraft:chest[facing=north]" 2>&1 || true)
+c104_c_chat=$(echo "$c104_c" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "chest read-back at (8,159,6): $(echo "$c104_c" | jq -c . 2>/dev/null | head -c 180)"
+c104_s=$(lc "execute if block 7 159 6 minecraft:spawner" 2>&1 || true)
+c104_s_chat=$(echo "$c104_s" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "spawner read-back at (7,159,6): $(echo "$c104_s" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$CENTER104_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$c104_q_chat" \
+        || fail "the third centre family's fourth part did not author quartz at (6,158,1): $c104_q"
+    grep -q 'Test passed' <<<"$c104_t_chat" \
+        || fail "the third centre family's fourth part did not author a wall torch at (7,160,4): $c104_t"
+    grep -q 'Test passed' <<<"$c104_c_chat" \
+        || fail "the third centre family's fourth part did not author a chest at (8,159,6): $c104_c"
+    grep -q 'Test passed' <<<"$c104_s_chat" \
+        || fail "the third centre family's fourth part did not author a spawner at (7,159,6): $c104_s"
+fi
+c104_reply=$(lc "fill 0 158 0 16 163 16 minecraft:air replace minecraft:quartz_block" 2>&1 || true)
+c104_chat=$(echo "$c104_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "third-centre-family fourth-part quartz fill: $(echo "$c104_reply" | jq -c . 2>/dev/null | head -c 180)"
+c104_count=$(echo "$c104_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+c104_count=${c104_count:-0}
+echo "third-centre-family-fourth-part-authored quartz count: $c104_count"
+vanilla_c104_reply=$(ctl command "fill 0 158 0 16 163 16 minecraft:air replace minecraft:quartz_block" 2>&1 || true)
+vanilla_c104_chat=$(echo "$vanilla_c104_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise quartz control (fifty-fifth band): $(echo "$vanilla_c104_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_c104_count=$(echo "$vanilla_c104_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_c104_count=${vanilla_c104_count:-0}
+echo "vanilla-noise quartz count (fifty-fifth band): $vanilla_c104_count"
+if [ "$CENTER104_SELFTEST" = 1 ]; then
+    [ "$c104_count" -eq 0 ] \
+        || fail "CENTER104_SELFTEST (selftest: must fail): the part authored $c104_count quartz block(s); the inverted assertion expected 0"
+    echo "CENTER104_SELFTEST: no quartz-authored blocks (unexpected)"
+else
+    [ "$c104_count" -eq 109 ] \
+        || fail "the third centre family's fourth part authored $c104_count quartz block(s), expected exactly 109: $c104_reply"
+    [ "$vanilla_c104_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_c104_count quartz block(s): $vanilla_c104_reply"
+fi
+
+# Slice 59: the fifty-sixth part, the first of the fourth centre family, is
+# laid at CENTER111_BASE_Y=165 (spanning y=165..170; the full fifty-five-part
+# base-y table re-derived at this gate is occupied 256 of 256 - no free run at
+# all - so the band shares all six layers with the large stone stair part
+# (164..170), whose counted id is stone stairs and which this part does not
+# author; the full e2e re-simulation shows every existing count unchanged and
+# this part's own iron-bars window empty before it).
+# Its `:` chars resolve through the carried second-centre palette to
+# minecraft:iron_bars; the y=165..170 fill counts this part alone and requires
+# exactly 69 (44 in-chunk + 12 at local x=0 + 12 at local z=0, the corner cell
+# counted once more). `Q` is minecraft:quartz_block, `S` a double slab and `a`
+# glass, so the read-backs are id-exact (iron bars/quartz/glass) and
+# property-exact (the slab). The vanilla-noise control must report `No blocks
+# were filled`; CENTER111_SELFTEST inverts the count.
+say "fourth centre family's first part authors iron bars at its own Y"
+c111_i=$(lc "execute if block 0 166 0 minecraft:iron_bars" 2>&1 || true)
+c111_i_chat=$(echo "$c111_i" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "iron-bars read-back at (0,166,0): $(echo "$c111_i" | jq -c . 2>/dev/null | head -c 180)"
+c111_q=$(lc "execute if block 1 165 0 minecraft:quartz_block" 2>&1 || true)
+c111_q_chat=$(echo "$c111_q" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "quartz read-back at (1,165,0): $(echo "$c111_q" | jq -c . 2>/dev/null | head -c 180)"
+c111_s=$(lc "execute if block 0 165 0 minecraft:smooth_stone_slab[type=double]" 2>&1 || true)
+c111_s_chat=$(echo "$c111_s" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "double-slab read-back at (0,165,0): $(echo "$c111_s" | jq -c . 2>/dev/null | head -c 180)"
+c111_a=$(lc "execute if block 15 165 6 minecraft:glass" 2>&1 || true)
+c111_a_chat=$(echo "$c111_a" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "glass read-back at (15,165,6): $(echo "$c111_a" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$CENTER111_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$c111_i_chat" \
+        || fail "the fourth centre family's first part did not author iron bars at (0,166,0): $c111_i"
+    grep -q 'Test passed' <<<"$c111_q_chat" \
+        || fail "the fourth centre family's first part did not author quartz at (1,165,0): $c111_q"
+    grep -q 'Test passed' <<<"$c111_s_chat" \
+        || fail "the fourth centre family's first part did not author a double slab at (0,165,0): $c111_s"
+    grep -q 'Test passed' <<<"$c111_a_chat" \
+        || fail "the fourth centre family's first part did not author glass at (15,165,6): $c111_a"
+fi
+c111_reply=$(lc "fill 0 165 0 16 170 16 minecraft:air replace minecraft:iron_bars" 2>&1 || true)
+c111_chat=$(echo "$c111_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "fourth-centre-family first-part iron-bars fill: $(echo "$c111_reply" | jq -c . 2>/dev/null | head -c 180)"
+c111_count=$(echo "$c111_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+c111_count=${c111_count:-0}
+echo "fourth-centre-family-first-part-authored iron-bars count: $c111_count"
+vanilla_c111_reply=$(ctl command "fill 0 165 0 16 170 16 minecraft:air replace minecraft:iron_bars" 2>&1 || true)
+vanilla_c111_chat=$(echo "$vanilla_c111_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise iron-bars control (fifty-sixth band): $(echo "$vanilla_c111_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_c111_count=$(echo "$vanilla_c111_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_c111_count=${vanilla_c111_count:-0}
+echo "vanilla-noise iron-bars count (fifty-sixth band): $vanilla_c111_count"
+if [ "$CENTER111_SELFTEST" = 1 ]; then
+    [ "$c111_count" -eq 0 ] \
+        || fail "CENTER111_SELFTEST (selftest: must fail): the part authored $c111_count iron bar(s); the inverted assertion expected 0"
+    echo "CENTER111_SELFTEST: no iron-bars-authored blocks (unexpected)"
+else
+    [ "$c111_count" -eq 69 ] \
+        || fail "the fourth centre family's first part authored $c111_count iron bar(s), expected exactly 69: $c111_reply"
+    [ "$vanilla_c111_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_c111_count iron bar(s): $vanilla_c111_reply"
+fi
+
+# Slice 60: the fifty-seventh part, the second of the library family, is laid
+# at LIBRARY1003_BASE_Y=238 (spanning y=238..243; the full fifty-six-part
+# base-y table re-derived at this gate is occupied 256 of 256 - no free run at
+# all - so the band shares four layers with the rail end cap (236..241) and two
+# with the water-filled vertical rail (242..247), whose counted ids this part
+# does not author in their windows; the full e2e re-simulation shows every
+# existing count unchanged and this part's own bookshelf window empty before
+# it).
+# Its L chars resolve through the carried second-centre palette to
+# minecraft:bookshelf; the y=238..243 fill counts this part alone and requires
+# exactly 84 (no rim cell contributes). `C` is the north-facing chest at
+# (11,239,8) and the four weighted `%` cells all pick air, read back at
+# (11,239,6). The vanilla-noise control must report `No blocks were filled`;
+# LIBRARY1003_SELFTEST inverts the bookshelf count.
+say "second library part authors bookshelves at its own Y"
+l1003_b=$(lc "execute if block 5 239 4 minecraft:bookshelf" 2>&1 || true)
+l1003_b_chat=$(echo "$l1003_b" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "bookshelf read-back at (5,239,4): $(echo "$l1003_b" | jq -c . 2>/dev/null | head -c 180)"
+l1003_c=$(lc "execute if block 11 239 8 minecraft:chest[facing=north]" 2>&1 || true)
+l1003_c_chat=$(echo "$l1003_c" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "chest read-back at (11,239,8): $(echo "$l1003_c" | jq -c . 2>/dev/null | head -c 180)"
+l1003_p=$(lc "execute if block 11 239 6 minecraft:air" 2>&1 || true)
+l1003_p_chat=$(echo "$l1003_p" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "air read-back at (11,239,6): $(echo "$l1003_p" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$LIBRARY1003_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$l1003_b_chat" \
+        || fail "the second library part did not author bookshelves at (5,239,4): $l1003_b"
+    grep -q 'Test passed' <<<"$l1003_c_chat" \
+        || fail "the second library part did not author a north-facing chest at (11,239,8): $l1003_c"
+    grep -q 'Test passed' <<<"$l1003_p_chat" \
+        || fail "the weighted % cell at (11,239,6) did not resolve to air: $l1003_p"
+fi
+l1003_reply=$(lc "fill 0 238 0 16 243 16 minecraft:air replace minecraft:bookshelf" 2>&1 || true)
+l1003_chat=$(echo "$l1003_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "bookshelf library fill: $(echo "$l1003_reply" | jq -c . 2>/dev/null | head -c 180)"
+l1003_count=$(echo "$l1003_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+l1003_count=${l1003_count:-0}
+echo "second-library-part-authored bookshelf count: $l1003_count"
+vanilla_l1003_reply=$(ctl command "fill 0 238 0 16 243 16 minecraft:air replace minecraft:bookshelf" 2>&1 || true)
+vanilla_l1003_chat=$(echo "$vanilla_l1003_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise bookshelf control (fifty-seventh band): $(echo "$vanilla_l1003_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_l1003_count=$(echo "$vanilla_l1003_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_l1003_count=${vanilla_l1003_count:-0}
+echo "vanilla-noise bookshelf count (fifty-seventh band): $vanilla_l1003_count"
+if [ "$LIBRARY1003_SELFTEST" = 1 ]; then
+    [ "$l1003_count" -eq 0 ] \
+        || fail "LIBRARY1003_SELFTEST (selftest: must fail): the part authored $l1003_count bookshelf block(s); the inverted assertion expected 0"
+    echo "LIBRARY1003_SELFTEST: no bookshelf-authored blocks (unexpected)"
+else
+    [ "$l1003_count" -eq 84 ] \
+        || fail "the second library part authored $l1003_count bookshelf block(s), expected exactly 84: $l1003_reply"
+    [ "$vanilla_l1003_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_l1003_count bookshelf block(s): $vanilla_l1003_reply"
+fi
+
+# Slice 61: the fifty-eighth part, the third of the library family, is laid at
+# LIBRARY1004_BASE_Y=238 - the same band as library10_3 - because the jar's
+# library10_4.json is byte-identical to it (2,618 B, sha256 ed29c078...) and the
+# full fifty-seven-part base-y table is occupied 256 of 256: base 238 is the
+# only one of the 251 candidate bases whose re-simulation changes none of the
+# 57 existing windows (every other base changes exactly one asserted window).
+# The two copies write the same cells, so this leg asserts the band invariant
+# on an id the earlier library leg does not consume: the quartz window holds
+# 156 (144 in-chunk + 12 at local x=0, no z=0 quartz). The vanilla-noise
+# control must report `No blocks were filled`; LIBRARY1004_SELFTEST inverts
+# the quartz count.
+say "third library part shares the second's band (quartz invariant)"
+l1004_q=$(lc "execute if block 0 238 4 minecraft:quartz_block" 2>&1 || true)
+l1004_q_chat=$(echo "$l1004_q" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "quartz read-back at (0,238,4): $(echo "$l1004_q" | jq -c . 2>/dev/null | head -c 180)"
+l1004_c=$(lc "execute if block 11 239 8 minecraft:chest[facing=north]" 2>&1 || true)
+l1004_c_chat=$(echo "$l1004_c" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "chest read-back at (11,239,8): $(echo "$l1004_c" | jq -c . 2>/dev/null | head -c 180)"
+if [ "$LIBRARY1004_SELFTEST" != 1 ]; then
+    grep -q 'Test passed' <<<"$l1004_q_chat" \
+        || fail "the third library part's band has no quartz at (0,238,4): $l1004_q"
+    grep -q 'Test passed' <<<"$l1004_c_chat" \
+        || fail "the third library part's band has no north-facing chest at (11,239,8): $l1004_c"
+fi
+l1004_reply=$(lc "fill 0 238 0 16 243 16 minecraft:air replace minecraft:quartz_block" 2>&1 || true)
+l1004_chat=$(echo "$l1004_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "quartz library fill: $(echo "$l1004_reply" | jq -c . 2>/dev/null | head -c 180)"
+l1004_count=$(echo "$l1004_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+l1004_count=${l1004_count:-0}
+echo "third-library-part-band quartz count: $l1004_count"
+vanilla_l1004_reply=$(ctl command "fill 0 238 0 16 243 16 minecraft:air replace minecraft:quartz_block" 2>&1 || true)
+vanilla_l1004_chat=$(echo "$vanilla_l1004_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
+echo "vanilla-noise quartz control (fifty-eighth band): $(echo "$vanilla_l1004_reply" | jq -c . 2>/dev/null | head -c 180)"
+vanilla_l1004_count=$(echo "$vanilla_l1004_chat" | grep -oE 'Successfully filled [0-9]+ block' | grep -oE '[0-9]+' || echo 0)
+vanilla_l1004_count=${vanilla_l1004_count:-0}
+echo "vanilla-noise quartz count (fifty-eighth band): $vanilla_l1004_count"
+if [ "$LIBRARY1004_SELFTEST" = 1 ]; then
+    [ "$l1004_count" -eq 0 ] \
+        || fail "LIBRARY1004_SELFTEST (selftest: must fail): the band authored $l1004_count quartz block(s); the inverted assertion expected 0"
+    echo "LIBRARY1004_SELFTEST: no quartz-authored blocks (unexpected)"
+else
+    [ "$l1004_count" -eq 156 ] \
+        || fail "the third library part's band authored $l1004_count quartz block(s), expected exactly 156: $l1004_reply"
+    [ "$vanilla_l1004_count" -eq 0 ] \
+        || fail "the vanilla-noise control unexpectedly had $vanilla_l1004_count quartz block(s): $vanilla_l1004_reply"
 fi
 
 say "carried block tag #lostcities:notbreakable matches bedrock"
@@ -1098,7 +2672,7 @@ tag_chat=$(echo "$tag_reply" | jq -r '.chat[0] // ""' 2>/dev/null || echo "")
 echo "tag reply: $(echo "$tag_reply" | jq -c . 2>/dev/null | head -c 160)"
 if [ "$TAG_SELFTEST" = 1 ]; then
     grep -q 'Test passed' <<<"$tag_chat" \
-        && fail "TAG_SELFTEST: the tag matched; the inverted assertion expected no match"
+        && fail "TAG_SELFTEST (selftest: must fail): the tag matched; the inverted assertion expected no match"
     echo "TAG_SELFTEST: no match (unexpected)"
 else
     grep -q 'Test passed' <<<"$tag_chat" \
@@ -1132,7 +2706,7 @@ easy_glass_chat=$(echo "$easy_glass" | jq -r '.chat[0] // ""' 2>/dev/null || ech
 echo "easybreakable bedrock: $easy_bedrock_chat | dirt: $easy_dirt_chat | glass: $easy_glass_chat"
 if [ "$EASYBREAKABLE_SELFTEST" = 1 ]; then
     grep -q 'Unknown block tag' <<<"$easy_dirt_chat" \
-        && fail "EASYBREAKABLE_SELFTEST: #lostcities:easybreakable is absent (unknown tag at dirt, destroy speed 0.5); the inverted assertion expected the tag to match"
+        && fail "EASYBREAKABLE_SELFTEST (selftest: must fail): #lostcities:easybreakable is absent (unknown tag at dirt, destroy speed 0.5); the inverted assertion expected the tag to match"
     echo "EASYBREAKABLE_SELFTEST: tag unexpectedly present (unexpected)"
 else
     grep -q 'Unknown block tag' <<<"$easy_bedrock_chat" \
@@ -1170,4 +2744,4 @@ echo "tags=$(find "$PORT/data/lostcities/tags" -name '*.json' | wc -l) " \
      "loot=$(find "$PORT/data/lostcities/loot_table" -name '*.json' | wc -l) " \
      "lang=$(find "$PORT/assets/lostcities/lang" -name '*.json' | wc -l)"
 
-echo "PASS: the lostcity dimension answered, all twenty-five decoded parts authored their own blocks in it (slabs, bookshelves, east_west rails, the bend's north_south rails, the split's north_east rails, the descent's ascending_east rails, the first descent's iron bars, the second building's quartz blocks, the city centre's quartz stairs, the shopping part's cobblestone walls, the stair part's stone stairs, the large stair's stone stairs in its own height band, the third building's water, the second city centre's north-facing chest, the library's oak fences and oak pressure plates, the rail dungeon's seventeen iron blocks, the second rail dungeon's three iron blocks in its own height band, the rail end cap's east-west rails in its own height band, the vertical rail's north-south rails in its own height band, the water-filled vertical rail's glass in its own height band, the water-filled horizontal rail's glass in its own height band, the station part's 119 quartz blocks in its own height band, the street bend's 144 double slabs in its own height band, the street end's 104 double slabs in its own height band and the street T's 176 double slabs in its own height band), #lostcities:notbreakable matched bedrock, #lostcities:easybreakable is absent (the generated table is omitted), and both carried loot tables yielded items"
+echo "PASS: the lostcity dimension answered, all fifty-eight decoded parts authored their own blocks in it (slabs, bookshelves, east_west rails, the bend's north_south rails, the split's north_east rails, the descent's ascending_east rails, the first descent's iron bars, the second building's quartz blocks, the city centre's quartz stairs, the shopping part's cobblestone walls, the stair part's stone stairs, the large stair's stone stairs in its own height band, the third building's water, the second city centre's north-facing chest, the library's oak fences and oak pressure plates, the rail dungeon's seventeen iron blocks, the second rail dungeon's three iron blocks in its own height band, the rail end cap's east-west rails in its own height band, the vertical rail's north-south rails in its own height band, the water-filled vertical rail's glass in its own height band, the water-filled horizontal rail's glass in its own height band, the station part's 119 quartz blocks in its own height band, the street bend's 144 double slabs in its own height band, the street end's 104 double slabs in its own height band, the street T's 176 double slabs in its own height band, the street all part's 208 double slabs in its own height band, the fourth building's 6 ladders in its own height band, the fifth building's 1 chest in its own height band, the sixth building's 6 ladders in its own height band and the seventh building's 6 ladders in its own height band and the eighth building's 15 iron bars in its own height band and the ninth building's 7 infested stone bricks in its own height band and the second building family's first part's 60 double slabs in its own height band and the second building family's second part's 60 double slabs in its own height band and the second building family's third part's 60 double slabs in its own height band and the second building family's fourth part's 60 double slabs in its own height band and the third building family's first part's 6 ladders in its own height band and the third building family's second part's 6 ladders in its own height band and the third building family's third part's 6 ladders in its own height band and the third building family's fourth part's 6 ladders in its own height band and the fourth building family's first part's 18 stone-brick stairs in its own height band and the fourth building family's second part's 18 stone-brick stairs in its own height band and the fourth building family's third part's 18 stone-brick stairs in its own height band and the fourth building family's fourth part's 18 stone-brick stairs in its own height band and the fifth building family's first part's 6 ladders in its own height band and the fifth building family's second part's 6 ladders in its own height band and the fifth building family's third part's 6 ladders in its own height band and the fifth building family's fourth part's 6 ladders in its own height band and the third city centre's twelve quartz stairs in its own height band and the second centre family's first part's glass in its own height band and the second centre family's second part's iron bars in its own height band and the third centre family's first part's double slabs in its own height band and the third centre family's second part's spawners in its own height band and the third centre family's third part's iron bars in its own height band and the third centre family's fourth part's quartz blocks in its own height band and the fourth centre family's first part's iron bars in its own height band, the second library part's 84 bookshelves in its own height band, the third library part's 156 quartz blocks in the shared library band), #lostcities:notbreakable matched bedrock, #lostcities:easybreakable is absent (the generated table is omitted), and both carried loot tables yielded items"

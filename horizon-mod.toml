@@ -1,9 +1,9 @@
 id = "the_lost_cities"
 name = "The Lost Cities"
-version = "0.1.26"
+version = "0.1.60"
 description = """Generate cities all over the world. This slice registers the lostcities:lostcity
 dimension from the jar's dimension_type values with a deterministic city chunk generator:
-twenty-five jar parts are decoded by a clean-room Rust decoder and laid at their own heights — the street
+fifty-seven jar parts are decoded by a clean-room Rust decoder and laid at their own heights — the street
 (parts/street_straight.json) at y=90, a six-layer building (parts/building1_1.json) at y=72 whose
 # char resolves through a jar variant file, the six-layer horizontal rail line
 (parts/rails_horizontal.json) at y=54 whose e/f chars come verbatim from palettes/rails.json,
@@ -70,10 +70,190 @@ count (104 in the inclusive 17x17 window) in a disjoint height band. A
 twenty-fifth, one-layer street-T part (parts/street_t.json) at y=34
 reuses the carried street palette verbatim; its 160 S cells write
 minecraft:smooth_stone_slab[type=double], so its assertion is an exact
-count (176 in the inclusive 17x17 window) in a disjoint height band. Block
+count (176 in the inclusive 17x17 window) in a disjoint height band. A
+twenty-sixth, one-layer street-all part (parts/street_all.json) at y=35
+reuses the carried street palette verbatim; its 192 S cells write
+minecraft:smooth_stone_slab[type=double], so its assertion is an exact
+count (208 in the inclusive 17x17 window) in a disjoint height band. A
+twenty-seventh, six-layer fourth building part (parts/building1_4.json)
+at y=42 reuses the carried building palette verbatim; its six l cells
+write minecraft:ladder[facing=north], so its assertion is an exact
+count (6 in the inclusive 17x17 window, no rim) in a disjoint height
+band. A twenty-eighth, six-layer fifth building part (parts/building1_5.json)
+at y=48 merges the two chars the carried building palette does not declare
+(X infested stone bricks from bricks_standard, C a north-facing chest from
+common) into its own palette without touching the shared one; its one C
+cell makes its assertion an exact chest count (1, no rim) in a disjoint
+height band. A twenty-ninth, six-layer sixth building part (parts/building1_6.json)
+at y=60 reuses the carried building palette verbatim; its six l cells write
+minecraft:ladder[facing=north], so its assertion is an exact count (6, no
+rim) in a disjoint height band. A thirtieth, six-layer seventh building part
+(parts/building1_7.json) at y=66 reuses the carried building palette verbatim;
+its six l cells write minecraft:ladder[facing=north], so its assertion is an
+exact count (6, no rim) in a disjoint height band. A thirty-first, six-layer
+eighth building part (parts/building1_8.json) at y=78 reuses the carried
+building palette verbatim; its fifteen : cells write minecraft:iron_bars, so
+its assertion is an exact count (15, no rim) in a disjoint height band. A
+thirty-second, six-layer ninth building part (parts/building1_9.json) at y=84
+reuses the merged building1_5 palette by alias; its seven X cells write
+minecraft:infested_stone_bricks, so its assertion is an exact count (7, no rim)
+in a disjoint height band. A thirty-third part, the first of the second
+building family (parts/building2_1.json), at y=122 carries the one $ char no
+carried palette declares (a double smooth-stone slab from bricks_standard) in
+its own palette; its assertion is an exact count (60 in the inclusive 17x17
+window: 40 in-chunk plus the 10+10 rim) in a disjoint height band. A
+thirty-fourth part, the second of the second building family
+(parts/building2_2.json), at y=134 merges the two carried palettes by alias -
+#/a/$/l from the second family's palette and F/1/C/T from the merged
+building1_5 palette - with the same exact 60 in the inclusive 17x17 window
+(40 in-chunk plus the 10+10 rim), in a disjoint height band. A
+thirty-fifth part, the third of the second building family
+(parts/building2_3.json), at y=146 extends that merged palette with L
+bookshelf by alias - 1,025 non-space cells with the same exact 60 in the
+inclusive 17x17 window (40 in-chunk plus the 10+10 rim), in a disjoint
+height band. A thirty-sixth part, the fourth of the second building family
+(parts/building2_4.json), at y=206 extends that merged palette with *
+potted cactus and : iron bars by alias - 1,009 non-space cells with the
+same exact 60 in the inclusive 17x17 window (40 in-chunk plus the 10+10
+rim), in a disjoint height band. A thirty-seventh part, the first of the
+third building family (parts/building3_1.json), at y=218 extends that merged
+palette with T wall torch by alias - 925 non-space cells with an exact ladder
+count (6, no rim) in a disjoint height band. A thirty-eighth part, the second
+of the third building family (parts/building3_2.json), at y=230 resolves :
+iron bars, 1 spawner, F weighted furniture and T wall torch through the same
+merged palettes by alias - 977 non-space cells with the same exact ladder
+count (6, no rim) in a disjoint height band. A thirty-ninth part, the third
+of the third building family (parts/building3_3.json), at y=182 - the first
+exactly-six free band below the occupied ones - merges # / a / l with F
+weighted furniture, L bookshelf and T wall torch through the same merged
+palettes by alias - 971 non-space cells with the same exact ladder count (6,
+no rim) in a disjoint height band. A fortieth part, the fourth and last of
+the third building family (parts/building3_4.json), at y=194 - the only
+exactly-six free band left - merges # / a / l with 1 spawner, C chest, F
+weighted furniture, T wall torch and the new % weighted cobweb/air entry
+copied verbatim from the jar's common.json - 992 non-space cells with the
+same exact stair count (18, no rim) in a disjoint height band. A
+forty-first part, the first of the fourth building family
+(parts/building4_1.json), at y=91 - the bottom of the first free run with
+at least six layers (91..99) - merges # / a from the second family's
+palette, S from the street palette, 1 / C / F / T / : / * from the
+building1_5 palette and the new c / d stone-brick stairs
+(south/bottom/straight and north/top/straight) copied verbatim from the
+jar's default.json - 1,012 non-space cells with an exact stair count (18,
+no rim) in a disjoint height band. A forty-second part, the second of the
+fourth building family (parts/building4_2.json), at y=158 - one layer shared
+with the stair part, whose counted id is different, because no six-layer free
+run remains - merges # / a from the second family's palette, S from the
+street palette, 1 / C / F / T / : from the building1_5 palette and the same
+c / d stone-brick stairs from the jar's default.json - 993 non-space cells
+with an exact stair count (18, no rim) in that band. A forty-third part, the third of the
+fourth building family (parts/building4_3.json), at y=171 - one layer shared with
+building13, whose counted id is water, which the part does not author, because no
+six-layer free run remains - merges # / a from the second family's palette, S from
+the street palette, F / : from the building1_5 palette and Q / c / d from the jar's
+default.json - 992 non-space cells with an exact stair count (18, no rim) in that
+band. A forty-fourth part, the fourth and last of the
+fourth building family (parts/building4_4.json), at y=0 - two layers shared with
+the eighteen-layer rail descent, whose counted id is a rail, which the part does not
+author, because no six-layer free run remains - merges # / a from the second family's
+palette, S from the street palette, F / : / T from the building1_5 palette and c / d
+from the jar's default.json - 998 non-space cells with an exact stair count (18,
+no rim) in that band. A forty-fifth part, the first of the
+fifth building family (parts/building5_1.json), at y=110 - two layers shared with
+the twelve-layer first rail descent, whose counted id is iron bars, which the part does
+not author, because no six-layer free run remains - merges # / a / l from the second
+family's palette, D / F / L / T from the building1_5 palette, = / _ from the jar's
+default.json and K / - / . from the jar's common.json - 876 non-space cells with an
+exact ladder count (6, no rim) in that band. A forty-sixth part, the second of the
+fifth building family (parts/building5_2.json), at y=97 - three layers shared with
+the twelve-layer first rail descent, whose counted id is iron bars, which the part
+does not author, because no six-layer free run remains - declares every one of its
+seven chars (# / a / = / _ / l / F / T) verbatim in the carried fifth-family
+palette, so no palette entry is introduced and no shared palette changes - 881
+non-space cells with an exact ladder count (6, no rim) in that band. A
+forty-seventh part, the third of the fifth building family
+(parts/building5_3.json), at y=250 - four layers shared with the six-layer
+vertical rail, whose counted id is a rail, which the part does not author,
+plus the two free layers 254..255, because no six-layer free run remains -
+declares every one of its nine chars (# / a / = / _ / l / F / T / - / .)
+verbatim in the carried fifth-family palette, so no palette entry is
+introduced and no shared palette changes - 900 non-space cells with an exact
+ladder count (6, no rim) in that band. A forty-eighth part, the fourth and last
+of the fifth building family (parts/building5_4.json), at y=6 - all six layers
+shared with the eighteen-layer rail descent, whose counted id is an
+ascending-east rail, which the part does not author, because no free run
+remains - declares every one of its six chars (# / a / = / _ / l / T) verbatim
+in the carried fifth-family palette, so no palette entry is introduced and no
+shared palette changes - 844 non-space cells with an exact ladder count (6, no
+rim) in that band. A forty-ninth part, the third and last city-centre variant
+(parts/center00_3.json), at y=12 - all six layers shared with the
+eighteen-layer rail descent, whose counted id is an ascending-east rail, which
+the part does not author, because no free run remains - declares every one of
+its seven chars (# / a / Q / S / ) / F / T) verbatim in the carried
+second-centre palette, so no palette entry is introduced and no shared palette
+changes - 771 non-space cells with an exact quartz-stair count (12, no rim) in
+that band. A fiftieth part, the first of the second city-centre family
+(parts/center01_1.json), at y=18 - all six layers shared with the
+three-way rail split and four with the eighteen-layer rail descent, whose
+counted ids are rails the part does not author, because no free run remains -
+declares every one of its five chars (# / S / Q / a / T) verbatim in the
+carried first-centre palette, so no palette entry is introduced and no shared
+palette changes - 649 non-space cells with an exact glass count (120 in the
+inclusive 17x17 window: 96 in-chunk plus the 24+0 rim) in that band. A
+fifty-first part, the second of the second city-centre family
+(parts/center01_2.json), at y=188 - all six layers shared with the second city
+centre, whose counted id is a chest the part does not author, because no free
+run remains - merges the carried first-centre palette with the one + glass
+entry from glass_full and the one : iron-bars entry from default.json in its
+own palette, touching no shared palette - 975 non-space cells with an exact
+iron-bars count (72, no rim) in that band. A fifty-second part, the first of
+the third centre family (parts/center10_1.json), at y=48 - all six layers
+shared with the fifth building, whose counted id is a chest the part does not
+author, because no free run remains - declares every one of its four chars
+(# / a / Q / S) verbatim in the carried first-centre palette, so no palette
+entry is introduced and no shared palette changes - 648 non-space cells with
+an exact double-slab count (109 in the inclusive 17x17 window: 102 in-chunk
+plus the 7+0 rim) in that band. A fifty-third part, the second of the third
+centre family (parts/center10_2.json), at y=48 - all six layers shared with
+the fifth building, whose counted id is a chest the part does not author, and
+with the third centre family's first part, whose slab window stays exactly
+109 because every center10_1 slab cell is also a center10_2 slab cell,
+because no free run remains - declares every one of its six chars (# / a /
++ / 1 / Q / S) verbatim in the carried second-centre palette, so no palette
+entry is introduced and no shared palette changes - 816 non-space cells with
+an exact spawner count (2, no rim) in that band. A fifty-fourth part, the
+third of the third centre family (parts/center10_3.json), at y=48 - all six
+layers shared with the fifth building and the third centre family's first two
+parts, because no free run remains - declares every one of its seven chars
+(# / a / + / : / Q / S / T) verbatim in the carried second-centre palette, so
+no palette entry is introduced and no shared palette changes - 914 non-space
+cells with an exact iron-bars count (64, no rim) in that band. A fifty-fifth
+part, the fourth of the third centre family (parts/center10_4.json), at y=158 -
+all six layers shared with the stair part's last layer and the fourth building
+family's second part, whose counted ids the part does not author, because no
+free run remains - merges the carried second-centre palette with the two
+entries only the second city centre declares (4 spawner, C chest), so no
+shared palette changes - 786 non-space cells with an exact quartz count
+(109 in the inclusive 17x17 window: 102 in-chunk plus the 7+0 rim) in that
+band. A fifty-sixth part, the first of the fourth centre family
+(parts/center11_1.json), at y=165 - all six layers shared with the large stone
+stair, whose counted id is stone stairs, which the part does not author,
+because no free run remains - declares every one of its five chars
+(# / : / Q / S / a) verbatim in the carried second-centre palette, so no
+palette entry is introduced and no shared palette changes - 492 non-space
+cells with an exact iron-bars count (69 in the inclusive 17x17 window: 44
+in-chunk plus the 12+12 rim, the corner cell counted once more) in that band. A
+fifty-seventh part, the second of the library family
+(parts/library10_3.json), at y=238 - four layers shared with the rail end cap
+and two with the water-filled vertical rail, whose counted ids it does not
+author, because no free run remains - keeps every shared declaration of the
+second-centre palette byte-identically and appends the one weighted % entry
+(cobweb 40 / air 1000) from palettes/common.json, so no shared palette
+changes - 727 non-space cells with an exact bookshelf count (84 in the
+inclusive 17x17 window, no rim cell) in that band. Block
 tags, chest loot tables and the language file are carried as before. The
-other 182 parts
-(207 part files in the jar, 25 decoded) and Java-assembled structures remain
+other 150 parts
+(207 part files in the jar, 57 decoded) and Java-assembled structures remain
 blocked: the pin has
 no configured-feature registrar and R11 refuses a level reset."""
 authors = ["McJty (upstream, MIT)", "AdLf0208 (port)"]
@@ -87,5 +267,5 @@ namespaces = ["lostcities"]
 
 [native]
 game = "26.3"
-horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
+horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

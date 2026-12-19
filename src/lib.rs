@@ -225,10 +225,455 @@ const STREETEND_BASE_Y: i32 = 33;
 /// up at world x=16/z=16 (the (0,0) corner is `b`, so it adds nothing).
 const STREETT_BASE_Y: i32 = 34;
 
+/// The twenty-sixth part — the one-layer street-all sibling of the
+/// straight street — is laid at y=35, the free band between the
+/// street T (y=34..34) and the rail bend (y=36..41). Its `S` char
+/// resolves through the carried street palette to
+/// `minecraft:smooth_stone_slab[type=double]`, the same id the straight
+/// street writes at y=90, so the in-game assertion is an exact count in
+/// this disjoint height band: 192 in-chunk `S` cells plus eight local-x=0
+/// cells and eight local-z=0 cells the inclusive 17x17 fill window picks
+/// up at world x=16/z=16 (the (0,0) corner is `b`, so it adds nothing).
+const STREETALL_BASE_Y: i32 = 35;
+
+/// The twenty-seventh part — the fourth six-layer building — is laid at
+/// y=42, the free band between the rail bend (y=36..41) and the
+/// horizontal rail line (y=54..59). Its chars resolve through the
+/// carried building1_3 palette (variant stonebrick, glass, ladder,
+/// spawner, wall torch); the in-game assertion is the exact ladder
+/// count in this disjoint height band: the six `l` cells at (7, 0..5, 9)
+/// and no rim contribution, because no ladder cell sits at local x=0
+/// or z=0.
+const BUILDING14_BASE_Y: i32 = 42;
+
+/// The twenty-eighth part — the fifth six-layer building — is laid at y=48,
+/// the free band between the fourth building (y=42..47) and the horizontal
+/// rail line (y=54..59). Its `X` char resolves to
+/// `minecraft:infested_stone_bricks` (from the standard style's
+/// `bricks_standard` palette, carried deterministically) and its one `C`
+/// char to `minecraft:chest[facing=north]` (already carried by the second
+/// city centre's palette); neither id is written by any other decoded
+/// part. The in-game assertion is the exact chest count in this disjoint
+/// height band: the one `C` cell at (7, dy 1, 11), no rim contribution
+/// because no chest cell sits at local x=0 or z=0.
+const BUILDING15_BASE_Y: i32 = 48;
+
+/// The twenty-ninth part — the sixth six-layer building — is laid at y=60,
+/// the free band between the horizontal rail line (y=54..59) and the first
+/// building (y=72..77). Every char is already carried verbatim by the shared
+/// building palette, so only the part bytes are new; the in-game assertion
+/// is the exact ladder count in this disjoint height band: the six `l`
+/// cells at (7, 0..5, 9) and no rim contribution, because no ladder cell
+/// sits at local x=0 or z=0.
+const BUILDING16_BASE_Y: i32 = 60;
+
+/// The thirtieth part - the seventh six-layer building - is laid at y=66,
+/// the free band between the sixth building (y=60..65) and the big building
+/// (y=72..77). Every char is already carried verbatim by the shared building
+/// palette, so only the part bytes are new; the in-game assertion is the
+/// exact ladder count in this disjoint height band: the six `l` cells at
+/// (7, 0..5, 9) and no rim contribution, because no ladder cell sits at
+/// local x=0 or z=0.
+const BUILDING17_BASE_Y: i32 = 66;
+
+/// The thirty-first part - the eighth six-layer building - is laid at y=78,
+/// the free band between the big building (y=72..77) and the street (y=90).
+/// Every char is already carried verbatim by the shared building palette, so
+/// only the part bytes are new; the in-game assertion is the exact iron-bars
+/// count in this disjoint height band: the fifteen `:` cells at
+/// (10..14, dy 1..3, 6) and no rim contribution, because no iron-bars cell
+/// sits at local x=0 or z=0.
+const BUILDING18_BASE_Y: i32 = 78;
+
+/// The thirty-second part - the ninth six-layer building - is laid at y=84,
+/// the free band between the eighth building (y=78..83) and the street (y=90).
+/// Its `X` and `C` chars are not declared by the shared building1_3 palette;
+/// both are already carried verbatim by `BUILDING_1_5_PALETTE_JSON`
+/// (infested stone bricks and a north-facing chest), so the part decodes
+/// against that merged palette by alias and no shared palette changes. The
+/// in-game assertion is the exact infested-stone-bricks count in this disjoint
+/// height band: seven `X` cells at dy 0..1, no rim contribution because no `X`
+/// cell sits at local x=0 or z=0.
+const BUILDING19_BASE_Y: i32 = 84;
+
+/// The thirty-third part - the first part of the second building family - is
+/// laid at y=122, the free six-layer band between the second building
+/// (y=116..121) and the first city centre (y=128..133). Its `$` char resolves
+/// through a new merged palette to
+/// `minecraft:smooth_stone_slab[type=double]`, the same id the street writes at
+/// y=90, so the in-game assertion is an exact count in this disjoint height
+/// band: forty in-chunk `$` cells plus ten local-x=0 and ten local-z=0 rim
+/// cells the inclusive 17x17 fill window picks up (no corner is `$`) = 60.
+const BUILDING21_BASE_Y: i32 = 122;
+
+/// The thirty-fourth part - the second part of the second building family - is
+/// laid at y=134, the free six-layer band between the first city centre
+/// (y=128..133) and the shopping-open front (y=140..145). Its `#`/`a`/`$`/`l`
+/// chars come from the merged `BUILDING_2_1_PALETTE_JSON` and its `F`/`1`/`C`/`T`
+/// from the shared `BUILDING_1_5_PALETTE_JSON`; the merged
+/// `BUILDING_2_2_PALETTE_JSON` declares each once by alias and no shared palette
+/// changes. The in-game assertion is the exact double-slab count in this
+/// disjoint height band: forty in-chunk `$` cells plus ten local-x=0 and ten
+/// local-z=0 rim cells the inclusive 17x17 fill window picks up (no corner is
+/// `$`) = 60.
+const BUILDING22_BASE_Y: i32 = 134;
+
+/// The thirty-fifth part - the third part of the second building family - is
+/// laid at y=146, the free six-layer band between the shopping-open front
+/// (y=140..145) and the stone stair (y=152..158). Its `#`/`a`/`$`/`l` chars
+/// come from the merged `BUILDING_2_1_PALETTE_JSON` and its
+/// `F`/`1`/`C`/`T`/`L` from the shared `BUILDING_1_5_PALETTE_JSON`; the merged
+/// `BUILDING_2_3_PALETTE_JSON` declares each once by alias and no shared
+/// palette changes. The in-game assertion is the exact double-slab count in
+/// this disjoint height band: forty in-chunk `$` cells plus ten local-x=0 and
+/// ten local-z=0 rim cells the inclusive 17x17 fill window picks up (no corner
+/// is `$`) = 60.
+const BUILDING23_BASE_Y: i32 = 146;
+
+/// The thirty-sixth part - the fourth part of the second building family - is
+/// laid at y=206, the free six-layer band between the library (y=200..205) and
+/// the first rail dungeon (y=212..217). Its `#`/`a`/`$`/`l` chars come from
+/// the merged `BUILDING_2_1_PALETTE_JSON` and its `*`/`:`/`1`/`F`/`T` from the
+/// shared `BUILDING_1_5_PALETTE_JSON`; the merged
+/// `BUILDING_2_4_PALETTE_JSON` declares each once by alias and no shared
+/// palette changes. The in-game assertion is the exact double-slab count in
+/// this disjoint height band: forty in-chunk `$` cells plus ten local-x=0 and
+/// ten local-z=0 rim cells the inclusive 17x17 fill window picks up (no corner
+/// is `$`) = 60.
+const BUILDING24_BASE_Y: i32 = 206;
+
+/// The thirty-seventh part - the first part of the third building family - is
+/// laid at y=218, the free six-layer band between the first rail dungeon
+/// (y=212..217) and the second (y=224..229). Its `#`/`a`/`l` chars come from
+/// the merged `BUILDING_2_1_PALETTE_JSON` and its `T` from the shared
+/// `BUILDING_1_5_PALETTE_JSON`; the merged `BUILDING_3_1_PALETTE_JSON`
+/// declares each once by alias and no shared palette changes. The in-game
+/// assertion is the exact ladder count in this disjoint height band: the six
+/// `l` cells are the column (7, dy 0..5, 9), no rim, so the inclusive 17x17
+/// fill window counts exactly 6.
+const BUILDING31_BASE_Y: i32 = 218;
+
+/// The thirty-eighth part - the second part of the third building family - is
+/// laid at y=230, the first free six-layer band above the second rail dungeon
+/// (y=224..229) and below the rail end cap (y=236..241). Its `#`/`a`/`l` chars
+/// come from the merged `BUILDING_2_1_PALETTE_JSON` and its `:`/`1`/`F`/`T`
+/// from the shared `BUILDING_1_5_PALETTE_JSON`; the merged
+/// `BUILDING_3_2_PALETTE_JSON` declares each once by alias and no shared
+/// palette changes. The in-game assertion is the exact ladder count in this
+/// disjoint height band: the six `l` cells are the column (7, dy 0..5, 9), no
+/// rim, so the inclusive 17x17 fill window counts exactly 6.
+const BUILDING32_BASE_Y: i32 = 230;
+
+/// The thirty-ninth part - the third part of the third building family - is
+/// laid at y=182, the first exactly-six free six-layer band re-derived against
+/// all thirty-eight existing parts (above y=235 only 254..255 remains, two
+/// layers, so no six-layer slot exists there). Its `#`/`a`/`l` chars come from
+/// the merged `BUILDING_2_1_PALETTE_JSON` and its `F`/`L`/`T` from the shared
+/// `BUILDING_1_5_PALETTE_JSON`; the merged `BUILDING_3_3_PALETTE_JSON` declares
+/// each once by alias and no shared palette changes. The in-game assertion is
+/// the exact ladder count in this disjoint height band: the six `l` cells are
+/// the column (7, dy 0..5, 9), no rim, so the inclusive 17x17 fill window
+/// counts exactly 6.
+const BUILDING33_BASE_Y: i32 = 182;
+
+/// The fortieth part - the fourth and last part of the third building family -
+/// is laid at y=194, the only exactly-six free band left after 182..187
+/// (re-derived against all thirty-nine existing parts; between center00_2's
+/// 188..193 and library10_2's 200..205). Its `#`/`a`/`l` chars come from the
+/// merged `BUILDING_2_1_PALETTE_JSON`, its `1`/`C`/`F`/`T` from the shared
+/// `BUILDING_1_5_PALETTE_JSON` and its `%` (a weighted cobweb/air entry) from
+/// the jar's `palettes/common.json`; the merged `BUILDING_3_4_PALETTE_JSON`
+/// declares each once by alias and no shared palette changes. The in-game
+/// assertion is the exact ladder count in this disjoint height band: the six
+/// `l` cells are the column (7, dy 0..5, 9), no rim, so the inclusive 17x17
+/// fill window counts exactly 6.
+const BUILDING34_BASE_Y: i32 = 194;
+
+/// The forty-first part - the first part of the fourth building family - is
+/// laid at y=91, the bottom six layers of the first free run with at least six
+/// layers (91..99), re-derived against all forty existing parts: no
+/// exactly-six free run remains, so this one leaves 97..99 free. Its `#`/`a`
+/// chars come from `BUILDING_2_1_PALETTE_JSON`, `S` from
+/// `STREET_PALETTE_JSON`, `1`/`C`/`F`/`T`/`:`/`*` from
+/// `BUILDING_1_5_PALETTE_JSON`, and its `c`/`d` (stone-brick stairs,
+/// south/bottom and north/top) from the jar's `palettes/default.json`; the
+/// merged `BUILDING_4_1_PALETTE_JSON` declares each once by alias and no
+/// shared palette changes. The in-game assertion is the exact stair count in
+/// this height band: 18 cells (12 `c` + 6 `d`) and no rim, so the inclusive
+/// 17x17 fill window counts exactly 18; (10,91,13) and (10,92,9) are the
+/// property read-back cells.
+const BUILDING41_BASE_Y: i32 = 91;
+
+/// The forty-second part - the second part of the fourth building family - is
+/// laid at y=158. The full forty-one-part base-y table re-derived at this gate
+/// has no free run with six layers (free runs 0..3, 97..99, 112..115,
+/// 159..163, 171..175, 254..255), so this part shares one layer: y=158 with
+/// `stairsnormal` (152..158), whose counted id is `minecraft:stone_stairs` -
+/// this part authors `minecraft:stone_brick_stairs`, a different id, and the
+/// full re-simulation of every e2e band leaves every existing count unchanged.
+/// Its `#`/`a` chars come from `BUILDING_2_1_PALETTE_JSON`, `S` from
+/// `STREET_PALETTE_JSON`, `1`/`C`/`F`/`T`/`:` from
+/// `BUILDING_1_5_PALETTE_JSON`, and its `c`/`d` (stone-brick stairs,
+/// south/bottom and north/top) from the jar's `palettes/default.json`; the
+/// merged `BUILDING_4_2_PALETTE_JSON` declares each once by alias and no
+/// shared palette changes. The in-game assertion is the exact stair count in
+/// this height band: 18 cells (12 `c` + 6 `d`) and no rim, so the inclusive
+/// 17x17 fill window counts exactly 18; (10,158,13) and (10,159,9) are the
+/// property read-back cells.
+const BUILDING42_BASE_Y: i32 = 158;
+
+/// The forty-third part - the third part of the fourth building family - is
+/// laid at y=171. No six-layer free run remains (free runs 0..3, 97..99,
+/// 112..115, 171..175, 254..255), so this part shares exactly one layer:
+/// y=176 with `building13` (176..181), whose counted id is
+/// `minecraft:water` - this part authors no water - and whose slice 0
+/// authors no `minecraft:stone_brick_stairs`, this part's counted id; the
+/// full re-simulation of every e2e band leaves every existing count
+/// unchanged. Its `#`/`a` chars come from `BUILDING_2_1_PALETTE_JSON`, `S`
+/// from `STREET_PALETTE_JSON`, `F`/`:` from `BUILDING_1_5_PALETTE_JSON`, and
+/// its `Q`/`c`/`d` (quartz block; stone-brick stairs, south/bottom and
+/// north/top) from the jar's `palettes/default.json`; the merged
+/// `BUILDING_4_3_PALETTE_JSON` declares each once by alias and no shared
+/// palette changes. The in-game assertion is the exact stair count in
+/// this height band: 18 cells (12 `c` + 6 `d`) and no rim, so the inclusive
+/// 17x17 fill window counts exactly 18; (10,171,13) and (10,172,9) are the
+/// property read-back cells.
+const BUILDING43_BASE_Y: i32 = 171;
+
+/// The forty-fourth part - the fourth and last part of the fourth building
+/// family - is laid at y=0. No six-layer free run remains (free runs 0..3,
+/// 97..99, 112..115, 254..255), so this part shares the two layers y=4..5 with
+/// `rails_down2` (4..21), whose counted id is
+/// `minecraft:rail[shape=ascending_east]` - this part authors no rail; the
+/// full re-simulation of every e2e band leaves every existing count
+/// unchanged. Its `#`/`a` chars come from `BUILDING_2_1_PALETTE_JSON`, `S`
+/// from `STREET_PALETTE_JSON`, `F`/`:`/`T` from `BUILDING_1_5_PALETTE_JSON`,
+/// and its `c`/`d` (stone-brick stairs, south/bottom and north/top) from the
+/// jar's `palettes/default.json`; the merged `BUILDING_4_4_PALETTE_JSON`
+/// declares each once by alias and no shared palette changes. The in-game
+/// assertion is the exact stair count in this height band: 18 cells (12 `c` +
+/// 6 `d`) and no rim, so the inclusive 17x17 fill window counts exactly 18;
+/// (10,0,13) and (10,1,9) are the property read-back cells.
+const BUILDING44_BASE_Y: i32 = 0;
+
+/// The forty-fifth part - the first part of the fifth building family - is
+/// laid at y=110. The full forty-four-part base-y table re-derived at this
+/// gate has no free run with six layers (free runs 97..99, 112..115,
+/// 254..255), so this part shares the two layers y=110..111 with
+/// `rails_down1` (100..111), whose counted id is `minecraft:iron_bars` -
+/// this part authors no iron bar - and fills the four free layers 112..115;
+/// the full re-simulation of every e2e band leaves every existing count
+/// unchanged. Its `#`/`a`/`l` chars come from `BUILDING_2_1_PALETTE_JSON`,
+/// its `D`/`F`/`L`/`T` from `BUILDING_1_5_PALETTE_JSON`, its `=`/`_` from the
+/// jar's `palettes/default.json` and its `K`/`-`/`.` from the jar's
+/// `palettes/common.json`; the merged `BUILDING_5_1_PALETTE_JSON` declares
+/// each once by alias and no shared palette changes. The in-game assertion is
+/// the exact ladder count in this height band: the six `l` cells are the
+/// column (7, dy 0..5, 9), no rim, so the inclusive 17x17 fill window counts
+/// exactly 6; (7,110,9) and (7,115,9) are the property read-back cells.
+const BUILDING51_BASE_Y: i32 = 110;
+
+/// The forty-sixth part - the second part of the fifth building family - is
+/// laid at y=97. The full forty-five-part base-y table re-derived at this
+/// gate has no free run with six layers (free runs 97..99 and 254..255), so
+/// this part fills the three free layers 97..99 and shares y=100..102 with
+/// `rails_down1` (100..111), whose counted id is `minecraft:iron_bars` -
+/// this part authors no iron bar - and the full re-simulation of every e2e
+/// band leaves every existing count unchanged. All seven of its chars are
+/// declared verbatim by `BUILDING_5_1_PALETTE_JSON`, so no palette entry is
+/// introduced and no shared palette changes. The in-game assertion is the
+/// exact ladder count in this height band: the six `l` cells are the column
+/// (7, dy 0..5, 9), no rim, so the inclusive 17x17 fill window counts exactly
+/// 6; (7,97,9) and (7,102,9) are the property read-back cells.
+const BUILDING52_BASE_Y: i32 = 97;
+
+/// The forty-seventh part - the third part of the fifth building family - is
+/// laid at y=250. The full forty-six-part base-y table re-derived at this
+/// gate has no free run with six layers (free runs 254..255), so this part
+/// shares the four layers y=250..253 with `rails_vertical` (248..253), whose
+/// counted id is `minecraft:rail[shape=north_south]` - this part authors no
+/// rail - and fills the two free layers 254..255; a full re-simulation of
+/// every e2e band (rim rule included) leaves every existing count unchanged,
+/// and its own ladder window is empty before it and exactly six after it.
+/// All nine of its chars (`#` `a` `=` `_` `l` `F` `T` `-` `.`) are declared
+/// verbatim by `BUILDING_5_1_PALETTE_JSON`, so no palette entry is introduced
+/// and no shared palette changes. The in-game assertion is the exact ladder
+/// count in this height band: the six `l` cells are the column (7, dy 0..5,
+/// 9), no rim, so the inclusive 17x17 fill window counts exactly 6;
+/// (7,250,9) and (7,255,9) are the property read-back cells.
+const BUILDING53_BASE_Y: i32 = 250;
+
+/// The forty-eighth part - the fourth and last part of the fifth building
+/// family - is laid at y=6. The full forty-seven-part base-y table re-derived
+/// at this gate is occupied 256 of 256 (no free run at all), so this part
+/// shares all six layers y=6..11 with `rails_down2` (4..21), whose counted id
+/// is `minecraft:rail[shape=ascending_east]` - this part authors no rail - and
+/// the full re-simulation of every e2e band leaves every existing count
+/// unchanged, while its own ladder window is empty before it and exactly six
+/// after it. All six of its chars (`#` `a` `=` `_` `l` `T`) are declared
+/// verbatim by `BUILDING_5_1_PALETTE_JSON`, so no palette entry is introduced
+/// and no shared palette changes. The in-game assertion is the exact ladder
+/// count in this height band: the six `l` cells are the column (7, dy 0..5,
+/// 9), no rim, so the inclusive 17x17 fill window counts exactly 6;
+/// (7,6,9) and (7,11,9) are the property read-back cells.
+const BUILDING54_BASE_Y: i32 = 6;
+
+/// The forty-ninth part - the third and last city-centre variant - is laid at
+/// y=12. The full forty-eight-part base-y table re-derived at this gate is
+/// occupied 256 of 256 (no free run at all), so all six layers y=12..17 are
+/// shared with `rails_down2` (4..21), whose counted id is
+/// `minecraft:rail[shape=ascending_east]` - this part authors no rail - and
+/// the full re-simulation of every e2e band leaves every existing count
+/// unchanged, while its own quartz-stair window is empty before it and exactly
+/// twelve after it. Every one of its chars (`#` `a` `Q` `S` `)` `F` `T`) is
+/// declared verbatim by `CENTER00_2_PALETTE_JSON` (reused as an alias), so no
+/// palette entry is introduced and no shared palette changes. The in-game
+/// assertion is the exact quartz-stair count in this height band: the twelve
+/// `)` cells sit at x=13/14, z=9..14, no rim, so the inclusive 17x17 fill
+/// window counts exactly 12; (13,12,14) and (14,17,13) are the property
+/// read-back cells.
+const CENTER003_BASE_Y: i32 = 12;
+
+/// The fiftieth part - the first of the second city-centre family - is laid at
+/// y=18. The full forty-nine-part base-y table re-derived at this gate is
+/// occupied 256 of 256 (no free run at all), so all six layers y=18..23 are
+/// shared with `rails_3split` (18..23) and `rails_down2` (4..21), whose counted
+/// ids are rails this part does not author, and the full re-simulation of every
+/// e2e band leaves every existing count unchanged, while its own glass window
+/// is empty before it and exactly 120 after it (96 in-chunk + 24 rim at local
+/// x=0). Every one of its chars (`#` `S` `Q` `a` `T`) is declared verbatim by
+/// `CENTER00_1_PALETTE_JSON` (reused as an alias), so no palette entry is
+/// introduced and no shared palette changes. The in-game assertion is the exact
+/// glass count in this height band; (6,18,15) and (8,23,15) are the read-back
+/// cells.
+const CENTER011_BASE_Y: i32 = 18;
+
+/// The fifty-first part - the second of the second centre family - is laid at
+/// y=188. The full fifty-part base-y table re-derived at this gate is occupied
+/// 256 of 256 (no free run at all), so all six layers y=188..193 are shared
+/// with `center00_2` (188..193), whose counted id is `minecraft:chest` - this
+/// part authors no chest - and the full re-simulation of every e2e band leaves
+/// every existing count unchanged (50 windows), while its own iron-bars window
+/// is empty before it and exactly 72 after it. Its palette is the carried
+/// first-centre palette plus the one `+` glass entry and the one `:` iron-bars
+/// entry, so no shared palette changes. The in-game assertion is the exact
+/// iron-bars count in this height band: no `:` cell sits on the rim, so the
+/// inclusive 17x17 fill window counts exactly 72; (8,189,1) and (12,192,11)
+/// are the read-back cells and (2,188,0) the property-exact double slab.
+const CENTER012_BASE_Y: i32 = 188;
+
+/// The fifty-second part - the first of the third centre family - is laid at
+/// y=48. The full fifty-one-part base-y table re-derived at this gate is
+/// occupied 256 of 256 (no free run at all), so all six layers y=48..53 are
+/// shared with `building15` (48..53), whose counted id is a chest - this part
+/// authors no chest - and the full re-simulation of every e2e band leaves every
+/// existing count unchanged (51 windows), while its own slab window is empty
+/// before it and exactly 109 after it (102 in-chunk + 7 rim at local x=0, no
+/// `S` cell at local z=0). Every one of its chars (`#` `a` `Q` `S`) is declared
+/// verbatim by `CENTER00_1_PALETTE_JSON` (reused as an alias), so no palette
+/// entry is introduced and no shared palette changes. The in-game assertion is
+/// the exact double-slab count in this height band; (7,48,1) and (13,48,15) are
+/// the property-exact read-back cells.
+const CENTER101_BASE_Y: i32 = 48;
+
+/// The fifty-third part - the second of the third centre family - is laid at
+/// y=48. The full fifty-two-part base-y table re-derived at this gate is
+/// occupied 256 of 256 (no free run at all), so all six layers y=48..53 are
+/// shared with `building15` (48..53), whose counted id is a chest this part
+/// does not author, and with `center10_1`, whose slab window stays exactly 109
+/// because every center10_1 `#`/`Q`/`S`/`a` cell is also a center10_2 cell of
+/// the same char (measured superset); the full re-simulation of every e2e band
+/// leaves every existing count unchanged (52 windows), while its own spawner
+/// window is empty before it and exactly 2 after it. Its six chars (`#` `a`
+/// `+` `1` `Q` `S`) are declared verbatim by `CENTER01_2_PALETTE_JSON` (reused
+/// as an alias), so no palette entry is introduced and no shared palette
+/// changes. The in-game assertion is the exact spawner count in this height
+/// band; the two `1` cells (5,49,7) and (7,49,8) are the read-back cells.
+const CENTER102_BASE_Y: i32 = 48;
+
+/// The fifty-fourth part - the third of the third centre family - is laid at
+/// y=48. The full fifty-three-part base-y table re-derived at this gate is
+/// occupied 256 of 256 (no free run at all), so all six layers y=48..53 are
+/// shared with `building15` (48..53), whose counted id is a chest this part
+/// does not author, and with the third centre family's first and second parts;
+/// the full re-simulation of every e2e band leaves every existing count
+/// unchanged (53 windows), while its own iron-bars window is empty before it
+/// and exactly 64 after it (none on the rim). All seven chars (`#` `a` `+` `:`
+/// `Q` `S` `T`) are declared verbatim by `CENTER01_2_PALETTE_JSON` (reused as
+/// an alias), so no palette entry is introduced and no shared palette changes.
+/// The in-game assertion is the exact iron-bars count in this height band; the
+/// two `T` wall torches (3,50,4) and (9,50,4) are the property-exact read-back
+/// cells.
+const CENTER103_BASE_Y: i32 = 48;
+
+/// The fifty-fifth part - the fourth of the third centre family - is laid at
+/// y=158. The full fifty-four-part base-y table re-derived at this gate is
+/// occupied 256 of 256 (no free run at all), so all six layers y=158..163 are
+/// shared with the stair part (its last layer y=158; counted id stone stairs)
+/// and the fourth building family's second part (158..163; counted id
+/// stone-brick stairs), neither of which this part authors; the full
+/// re-simulation of every e2e band leaves every existing count unchanged
+/// (54 windows), while its own quartz window is empty before it and exactly
+/// 109 after it (102 in-chunk + 7 rim at local x=0, no `Q` cell at local z=0).
+/// Its `#` `a` `+` `Q` `S` `T` chars come from `CENTER01_2_PALETTE_JSON` and its
+/// `4`/`C` from `CENTER00_2_PALETTE_JSON`, merged into
+/// `CENTER10_4_PALETTE_JSON`; no shared palette changes. The in-game assertion
+/// is the exact quartz count in this height band; (6,158,1) is a quartz
+/// read-back cell and (7,160,4) a property-exact wall torch.
+const CENTER104_BASE_Y: i32 = 158;
+
+/// The fifty-sixth part - the first of the fourth centre family - is laid at
+/// y=165. The full fifty-five-part base-y table re-derived at this gate is
+/// occupied 256 of 256 (no free run at all), so all six layers y=165..170 are
+/// shared with the large stone stair (164..170), whose counted id is stone
+/// stairs - this part authors none - and the full re-simulation of every e2e
+/// band leaves every existing count unchanged (55 windows), while its own
+/// iron-bars window is empty before it and exactly 69 after it (44 in-chunk +
+/// 12 rim at local x=0 + 12 rim at local z=0, the corner cell counted once
+/// more). Every char (`#` `:` `Q` `S` `a`) is declared verbatim by
+/// `CENTER01_2_PALETTE_JSON` (reused as an alias), so no palette entry is
+/// introduced and no shared palette changes. The in-game assertion is the
+/// exact iron-bars count in this height band; (0,166,0) and (1,165,0) are
+/// read-back cells and (0,165,0) is the property-exact double slab.
+const CENTER111_BASE_Y: i32 = 165;
+
+/// The fifty-seventh part - the second of the library family - is laid at
+/// y=238. The full fifty-six-part base-y table re-derived at this gate is
+/// occupied 256 of 256 (no free run at all), so the band shares four layers
+/// with the rail end cap (236..241) and two with the water-filled vertical rail
+/// (242..247), whose counted ids (rails, glass) this part does not author in
+/// their windows; the full re-simulation of every e2e band leaves every
+/// existing count unchanged (56 windows), while its own bookshelf window is
+/// empty before it and exactly 84 after it (no rim cell contributes). Its `%`
+/// weighted cobweb/air entry comes from the jar's `palettes/common.json`
+/// (carried verbatim by `BUILDING_3_4_PALETTE_JSON`) and is appended to
+/// `CENTER00_2_PALETTE_JSON`, which declares every other char; no shared
+/// palette changes. The in-game assertion is the exact bookshelf count in this
+/// height band; (5,239,4) is a bookshelf read-back, (11,239,8) a
+/// property-exact north-facing chest and (11,239,6) a weighted `%` cell that
+/// resolves to air.
+const LIBRARY1003_BASE_Y: i32 = 238;
+
+/// The fifty-eighth part - the third of the library family - is laid at
+/// y=238, the same band as `library10_3`, because the jar's
+/// `library10_4.json` is byte-identical to it (2,618 B, sha256
+/// `ed29c078…`). The full fifty-seven-part base-y table re-derived at this
+/// gate is occupied 256 of 256 (no free run at all), and of the 251
+/// candidate bases exactly one - 238 - leaves every one of the 57 existing
+/// e2e windows unchanged; every other base changes exactly one asserted
+/// window (measured, `ports/_shared/evidence/the_lost_cities/library1004/`).
+/// The identical copies write the same cells (0 overwritten), so the band is
+/// shared with its twin and the two rail parts, whose counted ids (rails,
+/// glass) this part does not author in their windows. The in-game leg asserts
+/// the band invariant on quartz, an id the earlier library leg does not
+/// consume: exactly 156 (144 in-chunk + 12 at local x=0), read back at
+/// (0,238,4), with the north-facing chest at (11,239,8) property-exact.
+const LIBRARY1004_BASE_Y: i32 = 238;
+
 #[derive(Default)]
 struct Mod;
 
-/// The stateless city generator: the twenty-five decoded parts plus
+/// The stateless city generator: the fifty-eight decoded parts plus
 /// process-stable block keys, requested once at registration. Two worldgen workers may fill
 /// neighbouring chunks at once, so nothing here is mutable.
 struct CityGenerator {
@@ -257,6 +702,39 @@ struct CityGenerator {
     street_bend: Vec<runtime::Placement>,
     street_end: Vec<runtime::Placement>,
     street_t: Vec<runtime::Placement>,
+    street_all: Vec<runtime::Placement>,
+    building14: Vec<runtime::Placement>,
+    building15: Vec<runtime::Placement>,
+    building16: Vec<runtime::Placement>,
+    building17: Vec<runtime::Placement>,
+    building18: Vec<runtime::Placement>,
+    building19: Vec<runtime::Placement>,
+    building21: Vec<runtime::Placement>,
+    building22: Vec<runtime::Placement>,
+    building23: Vec<runtime::Placement>,
+    building24: Vec<runtime::Placement>,
+    building31: Vec<runtime::Placement>,
+    building32: Vec<runtime::Placement>,
+    building33: Vec<runtime::Placement>,
+    building34: Vec<runtime::Placement>,
+    building41: Vec<runtime::Placement>,
+    building42: Vec<runtime::Placement>,
+    building43: Vec<runtime::Placement>,
+    building44: Vec<runtime::Placement>,
+    building51: Vec<runtime::Placement>,
+    building52: Vec<runtime::Placement>,
+    building53: Vec<runtime::Placement>,
+    building54: Vec<runtime::Placement>,
+    center003: Vec<runtime::Placement>,
+    center011: Vec<runtime::Placement>,
+    center012: Vec<runtime::Placement>,
+    center101: Vec<runtime::Placement>,
+    center102: Vec<runtime::Placement>,
+    center103: Vec<runtime::Placement>,
+    center104: Vec<runtime::Placement>,
+    center111: Vec<runtime::Placement>,
+    library1003: Vec<runtime::Placement>,
+    library1004: Vec<runtime::Placement>,
     keys: HashMap<String, BlockKey>,
 }
 
@@ -323,6 +801,39 @@ impl ChunkGenerator for CityGenerator {
         self.write_part(chunk, &self.street_bend, STREETBEND_BASE_Y);
         self.write_part(chunk, &self.street_end, STREETEND_BASE_Y);
         self.write_part(chunk, &self.street_t, STREETT_BASE_Y);
+        self.write_part(chunk, &self.street_all, STREETALL_BASE_Y);
+        self.write_part(chunk, &self.building14, BUILDING14_BASE_Y);
+        self.write_part(chunk, &self.building15, BUILDING15_BASE_Y);
+        self.write_part(chunk, &self.building16, BUILDING16_BASE_Y);
+        self.write_part(chunk, &self.building17, BUILDING17_BASE_Y);
+        self.write_part(chunk, &self.building18, BUILDING18_BASE_Y);
+        self.write_part(chunk, &self.building19, BUILDING19_BASE_Y);
+        self.write_part(chunk, &self.building21, BUILDING21_BASE_Y);
+        self.write_part(chunk, &self.building22, BUILDING22_BASE_Y);
+        self.write_part(chunk, &self.building23, BUILDING23_BASE_Y);
+        self.write_part(chunk, &self.building24, BUILDING24_BASE_Y);
+        self.write_part(chunk, &self.building31, BUILDING31_BASE_Y);
+        self.write_part(chunk, &self.building32, BUILDING32_BASE_Y);
+        self.write_part(chunk, &self.building33, BUILDING33_BASE_Y);
+        self.write_part(chunk, &self.building34, BUILDING34_BASE_Y);
+        self.write_part(chunk, &self.building41, BUILDING41_BASE_Y);
+        self.write_part(chunk, &self.building42, BUILDING42_BASE_Y);
+        self.write_part(chunk, &self.building43, BUILDING43_BASE_Y);
+        self.write_part(chunk, &self.building44, BUILDING44_BASE_Y);
+        self.write_part(chunk, &self.building51, BUILDING51_BASE_Y);
+        self.write_part(chunk, &self.building52, BUILDING52_BASE_Y);
+        self.write_part(chunk, &self.building53, BUILDING53_BASE_Y);
+        self.write_part(chunk, &self.building54, BUILDING54_BASE_Y);
+        self.write_part(chunk, &self.center003, CENTER003_BASE_Y);
+        self.write_part(chunk, &self.center011, CENTER011_BASE_Y);
+        self.write_part(chunk, &self.center012, CENTER012_BASE_Y);
+        self.write_part(chunk, &self.center101, CENTER101_BASE_Y);
+        self.write_part(chunk, &self.center102, CENTER102_BASE_Y);
+        self.write_part(chunk, &self.center103, CENTER103_BASE_Y);
+        self.write_part(chunk, &self.center104, CENTER104_BASE_Y);
+        self.write_part(chunk, &self.center111, CENTER111_BASE_Y);
+        self.write_part(chunk, &self.library1003, LIBRARY1003_BASE_Y);
+        self.write_part(chunk, &self.library1004, LIBRARY1004_BASE_Y);
     }
 
     fn vanilla_stages(&self) -> VanillaStages {
@@ -585,6 +1096,477 @@ impl Hooks for Mod {
         let street_t =
             runtime::decode_city(runtime::STREET_T_PART_JSON, runtime::STREET_PALETTE_JSON)
                 .expect("the embedded street-T part and street palette decode");
+        // The twenty-sixth part is the one-layer street-all sibling of
+        // the straight street. Both of its chars (`S`/`b`) are already
+        // carried verbatim in `STREET_PALETTE_JSON`, so only its part
+        // bytes are new. It is laid at y=35..35, between the street
+        // T (y=34..34) and the bend (y=36..41).
+        let street_all =
+            runtime::decode_city(runtime::STREET_ALL_PART_JSON, runtime::STREET_PALETTE_JSON)
+                .expect("the embedded street-all part and street palette decode");
+        // The twenty-seventh part is the fourth six-layer building.
+        // Every char is already carried verbatim in
+        // `BUILDING_1_3_PALETTE_JSON`, so only its part bytes are new.
+        // It is laid at y=42..47, between the bend (y=36..41) and the
+        // horizontal rail line (y=54..59).
+        let building14 = runtime::decode_city_with_variants(
+            runtime::BUILDING_1_4_PART_JSON,
+            runtime::BUILDING_1_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building1_4 part and merged palette decode");
+        // The twenty-eighth part is the fifth six-layer building. Its
+        // `#`/`a`/`@`/`l`/`L`/`Q`/`1`/`F`/`T` chars use the carried
+        // building1_3 palette and stonebrick variant; `X` and `C` are the
+        // two chars that palette does not declare, carried verbatim in the
+        // merged `BUILDING_1_5_PALETTE_JSON` (infested stone bricks from
+        // bricks_standard, the chest from common). It is laid at y=48..53,
+        // between the fourth building (y=42..47) and the rail line
+        // (y=54..59).
+        let building15 = runtime::decode_city_with_variants(
+            runtime::BUILDING_1_5_PART_JSON,
+            runtime::BUILDING_1_5_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building1_5 part and merged palette decode");
+        // The twenty-ninth part is the sixth six-layer building. Every char
+        // is already declared verbatim in the carried building1_3 palette,
+        // so it decodes against it unchanged; only the part bytes are new.
+        // It is laid at y=60..65, between the horizontal rail line
+        // (y=54..59) and the first building (y=72..77).
+        let building16 = runtime::decode_city_with_variants(
+            runtime::BUILDING_1_6_PART_JSON,
+            runtime::BUILDING_1_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building1_6 part and carried palette decode");
+        // The thirtieth part is the seventh six-layer building. Every char
+        // is already declared verbatim in the carried building1_3 palette,
+        // so it decodes against it unchanged; only the part bytes are new.
+        // It is laid at y=66..71, between the sixth building (y=60..65)
+        // and the big building (y=72..77).
+        let building17 = runtime::decode_city_with_variants(
+            runtime::BUILDING_1_7_PART_JSON,
+            runtime::BUILDING_1_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building1_7 part and carried palette decode");
+        // The thirty-first part is the eighth six-layer building. Every char
+        // is already declared verbatim in the carried building1_3 palette,
+        // so it decodes against it unchanged; only the part bytes are new.
+        // It is laid at y=78..83, between the big building (y=72..77) and
+        // the street (y=90).
+        let building18 = runtime::decode_city_with_variants(
+            runtime::BUILDING_1_8_PART_JSON,
+            runtime::BUILDING_1_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building1_8 part and carried palette decode");
+        // The thirty-second part is the ninth six-layer building. Its `X`/`C`
+        // chars are not declared by the carried building1_3 palette; both are
+        // already carried verbatim by the merged `BUILDING_1_5_PALETTE_JSON`
+        // (infested stone bricks, north-facing chest), so it decodes against
+        // that palette by alias and no shared palette changes. It is laid at
+        // y=84..89, between the eighth building (y=78..83) and the street (y=90).
+        let building19 = runtime::decode_city_with_variants(
+            runtime::BUILDING_1_9_PART_JSON,
+            runtime::BUILDING_1_5_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building1_9 part and aliased palette decode");
+        // The thirty-third part is the first part of the second building
+        // family. Its `#`/`a`/`l` chars are already carried verbatim by the
+        // standard palettes; `$` is the one char no carried palette declares,
+        // copied from `palettes/bricks_standard.json` into its own merged
+        // palette (`minecraft:smooth_stone_slab[type=double]`). No shared
+        // palette changes. It is laid at y=122..127, between the second
+        // building (y=116..121) and the first city centre (y=128..133).
+        let building21 = runtime::decode_city_with_variants(
+            runtime::BUILDING_2_1_PART_JSON,
+            runtime::BUILDING_2_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building2_1 part and merged palette decode");
+        // The thirty-fourth part is the second part of the second building
+        // family. Its `#`/`a`/`$`/`l` chars are carried by the merged
+        // `BUILDING_2_1_PALETTE_JSON` and `F`/`1`/`C`/`T` by the shared
+        // `BUILDING_1_5_PALETTE_JSON`; the merged `BUILDING_2_2_PALETTE_JSON`
+        // declares each once by alias and no shared palette changes. It is laid
+        // at y=134..139, between the first city centre (y=128..133) and the
+        // shopping-open front (y=140..145).
+        let building22 = runtime::decode_city_with_variants(
+            runtime::BUILDING_2_2_PART_JSON,
+            runtime::BUILDING_2_2_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building2_2 part and merged palette decode");
+        // The thirty-fifth part is the third part of the second building
+        // family. Its `#`/`a`/`$`/`l` chars are carried by the merged
+        // `BUILDING_2_1_PALETTE_JSON` and `F`/`1`/`C`/`T`/`L` by the shared
+        // `BUILDING_1_5_PALETTE_JSON`; the merged `BUILDING_2_3_PALETTE_JSON`
+        // declares each once by alias and no shared palette changes. It is laid
+        // at y=146..151, between the shopping-open front (y=140..145) and the
+        // stone stair (y=152..158).
+        let building23 = runtime::decode_city_with_variants(
+            runtime::BUILDING_2_3_PART_JSON,
+            runtime::BUILDING_2_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building2_3 part and merged palette decode");
+        // The thirty-sixth part is the fourth part of the second building
+        // family. Its `#`/`a`/`$`/`l` chars are carried by the merged
+        // `BUILDING_2_1_PALETTE_JSON` and `*`/`:`/`1`/`F`/`T` by the shared
+        // `BUILDING_1_5_PALETTE_JSON`; the merged `BUILDING_2_4_PALETTE_JSON`
+        // declares each once by alias and no shared palette changes. It is laid
+        // at y=206..211, between the library (y=200..205) and the first rail
+        // dungeon (y=212..217).
+        let building24 = runtime::decode_city_with_variants(
+            runtime::BUILDING_2_4_PART_JSON,
+            runtime::BUILDING_2_4_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building2_4 part and merged palette decode");
+        // The thirty-seventh part is the first part of the third building
+        // family. Its `#`/`a`/`l` chars are carried by the merged
+        // `BUILDING_2_1_PALETTE_JSON` and its `T` by the shared
+        // `BUILDING_1_5_PALETTE_JSON`; the merged `BUILDING_3_1_PALETTE_JSON`
+        // declares each once by alias and no shared palette changes. It is laid
+        // at y=218..223, between the two rail dungeons (y=212..217 and
+        // y=224..229).
+        let building31 = runtime::decode_city_with_variants(
+            runtime::BUILDING_3_1_PART_JSON,
+            runtime::BUILDING_3_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building3_1 part and merged palette decode");
+        // The thirty-eighth part is the second part of the third building
+        // family. Its `#`/`a`/`l` chars are carried by the merged
+        // `BUILDING_2_1_PALETTE_JSON` and its `:`/`1`/`F`/`T` by the shared
+        // `BUILDING_1_5_PALETTE_JSON`; the merged `BUILDING_3_2_PALETTE_JSON`
+        // declares each once by alias and no shared palette changes. It is laid
+        // at y=230..235, between the second rail dungeon (y=224..229) and the
+        // rail end cap (y=236..241).
+        let building32 = runtime::decode_city_with_variants(
+            runtime::BUILDING_3_2_PART_JSON,
+            runtime::BUILDING_3_2_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building3_2 part and merged palette decode");
+        // The thirty-ninth part is the third part of the third building
+        // family. Its `#`/`a`/`l` chars are carried by the merged
+        // `BUILDING_2_1_PALETTE_JSON` and its `F`/`L`/`T` by the shared
+        // `BUILDING_1_5_PALETTE_JSON`; the merged `BUILDING_3_3_PALETTE_JSON`
+        // declares each once by alias and no shared palette changes. It is laid
+        // at y=182..187, the first exactly-six free band below the occupied
+        // ones (above y=235 only 254..255 remains, two layers).
+        let building33 = runtime::decode_city_with_variants(
+            runtime::BUILDING_3_3_PART_JSON,
+            runtime::BUILDING_3_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building3_3 part and merged palette decode");
+
+        // The fortieth part is the fourth and last part of the third building
+        // family. Its `#`/`a`/`l` chars are carried by the merged
+        // `BUILDING_2_1_PALETTE_JSON`, its `1`/`C`/`F`/`T` by the shared
+        // `BUILDING_1_5_PALETTE_JSON`, and its `%` (a weighted cobweb/air
+        // entry) is copied verbatim from the jar's `common.json`; the merged
+        // `BUILDING_3_4_PALETTE_JSON` declares each once by alias and no
+        // shared palette changes. It is laid at y=194..199, the only
+        // exactly-six free band left (between center00_2's 188..193 and
+        // library10_2's 200..205).
+        let building34 = runtime::decode_city_with_variants(
+            runtime::BUILDING_3_4_PART_JSON,
+            runtime::BUILDING_3_4_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building3_4 part and merged palette decode");
+
+        // The forty-first part is the first part of the fourth building
+        // family. Its `#`/`a` chars are carried by
+        // `BUILDING_2_1_PALETTE_JSON`, its `S` by `STREET_PALETTE_JSON`, its
+        // `1`/`C`/`F`/`T`/`:`/`*` by the shared `BUILDING_1_5_PALETTE_JSON`,
+        // and its `c`/`d` (stone-brick stairs, south/bottom and north/top) are
+        // the jar's `palettes/default.json` entries no carried palette
+        // declares; the merged `BUILDING_4_1_PALETTE_JSON` declares each once
+        // by alias and no shared palette changes. It is laid at y=91..96, the
+        // bottom of the first free run with at least six layers (91..99).
+        let building41 = runtime::decode_city_with_variants(
+            runtime::BUILDING_4_1_PART_JSON,
+            runtime::BUILDING_4_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building4_1 part and merged palette decode");
+
+        // The forty-second part is the second part of the fourth building
+        // family. Its `#`/`a` chars are carried by
+        // `BUILDING_2_1_PALETTE_JSON`, its `S` by `STREET_PALETTE_JSON`, its
+        // `1`/`C`/`F`/`T`/`:` by the shared `BUILDING_1_5_PALETTE_JSON`,
+        // and its `c`/`d` (stone-brick stairs, south/bottom and north/top) are
+        // the jar's `palettes/default.json` entries no carried palette
+        // declares; the merged `BUILDING_4_2_PALETTE_JSON` declares each once
+        // by alias and no shared palette changes. It is laid at y=158..163,
+        // one layer shared with stairsnormal's 152..158 (a different counted
+        // id; no six-layer free run exists at this pin).
+        let building42 = runtime::decode_city_with_variants(
+            runtime::BUILDING_4_2_PART_JSON,
+            runtime::BUILDING_4_2_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building4_2 part and merged palette decode");
+
+        // The forty-third part is the third part of the fourth building
+        // family. Its `#`/`a` chars are carried by
+        // `BUILDING_2_1_PALETTE_JSON`, its `S` by `STREET_PALETTE_JSON`, its
+        // `F`/`:` by the shared `BUILDING_1_5_PALETTE_JSON`, and its
+        // `Q`/`c`/`d` (quartz block; stone-brick stairs, south/bottom and
+        // north/top) are the jar's `palettes/default.json` entries no carried
+        // palette declares; the merged `BUILDING_4_3_PALETTE_JSON` declares
+        // each once by alias and no shared palette changes. It is laid at
+        // y=171..176, one layer shared with building13's 176..181 (whose
+        // counted id is water, which this part does not author; no six-layer
+        // free run exists at this pin).
+        let building43 = runtime::decode_city_with_variants(
+            runtime::BUILDING_4_3_PART_JSON,
+            runtime::BUILDING_4_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building4_3 part and merged palette decode");
+
+        // The forty-fourth part is the fourth and last part of the fourth
+        // building family. Its `#`/`a` chars are carried by
+        // `BUILDING_2_1_PALETTE_JSON`, its `S` by `STREET_PALETTE_JSON`, its
+        // `F`/`:`/`T` by the shared `BUILDING_1_5_PALETTE_JSON`, and its
+        // `c`/`d` (stone-brick stairs, south/bottom and north/top) are the
+        // jar's `palettes/default.json` entries no carried palette declares;
+        // the merged `BUILDING_4_4_PALETTE_JSON` declares each once by alias
+        // and no shared palette changes. It is laid at y=0..5, sharing the two
+        // layers y=4..5 with rails_down2's 4..21 (whose counted id is a rail,
+        // which this part does not author; no six-layer free run exists at
+        // this pin).
+        let building44 = runtime::decode_city_with_variants(
+            runtime::BUILDING_4_4_PART_JSON,
+            runtime::BUILDING_4_4_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building4_4 part and merged palette decode");
+
+        // The forty-fifth part is the first part of the fifth building
+        // family. Its `#`/`a`/`l` chars are carried by
+        // `BUILDING_2_1_PALETTE_JSON`, its `D`/`F`/`L`/`T` by the shared
+        // `BUILDING_1_5_PALETTE_JSON`, its `=`/`_` are the jar's
+        // `palettes/default.json` entries and its `K`/`-`/`.` the jar's
+        // `palettes/common.json` entries no carried palette declares; the
+        // merged `BUILDING_5_1_PALETTE_JSON` declares each once by alias and
+        // no shared palette changes. It is laid at y=110..115, sharing the two
+        // layers y=110..111 with rails_down1's 100..111 (whose counted id is
+        // iron bars, which this part does not author; no six-layer free run
+        // exists at this pin).
+        let building51 = runtime::decode_city_with_variants(
+            runtime::BUILDING_5_1_PART_JSON,
+            runtime::BUILDING_5_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building5_1 part and merged palette decode");
+
+        // The forty-sixth part is the second part of the fifth building
+        // family. All seven of its chars are declared verbatim by
+        // `BUILDING_5_1_PALETTE_JSON`, so no palette entry is introduced and
+        // no shared palette changes. It is laid at y=97..102, sharing the
+        // three layers y=100..102 with rails_down1's 100..111 (whose counted
+        // id is iron bars, which this part does not author; no six-layer free
+        // run exists at this pin).
+        let building52 = runtime::decode_city_with_variants(
+            runtime::BUILDING_5_2_PART_JSON,
+            runtime::BUILDING_5_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building5_2 part and carried palette decode");
+
+        // The forty-seventh part is the third part of the fifth building
+        // family. All nine of its chars are declared verbatim by
+        // `BUILDING_5_1_PALETTE_JSON`, so no palette entry is introduced and
+        // no shared palette changes. It is laid at y=250..255, sharing the
+        // four layers y=250..253 with rails_vertical's 248..253 (whose
+        // counted id is a rail, which this part does not author) plus the
+        // two free layers 254..255; no six-layer free run exists at this pin.
+        let building53 = runtime::decode_city_with_variants(
+            runtime::BUILDING_5_3_PART_JSON,
+            runtime::BUILDING_5_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building5_3 part and carried palette decode");
+
+        // The forty-eighth part is the fourth and last part of the fifth
+        // building family. All six of its chars are declared verbatim by
+        // `BUILDING_5_1_PALETTE_JSON`, so no palette entry is introduced and
+        // no shared palette changes. It is laid at y=6..11, sharing all six
+        // layers with rails_down2's 4..21 (whose counted id is an ascending
+        // east rail, which this part does not author; no free run exists at
+        // this pin).
+        let building54 = runtime::decode_city_with_variants(
+            runtime::BUILDING_5_4_PART_JSON,
+            runtime::BUILDING_5_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded building5_4 part and carried palette decode");
+
+        // The forty-ninth part is the third and last city-centre variant. All
+        // seven of its chars are declared verbatim by `CENTER00_2_PALETTE_JSON`
+        // (reused as an alias), so no palette entry is introduced and no shared
+        // palette changes. It is laid at y=12..17, sharing all six layers with
+        // rails_down2's 4..21 (whose counted id is an ascending-east rail, which
+        // this part does not author; no free run exists at this pin). Its twelve
+        // `)` cells duplicate the two earlier centres' cells, so the in-game
+        // assertion is the disjoint band's exact count.
+        let center003 = runtime::decode_city_with_variants(
+            runtime::CENTER00_3_PART_JSON,
+            runtime::CENTER00_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded center00_3 part and carried palette decode");
+
+        // The fiftieth part is the first of the second city-centre family. All
+        // five of its chars are declared verbatim by `CENTER00_1_PALETTE_JSON`
+        // (reused as an alias), so no palette entry is introduced and no shared
+        // palette changes. It is laid at y=18..23, sharing all six layers with
+        // rails_3split's 18..23 and four with rails_down2's 4..21 (whose counted
+        // ids are rails this part does not author; no free run exists at this
+        // pin). Its 96 `a` glass cells span all six layers, so the in-game
+        // assertion is the disjoint band's exact count.
+        let center011 = runtime::decode_city_with_variants(
+            runtime::CENTER01_1_PART_JSON,
+            runtime::CENTER01_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded center01_1 part and carried palette decode");
+
+        // The fifty-first part is the second of the second centre family. Its
+        // `#`/`Q`/`S`/`T`/`a` chars are carried by the first-centre palette; the
+        // `+` glass and `:` iron-bars chars are the two entries no centre
+        // palette declares, merged verbatim from `glass_full.json` and
+        // `default.json` in its own palette, so no shared palette changes. It
+        // is laid at y=188..193, all six layers shared with the second city
+        // centre (whose counted id is a chest this part does not author; no
+        // free run exists at this pin). Its iron bars are the in-game assertion
+        // because that window is empty before it.
+        let center012 = runtime::decode_city_with_variants(
+            runtime::CENTER01_2_PART_JSON,
+            runtime::CENTER01_2_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded center01_2 part and merged palette decode");
+
+        // The fifty-second part is the first of the third centre family. Its
+        // `#`/`Q`/`S`/`a` chars are all declared verbatim by
+        // `CENTER00_1_PALETTE_JSON` (reused as an alias), so no palette entry
+        // is introduced and no shared palette changes. It is laid at y=48..53,
+        // all six layers shared with the fifth building (whose counted id is a
+        // chest this part does not author; no free run exists at this pin). Its
+        // double slabs are the in-game assertion because that window is empty
+        // before it.
+        let center101 = runtime::decode_city_with_variants(
+            runtime::CENTER10_1_PART_JSON,
+            runtime::CENTER10_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded center10_1 part and carried palette decode");
+
+        // The fifty-third part is the second of the third centre family. Its
+        // six chars (`#` `a` `+` `1` `Q` `S`) are all declared verbatim by
+        // `CENTER01_2_PALETTE_JSON` (reused as an alias), so no palette entry
+        // is introduced and no shared palette changes. It is laid at y=48..53,
+        // all six layers shared with the fifth building and the third centre
+        // family's first part (no free run exists at this pin); the full
+        // re-simulation keeps every existing count unchanged. Its spawners are
+        // the in-game assertion because that window is empty before it.
+        let center102 = runtime::decode_city_with_variants(
+            runtime::CENTER10_2_PART_JSON,
+            runtime::CENTER10_2_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded center10_2 part and carried palette decode");
+
+        // The fifty-fourth part is the third of the third centre family. Its
+        // seven chars (`#` `a` `+` `:` `Q` `S` `T`) are all declared verbatim by
+        // `CENTER01_2_PALETTE_JSON` (reused as an alias), so no palette entry
+        // is introduced and no shared palette changes. It is laid at y=48..53,
+        // all six layers shared with the fifth building and the third centre
+        // family's first two parts (no free run exists at this pin); the full
+        // re-simulation keeps every existing count unchanged. Its iron bars are
+        // the in-game assertion because that window is empty before it.
+        let center103 = runtime::decode_city_with_variants(
+            runtime::CENTER10_3_PART_JSON,
+            runtime::CENTER10_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded center10_3 part and carried palette decode");
+
+        // The fifty-fifth part is the fourth of the third centre family. Its
+        // `#` `a` `+` `Q` `S` `T` chars are declared verbatim by
+        // `CENTER01_2_PALETTE_JSON`, and its `4` spawner / `C` chest only by
+        // `CENTER00_2_PALETTE_JSON`, so `CENTER10_4_PALETTE_JSON` merges the
+        // two without touching either shared palette. It is laid at y=158..163,
+        // all six layers shared with the stair part's last layer and the fourth
+        // building family's second part (no free run exists at this pin); the
+        // full re-simulation keeps every existing count unchanged. Its quartz
+        // is the in-game assertion because that window is empty before it.
+        let center104 = runtime::decode_city_with_variants(
+            runtime::CENTER10_4_PART_JSON,
+            runtime::CENTER10_4_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded center10_4 part and merged palette decode");
+
+        // The fifty-sixth part is the first of the fourth centre family. Its
+        // five chars (`#` `:` `Q` `S` `a`) are all declared verbatim by
+        // `CENTER01_2_PALETTE_JSON` (reused as an alias), so no palette entry
+        // is introduced and no shared palette changes. It is laid at y=165..170,
+        // all six layers shared with the large stone stair (164..170; no free
+        // run exists at this pin); the full re-simulation keeps every existing
+        // count unchanged. Its iron bars are the in-game assertion because that
+        // window is empty before it.
+        let center111 = runtime::decode_city_with_variants(
+            runtime::CENTER11_1_PART_JSON,
+            runtime::CENTER11_1_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded center11_1 part and carried palette decode");
+
+        // The fifty-seventh part is the second of the library family. Its `%`
+        // weighted cobweb/air entry is the only char not declared by
+        // `CENTER00_2_PALETTE_JSON`, so `LIBRARY_10_3_PALETTE_JSON` appends that
+        // one entry verbatim (from `BUILDING_3_4_PALETTE_JSON`) without touching
+        // any shared palette. It is laid at y=238..243, sharing four layers with
+        // the rail end cap and two with the water-filled vertical rail (no free
+        // run exists at this pin); the full re-simulation keeps every existing
+        // count unchanged. Its bookshelves are the in-game assertion because
+        // that window is empty before it.
+        let library1003 = runtime::decode_city_with_variants(
+            runtime::LIBRARY_10_3_PART_JSON,
+            runtime::LIBRARY_10_3_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded library10_3 part and merged palette decode");
+
+        // The fifty-eighth part is the third of the library family. The jar's
+        // `library10_4.json` is byte-identical to `library10_3` (2,618 B,
+        // sha256 `ed29c078…`), so it reuses the carried palette verbatim and
+        // introduces no entry. The full fifty-seven-part base-y table is
+        // occupied 256 of 256; base 238 is the only one of the 251 candidate
+        // bases whose re-simulation changes none of the 57 existing windows
+        // (every other base changes exactly one asserted window), so it is
+        // laid at y=238..243, sharing the band with its twin and the two rail
+        // parts. The two identical copies write the same cells (0 overwritten),
+        // so the in-game leg asserts the band invariant on an id the earlier
+        // library leg does not consume (quartz 156 = 144 in-chunk + 12 at
+        // local x=0).
+        let library1004 = runtime::decode_city_with_variants(
+            runtime::LIBRARY_10_4_PART_JSON,
+            runtime::LIBRARY_10_4_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded library10_4 part and carried palette decode");
 
         // Request each distinct block id once. The registrar checks it against
         // the game's registry at load; an unknown id refuses the mod by name.
@@ -614,6 +1596,39 @@ impl Hooks for Mod {
             .chain(street_bend.iter())
             .chain(street_end.iter())
             .chain(street_t.iter())
+            .chain(street_all.iter())
+            .chain(building14.iter())
+            .chain(building15.iter())
+            .chain(building16.iter())
+            .chain(building17.iter())
+            .chain(building18.iter())
+            .chain(building19.iter())
+            .chain(building21.iter())
+            .chain(building22.iter())
+            .chain(building23.iter())
+            .chain(building24.iter())
+            .chain(building31.iter())
+            .chain(building32.iter())
+            .chain(building33.iter())
+            .chain(building34.iter())
+            .chain(building41.iter())
+            .chain(building42.iter())
+            .chain(building43.iter())
+            .chain(building44.iter())
+            .chain(building51.iter())
+            .chain(building52.iter())
+            .chain(building53.iter())
+            .chain(building54.iter())
+            .chain(center003.iter())
+            .chain(center011.iter())
+            .chain(center012.iter())
+            .chain(center101.iter())
+            .chain(center102.iter())
+            .chain(center103.iter())
+            .chain(center104.iter())
+            .chain(center111.iter())
+            .chain(library1003.iter())
+            .chain(library1004.iter())
             .map(|p| p.block.clone())
             .collect();
         blocks.sort();
@@ -653,6 +1668,39 @@ impl Hooks for Mod {
                 street_bend,
                 street_end,
                 street_t,
+                street_all,
+                building14,
+                building15,
+                building16,
+                building17,
+                building18,
+                building19,
+                building21,
+                building22,
+                building23,
+                building24,
+                building31,
+                building32,
+                building33,
+                building34,
+                building41,
+                building42,
+                building43,
+                building44,
+                building51,
+                building52,
+                building53,
+                building54,
+                center003,
+                center011,
+                center012,
+                center101,
+                center102,
+                center103,
+                center104,
+                center111,
+                library1003,
+                library1004,
                 keys,
             },
         );
