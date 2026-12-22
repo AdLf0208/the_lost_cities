@@ -752,6 +752,823 @@ pub const STREET_T_PART_JSON: &str = r#"{
   ]
 }"#;
 
+/// `parts/street_all.json` from the cached jar, verbatim: a 16x16 single
+/// layer whose `S` cells form the street cross and whose remaining
+/// cells are `b`. Both chars are defined by `STREET_PALETTE_JSON`
+/// above, so only the part bytes are new.
+pub const STREET_ALL_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "slices": [
+    [
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb"
+    ]
+  ]
+}"#;
+
+/// `parts/street_none.json` from the cached jar, verbatim: a 16x16 single
+/// layer whose 8x8 centre is the street char `S` and whose remaining
+/// cells are `b`. Both chars are defined by `STREET_PALETTE_JSON`
+/// above, so only the part bytes are new.
+pub const STREET_NONE_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "slices": [
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbSSSSSSSSbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ]
+  ]
+}"#;
+
+/// `parts/street_full.json` from the cached jar, verbatim (478 B, sha256
+/// `9d0731111fece8061921f13c5db83b1532295ea60186dbf1af193d02cc2333f1`): a
+/// 16x16 single layer whose perimeter is the street char `S` and whose 14x14
+/// interior is `B`. `B` is the jar `default.json` bricks entry, which the
+/// carried `STREET_PALETTE_JSON` does not declare, so
+/// `STREET_FULL_PALETTE_JSON` below adds it; no shared palette changes.
+pub const STREET_FULL_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "slices": [
+    [
+      "SSSSSSSSSSSSSSSS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SBBBBBBBBBBBBBBS",
+      "SSSSSSSSSSSSSSSS"
+    ]
+  ]
+}"#;
+
+/// The `S` and `b` entries of `STREET_PALETTE_JSON` verbatim plus the `B`
+/// entry of `palettes/default.json` verbatim (`street_full` is the only street
+/// part that authors `B`): the merged palette the second remaining street part
+/// decodes with. The two shared entries are byte-identical to the carried
+/// street palette, so no existing street part changes.
+pub const STREET_FULL_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "S",
+      "block": "minecraft:smooth_stone_slab[type=double]",
+      "damaged": "minecraft:iron_bars"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    },
+    {
+      "char": "B",
+      "block": "minecraft:bricks",
+      "damaged": "minecraft:iron_bars"
+    }
+  ]
+}"#;
+
+/// `parts/street_stair.json` from the cached jar, verbatim (3,166 B, sha256
+/// `4b07dd252a19685fd5867a2cf7dda16bdb6fae2c82c3ec872a53989b950ea8ba`): a
+/// 16x16 seven-layer staircase whose `S` run shrinks by two cells per layer,
+/// with one `_` at the end of each run from slice 1 on. The private `meta`
+/// array (`z1` 4 / `z2` 11) is carried byte-identically and ignored by the
+/// decoder. `_` is the jar `default.json` bottom smooth-stone slab, which the
+/// carried `STREET_PALETTE_JSON` does not declare, so
+/// `STREET_STAIR_PALETTE_JSON` below adds it; no shared palette changes.
+pub const STREET_STAIR_PART_JSON: &str = r#"{
+  "meta": [
+    {
+      "integer": 4,
+      "key": "z1"
+    },
+    {
+      "integer": 11,
+      "key": "z2"
+    }
+  ],
+  "xsize": 16,
+  "zsize": 16,
+  "slices": [
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "SSSSSSSSSSSSSSSS",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "SSSSSSSSSSSSS_bb",
+      "SSSSSSSSSSSSS_bb",
+      "SSSSSSSSSSSSS_bb",
+      "SSSSSSSSSSSSS_bb",
+      "SSSSSSSSSSSSS_bb",
+      "SSSSSSSSSSSSS_bb",
+      "SSSSSSSSSSSSS_bb",
+      "SSSSSSSSSSSSS_bb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "SSSSSSSSSSS_bbbb",
+      "SSSSSSSSSSS_bbbb",
+      "SSSSSSSSSSS_bbbb",
+      "SSSSSSSSSSS_bbbb",
+      "SSSSSSSSSSS_bbbb",
+      "SSSSSSSSSSS_bbbb",
+      "SSSSSSSSSSS_bbbb",
+      "SSSSSSSSSSS_bbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "SSSSSSSSS_bbbbbb",
+      "SSSSSSSSS_bbbbbb",
+      "SSSSSSSSS_bbbbbb",
+      "SSSSSSSSS_bbbbbb",
+      "SSSSSSSSS_bbbbbb",
+      "SSSSSSSSS_bbbbbb",
+      "SSSSSSSSS_bbbbbb",
+      "SSSSSSSSS_bbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "SSSSSSS_bbbbbbbb",
+      "SSSSSSS_bbbbbbbb",
+      "SSSSSSS_bbbbbbbb",
+      "SSSSSSS_bbbbbbbb",
+      "SSSSSSS_bbbbbbbb",
+      "SSSSSSS_bbbbbbbb",
+      "SSSSSSS_bbbbbbbb",
+      "SSSSSSS_bbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "SSSSS_bbbbbbbbbb",
+      "SSSSS_bbbbbbbbbb",
+      "SSSSS_bbbbbbbbbb",
+      "SSSSS_bbbbbbbbbb",
+      "SSSSS_bbbbbbbbbb",
+      "SSSSS_bbbbbbbbbb",
+      "SSSSS_bbbbbbbbbb",
+      "SSSSS_bbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "SSS_bbbbbbbbbbbb",
+      "SSS_bbbbbbbbbbbb",
+      "SSS_bbbbbbbbbbbb",
+      "SSS_bbbbbbbbbbbb",
+      "SSS_bbbbbbbbbbbb",
+      "SSS_bbbbbbbbbbbb",
+      "SSS_bbbbbbbbbbbb",
+      "SSS_bbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ]
+  ]
+}
+"#;
+
+/// The `S` and `b` entries of `STREET_PALETTE_JSON` verbatim plus the `_`
+/// entry of `palettes/default.json` verbatim (`street_stair` is the only street
+/// part that authors `_`): the merged palette the third remaining street part
+/// decodes with. The two shared entries are byte-identical to the carried
+/// street palette, so no existing street part changes.
+pub const STREET_STAIR_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "S",
+      "block": "minecraft:smooth_stone_slab[type=double]",
+      "damaged": "minecraft:iron_bars"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    },
+    {
+      "char": "_",
+      "block": "minecraft:smooth_stone_slab[type=bottom]"
+    }
+  ]
+}"#;
+
+/// `parts/street_large_none.json` from the cached jar, verbatim (511 B, sha256
+/// `195d9b03821a15cf42de844da9909ddb705a690257530c8dcc6c27a54bee64c5`): a
+/// 16x16 single layer whose border is the street char `b`, whose interior is
+/// the large-street char `l` and whose 2x2 centre core is `q`. It names
+/// `refpalette: "street_large"` (the large street is a different width from
+/// `street_none`, so nothing here is assumed from it). `l`/`q` are the jar
+/// `street_large.json` entries and `b` the carried street border, so
+/// `STREET_LARGE_NONE_PALETTE_JSON` below merges them; no shared palette
+/// changes.
+pub const STREET_LARGE_NONE_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "street_large",
+  "slices": [
+    [
+      "bbbbbbbbbbbbbbbb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllqqllllllb",
+      "bllllllqqllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bllllllllllllllb",
+      "bbbbbbbbbbbbbbbb"
+    ]
+  ]
+}"#;
+
+/// The `l` and `q` entries of the jar `palettes/street_large.json` verbatim
+/// (the part's own `refpalette`) plus the carried street `b` entry verbatim:
+/// the merged palette the first large-street part decodes with. The `b` entry
+/// is byte-identical to `STREET_PALETTE_JSON`'s, so no existing street part
+/// changes.
+pub const STREET_LARGE_NONE_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "l",
+      "block": "minecraft:smooth_stone_slab[type=double]"
+    },
+    {
+      "char": "q",
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    }
+  ]
+}"#;
+
+/// `parts/street_large_stair.json` from the cached jar, verbatim (3,198 B,
+/// sha256 `0b6c627a70b126994f5c5d89f4776bffddceea4ab6ed08a9b0099bcb6379af66`): a
+/// 16x16 seven-layer stair whose `l` run shrinks by two cells per layer with one
+/// `_` bottom slab at its end, around a two-column `q` quartz wall. It names
+/// `refpalette: "street_large"` like `street_large_none`, but authors `_` too,
+/// so `STREET_LARGE_STAIR_PALETTE_JSON` below merges that document's `l`/`q`,
+/// the carried street border `b` and the jar `default.json` `_`; no shared
+/// palette changes. The private `meta` (`z1` 1 / `z2` 14) is carried
+/// byte-identically and ignored by the decoder.
+pub const STREET_LARGE_STAIR_PART_JSON: &str = r#"{
+  "meta": [
+    {
+      "integer": 1,
+      "key": "z1"
+    },
+    {
+      "integer": 14,
+      "key": "z2"
+    }
+  ],
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "street_large",
+  "slices": [
+    [
+      "bbbbbbbbbbbbbbbb",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "qqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqq",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "qqqqqqqqqqqqq_bb",
+      "qqqqqqqqqqqqq_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "lllllllllllll_bb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "qqqqqqqqqqq_bbbb",
+      "qqqqqqqqqqq_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "lllllllllll_bbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "qqqqqqqqq_bbbbbb",
+      "qqqqqqqqq_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "lllllllll_bbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "qqqqqqq_bbbbbbbb",
+      "qqqqqqq_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "lllllll_bbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "qqqqq_bbbbbbbbbb",
+      "qqqqq_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "lllll_bbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ],
+    [
+      "bbbbbbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "qqq_bbbbbbbbbbbb",
+      "qqq_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "lll_bbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ]
+  ]
+}
+"#;
+
+/// The `l` and `q` entries of the jar `palettes/street_large.json` verbatim (the
+/// part's own `refpalette`), the carried street `b` entry verbatim, and the `_`
+/// entry of the jar `palettes/default.json` verbatim (the only large-street part
+/// that authors `_`): the merged palette the second large-street part decodes
+/// with. Every shared entry is byte-identical to its existing palette, so no
+/// existing part changes.
+pub const STREET_LARGE_STAIR_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "l",
+      "block": "minecraft:smooth_stone_slab[type=double]"
+    },
+    {
+      "char": "q",
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    },
+    {
+      "char": "_",
+      "block": "minecraft:smooth_stone_slab[type=bottom]"
+    }
+  ]
+}"#;
+
+/// `parts/street_large_straight.json` from the cached jar, verbatim (511 B,
+/// sha256 `913ba927c25edfd23f13474732ccbd2600d2709b8510df89e06bfc8e6f791eb6`): a
+/// 16x16 single layer whose border is the street char `b`, whose interior is
+/// the large-street char `l` and whose two middle rows are the `q` quartz
+/// cross-street. It names `refpalette: "street_large"` like the other two
+/// decoded parts of the family and carries no `meta`. It is not a twin of any
+/// other part file. `l`/`q` are the jar `street_large.json` entries and `b`
+/// the carried street border, so `STREET_LARGE_STRAIGHT_PALETTE_JSON` below
+/// merges them; no shared palette changes.
+pub const STREET_LARGE_STRAIGHT_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "street_large",
+  "slices": [
+    [
+      "bbbbbbbbbbbbbbbb",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "qqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqq",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "llllllllllllllll",
+      "bbbbbbbbbbbbbbbb"
+    ]
+  ]
+}
+"#;
+
+/// The `l` and `q` entries of the jar `palettes/street_large.json` verbatim
+/// (the part's own `refpalette`) plus the carried street `b` entry verbatim:
+/// the merged palette the third large-street part decodes with. Every entry is
+/// byte-identical to the one `STREET_LARGE_NONE_PALETTE_JSON` declares, so no
+/// existing part changes.
+pub const STREET_LARGE_STRAIGHT_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "l",
+      "block": "minecraft:smooth_stone_slab[type=double]"
+    },
+    {
+      "char": "q",
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    }
+  ]
+}"#;
+
+/// `parts/street_large_full.json` from the cached jar, verbatim (511 B,
+/// sha256 `bdef92db995ec6825144b515bd72f0bb689b43b89e819850fe9d1b9cc63cfaf3`): a
+/// 16x16 single layer of the large-street `l` interior around a two-row `q`
+/// quartz cross-street, with the street border `b` at the four corners. It
+/// names `refpalette: "street_large"` like the other decoded parts of the
+/// family, carries no `meta` and is byte-identical to `street_large_all.json`
+/// (its only twin among the 207 part files). `l`/`q` are the jar
+/// `street_large.json` entries and `b` the carried street border, so
+/// `STREET_LARGE_FULL_PALETTE_JSON` below merges them; no shared palette
+/// changes.
+pub const STREET_LARGE_FULL_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "street_large",
+  "slices": [
+    [
+      "bllllllqqllllllb",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "qqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqq",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "bllllllqqllllllb"
+    ]
+  ]
+}
+"#;
+
+/// The `l` and `q` entries of the jar `palettes/street_large.json` verbatim
+/// (the part's own `refpalette`) plus the carried street `b` entry verbatim:
+/// the merged palette the fourth large-street part decodes with. Every entry
+/// is byte-identical to the one `STREET_LARGE_STRAIGHT_PALETTE_JSON` declares,
+/// so no existing part changes.
+pub const STREET_LARGE_FULL_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "l",
+      "block": "minecraft:smooth_stone_slab[type=double]"
+    },
+    {
+      "char": "q",
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    }
+  ]
+}"#;
+
+/// `parts/street_large_all.json` from the cached jar, verbatim (511 B,
+/// sha256 `bdef92db995ec6825144b515bd72f0bb689b43b89e819850fe9d1b9cc63cfaf3`):
+/// the byte-identical twin of `STREET_LARGE_FULL_PART_JSON` - a 16x16 single
+/// layer of the large-street `l` interior around a two-row `q` quartz
+/// cross-street, with the street border `b` at the four corners. It names
+/// `refpalette: "street_large"` and carries no `meta`; its chars need no
+/// palette entry beyond the `l`/`q` the refpalette declares and the carried
+/// `b`, so it decodes with `STREET_LARGE_ALL_PALETTE_JSON` below and no shared
+/// palette changes.
+pub const STREET_LARGE_ALL_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "street_large",
+  "slices": [
+    [
+      "bllllllqqllllllb",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "qqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqq",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "lllllllqqlllllll",
+      "bllllllqqllllllb"
+    ]
+  ]
+}
+"#;
+
+/// The `l` and `q` entries of the jar `palettes/street_large.json` verbatim
+/// (the part's own `refpalette`) plus the carried street `b` entry verbatim:
+/// the merged palette the fifth large-street part decodes with. Its twin
+/// `street_large_full` declares the same three entries and no other char is
+/// authored, so no entry is introduced and no shared palette changes.
+pub const STREET_LARGE_ALL_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "l",
+      "block": "minecraft:smooth_stone_slab[type=double]"
+    },
+    {
+      "char": "q",
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    }
+  ]
+}"#;
+
+/// `parts/street_large_bend.json` from the cached jar, verbatim (511 B, sha256
+/// `cf88bec4199cece4c51ebf009df23fcfd09e51e1ea6d2747eb6f5db7151c70b9`): the
+/// family's first corner shape - a 16x16 single layer whose `b` border turns
+/// the L around the large-street `l` interior, with a two-wide `q` quartz bend.
+/// It names `refpalette: "street_large"` like the other decoded parts of the
+/// family and carries no `meta`. It is not a twin of any other part file.
+/// `l`/`q` are the jar `street_large.json` entries and `b` the carried street
+/// border, so `STREET_LARGE_BEND_PALETTE_JSON` below merges them; no shared
+/// palette changes.
+pub const STREET_LARGE_BEND_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "street_large",
+  "slices": [
+    [
+      "bllllllqqllllllb",
+      "lllllllqqllllllb",
+      "lllllllqqllllllb",
+      "lllllllqqllllllb",
+      "lllllllqqllllllb",
+      "lllllllqqllllllb",
+      "lllllllqqllllllb",
+      "qqqqqqqqqllllllb",
+      "qqqqqqqqqllllllb",
+      "lllllllllbbbbbbb",
+      "lllllllllbbbbbbb",
+      "lllllllllbbbbbbb",
+      "lllllllllbbbbbbb",
+      "lllllllllbbbbbbb",
+      "lllllllllbbbbbbb",
+      "bbbbbbbbbbbbbbbb"
+    ]
+  ]
+}
+"#;
+
+/// The `l` and `q` entries of the jar `palettes/street_large.json` verbatim
+/// (the part's own `refpalette`) plus the carried street `b` entry verbatim:
+/// the merged palette the sixth large-street part decodes with. Every entry is
+/// byte-identical to the one `STREET_LARGE_ALL_PALETTE_JSON` declares, so no
+/// existing part changes.
+pub const STREET_LARGE_BEND_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "l",
+      "block": "minecraft:smooth_stone_slab[type=double]"
+    },
+    {
+      "char": "q",
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    }
+  ]
+}"#;
+
+/// `parts/street_large_end.json` from the cached jar, verbatim (511 B, sha256
+/// `4406a4d2cbc993ae5452e2d8f99bcb563481570a6861dae3a0c8eb13d85a4c03`): the
+/// family's end shape - a 16x16 single layer whose `b` border closes the north
+/// and south edges, two z seven/eight rows of `q` quartz cutting west from the
+/// east border, and `l` slabs elsewhere. It names `refpalette:
+/// "street_large"` like the other decoded parts of the family and carries no
+/// `meta`. `l`/`q` are the jar `street_large.json` entries and `b` the carried
+/// street border, so `STREET_LARGE_END_PALETTE_JSON` below merges them; no
+/// shared palette changes.
+pub const STREET_LARGE_END_PART_JSON: &str = r#"{
+  "xsize": 16,
+  "zsize": 16,
+  "refpalette": "street_large",
+  "slices": [
+    [
+      "bbbbbbbbbbbbbbbb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "qqqqqqqqqqqqqqlb",
+      "qqqqqqqqqqqqqqlb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "lllllllllllllllb",
+      "bbbbbbbbbbbbbbbb"
+    ]
+  ]
+}
+"#;
+
+/// The `l` and `q` entries of the jar `palettes/street_large.json` verbatim
+/// (the part's own `refpalette`) plus the carried street `b` entry verbatim:
+/// the merged palette the seventh large-street part decodes with. Every entry
+/// is byte-identical to the one `STREET_LARGE_BEND_PALETTE_JSON` declares, so
+/// no existing part changes.
+pub const STREET_LARGE_END_PALETTE_JSON: &str = r#"{
+  "palette": [
+    {
+      "char": "l",
+      "block": "minecraft:smooth_stone_slab[type=double]"
+    },
+    {
+      "char": "q",
+      "block": "minecraft:smooth_quartz"
+    },
+    {
+      "char": "b",
+      "block": "minecraft:structure_void"
+    }
+  ]
+}"#;
+
 /// `variants/stonebrick.json` from the cached jar, verbatim. A `variant`
 /// palette entry resolves through this weighted stone-brick list.
 pub const STONEBRICK_VARIANT_JSON: &str = "{\n  \"blocks\": [\n    {\n      \"random\": 9,\n      \"block\": \"minecraft:cracked_stone_bricks\"\n    },\n    {\n      \"random\": 8,\n      \"block\": \"minecraft:mossy_stone_bricks\"\n    },\n    {\n      \"random\": 1000,\n      \"block\": \"minecraft:stone_bricks\"\n    }\n  ]\n}";
@@ -1885,6 +2702,309 @@ pub const BUILDING_1_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\
 /// block id or char was invented. Water is placed by no other decoded part.
 pub const BUILDING_1_3_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}, {\"char\": \"W\", \"block\": \"minecraft:water\"}]}";
 
+/// `parts/building1_4.json` from the cached jar, verbatim (2,618 B, sha256
+/// `1378ec07…90025`): 16x16, six slices. Every char is already carried
+/// verbatim by `BUILDING_1_3_PALETTE_JSON` above, so only the part bytes
+/// are new.
+pub const BUILDING_1_4_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    ## ##     a\",\n      \"a    #   #     a\",\n      \"a    #   #     a\",\n      \"a    # l #     a\",\n      \"a# ############a\",\n      \"a     FFF      a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    ## ##     a\",\n      \"a    #  T#     a\",\n      \"a    #   #     a\",\n      \"a    # l #     a\",\n      \"a# ########aaa#a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    #####     a\",\n      \"a    #   #     a\",\n      \"a    #   #     a\",\n      \"a    # l #     a\",\n      \"a##############a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"###1############\",\n      \"################\",\n      \"############1###\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `parts/building1_5.json` from the cached jar, verbatim (2,618 B, sha256
+/// `f552e53e3f316426601426d1c322cabfdcd62564972d2ded038ca6383ddf1de6`):
+/// 16x16, six slices, 1,016 non-space cells. Exact census: `#` 815, `a` 144,
+/// `@` 24, `Q` 12, `X` 6, `l` 6, `L` 4, `F` 1, `T` 1, `1` 2, `C` 1 (plus 520
+/// spaces) — measured from the bytes. The one `C` cell is at (7, 1, 11); the
+/// six `X` cells at (4/6/8/10, 0, 9) and (5/9, 1, 9).
+pub const BUILDING_1_5_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"####X1XlX1X#####\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a   LL         a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    ## ##     a\",\n      \"a    #   #     a\",\n      \"a    #   #     a\",\n      \"a    X l X     a\",\n      \"a  QQ#####QQ   a\",\n      \"a      CF      a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a   LL         a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    ## ##     a\",\n      \"a    #  T#     a\",\n      \"a    #   #     a\",\n      \"a    # l #     a\",\n      \"a  QQ#####QQ   a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    #####     a\",\n      \"a    #   #     a\",\n      \"a    #   #     a\",\n      \"a    # l #     a\",\n      \"a  QQ#####QQ   a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the fifth building: the exact `BUILDING_1_3_PALETTE_JSON`
+/// entries (14) plus the two chars it does not declare, copied verbatim from
+/// their jar sources: `X` from `palettes/bricks_standard.json`
+/// (`minecraft:infested_stone_bricks`; the standard style randomly picks one of
+/// the four bricks palettes, this port carries the standard one
+/// deterministically) and `C` from `palettes/common.json`
+/// (`minecraft:chest[facing=north]`, the same entry the second city centre
+/// carries). The shared building palette itself is untouched.
+pub const BUILDING_1_5_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}, {\"char\": \"W\", \"block\": \"minecraft:water\"}, {\"char\": \"X\", \"block\": \"minecraft:infested_stone_bricks\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}]}";
+
+/// `parts/building1_6.json` from the cached jar, verbatim (2,618 B, sha256
+/// `543942fad22fb64b7740b54462128f0142781bec818b8dde06c538d8aa7ccbf9`):
+/// 16x16, six slices, 1,021 non-space cells. Exact census: `#` 843, `a` 144,
+/// `@` 24, `l` 6, `T` 2, `F` 1, `:` 1 (plus 515 spaces) - measured from the
+/// bytes. The six `l` cells climb the z=9 wall at (7, dy 0..5, 9); the one
+/// `:` cell is at (12, 2, 7). Every char is already carried verbatim by
+/// `BUILDING_1_3_PALETTE_JSON`, so only the part bytes are new. Written as an
+/// escaped literal because each brick row begins `"#`, which would close a
+/// `r#"..."#` raw string immediately.
+pub const BUILDING_1_6_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    ## ##     a\",\n      \"a    #   ######a\",\n      \"a              a\",\n      \"a    # l #     a\",\n      \"a    #####     a\",\n      \"a      F#      a\",\n      \"@       #      @\",\n      \"a              a\",\n      \"a       #      a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    ## ##     a\",\n      \"a    #   ###:##a\",\n      \"a          T T a\",\n      \"a    # l #     a\",\n      \"a    #####     a\",\n      \"a       #      a\",\n      \"@       #      @\",\n      \"a              a\",\n      \"a       #      a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    #####     a\",\n      \"a    #   ######a\",\n      \"a    #   #     a\",\n      \"a    # l #     a\",\n      \"a    #####     a\",\n      \"a       #      a\",\n      \"@       #      @\",\n      \"a       #      a\",\n      \"a       #      a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `parts/building1_7.json` from the cached jar, verbatim (2,618 B, sha256
+/// `4b783c33f069a51b3af27b4c4381813f4b7ed64ed437e53438e2a20ffe30703b`): 16x16,
+/// six slices, 1,028 non-space cells. Exact census: `#` 848, `a` 144, `@` 24,
+/// `L` 4, `l` 6, `F` 1, `T` 1 (plus 508 spaces). Every char is already carried
+/// verbatim by `BUILDING_1_3_PALETTE_JSON`, so only these bytes are new.
+/// Written as an escaped literal because each brick row begins `"#`, which
+/// would close a `r#"..."#` raw string immediately.
+pub const BUILDING_1_7_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a      #       a\",\n      \"a      #       a\",\n      \"@              @\",\n      \"a      #       a\",\n      \"a      #       a\",\n      \"a    #####     a\",\n      \"a    #   #     a\",\n      \"a    #   #L    a\",\n      \"a      l #L    a\",\n      \"a#########     a\",\n      \"a    F         a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a      #       a\",\n      \"a      #       a\",\n      \"@              @\",\n      \"a      #       a\",\n      \"a      #       a\",\n      \"a    #####     a\",\n      \"a    # T #     a\",\n      \"a    #   #L    a\",\n      \"a      l #L    a\",\n      \"a#########     a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a      #       a\",\n      \"a      #       a\",\n      \"@      #       @\",\n      \"a      #       a\",\n      \"a      #       a\",\n      \"a    #####     a\",\n      \"a    #   #     a\",\n      \"a    #   #     a\",\n      \"a    # l #     a\",\n      \"a#########     a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `parts/building1_8.json` from the cached jar, verbatim (2,618 B, sha256
+/// `e60fb19da25aba7c990a46161ebb16fbb39bd20ba8eaf536b99906f75cac0b1d`): 16x16,
+/// six slices, 1,010 non-space cells. Exact census: `#` 777, `a` 144, `Q` 44,
+/// `@` 24, `:` 15, `l` 6 (plus 526 spaces). Every char is already carried
+/// verbatim by `BUILDING_1_3_PALETTE_JSON`, so only these bytes are new.
+/// Written as an escaped literal because each brick row begins `"#`, which
+/// would close a `r#"..."#` raw string immediately.
+pub const BUILDING_1_8_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    QQQQQ:::::a\",\n      \"a    Q   Q     a\",\n      \"a    Q   Q     a\",\n      \"a      l       a\",\n      \"a    QQQQQ     a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    QQQQQ:::::a\",\n      \"a    Q   Q     a\",\n      \"a    Q   Q     a\",\n      \"a      l       a\",\n      \"a    QQQQQ     a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"a    QQQQQ:::::a\",\n      \"a    Q   Q     a\",\n      \"a    Q   Q     a\",\n      \"a    Q l Q     a\",\n      \"a    QQQQQ     a\",\n      \"a              a\",\n      \"@              @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `parts/building1_9.json` from the cached jar, verbatim (2,618 B, sha256
+/// `403753e52e302f8252e11cc219e1b2eb80f04a334f07c8b742401fec0fa400e5`): 16x16,
+/// six slices, 1,036 non-space cells. Exact census: `#` 839, `a` 144, `@` 24,
+/// `X` 7, `l` 6, `:` 6, `L` 3, `F` 2, `1` 2, `T` 2, `C` 1 (plus 500 spaces).
+/// The two chars `BUILDING_1_3_PALETTE_JSON` does not declare (`X`, `C`) are
+/// already carried verbatim by `BUILDING_1_5_PALETTE_JSON`, so this part is
+/// decoded against that merged palette by alias and every shared palette stays
+/// untouched. Written as an escaped literal because each brick row begins
+/// `"#`, which would close a `r#"..."#` raw string immediately.
+pub const BUILDING_1_9_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"####X1X#X1X#####\",\n      \"#####X###X######\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a      #       a\",\n      \"a      #F      a\",\n      \"@              @\",\n      \"a      #       a\",\n      \"a     L#       a\",\n      \"a    #####     a\",\n      \"a    #   #     a\",\n      \"a    #   #F    a\",\n      \"a      l #     a\",\n      \"a########X     a\",\n      \"a       :      a\",\n      \"@       :      @\",\n      \"a   C          a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a      #       a\",\n      \"a      #       a\",\n      \"@              @\",\n      \"a      #       a\",\n      \"a     L#       a\",\n      \"a    #####     a\",\n      \"a    #   #     a\",\n      \"a    #   #T    a\",\n      \"a      l #     a\",\n      \"a#########     a\",\n      \"a    T  :      a\",\n      \"@       :      @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"#aa@aaaaaaaa@aa#\",\n      \"a      #       a\",\n      \"a      #       a\",\n      \"@      #       @\",\n      \"a      #       a\",\n      \"a     L#       a\",\n      \"a    #####     a\",\n      \"a    #   #     a\",\n      \"a    #   #     a\",\n      \"a    # l #     a\",\n      \"a#########     a\",\n      \"a       :      a\",\n      \"@       :      @\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa@aaaaaaaa@aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `parts/building2_1.json` from the cached jar, verbatim (2,618 B, sha256
+/// `6756bbfcea51a544045261814c103eb01ef4cfd87a9e2afc650408bffebc0393`): 16x16,
+/// six slices, 960 non-space cells. Exact census: `#` 834, `a` 80, `$` 40,
+/// `l` 6 (plus 576 spaces) - measured from the bytes. The forty `$` cells are
+/// the border ring of slice 0: ten at local x=0, ten at local z=0, no corner.
+/// Written as an escaped literal because each brick row begins `"#`, which
+/// would close a `r#"..."#` raw string immediately.
+pub const BUILDING_2_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#$$#$$#$$#$$#$$#\",\n      \"$##############$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"#######l########\",\n      \"$##############$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"#$$#$$#$$#$$#$$#\"\n    ],\n    [\n      \"################\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"#     ###      #\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"################\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#      l       #\",\n      \"a     ###      a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#      l       #\",\n      \"a     ###      a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the first part of the second building family: the four
+/// entries its chars use, each copied verbatim from its jar source - `#` and
+/// `$` from `palettes/bricks_standard.json` (the standard style picks one of
+/// the bricks palettes at random; this port carries the standard one
+/// deterministically), `a` from `palettes/glass_full.json` and `l` from
+/// `palettes/common.json`. `$` is the only char no carried palette declares;
+/// it is `minecraft:smooth_stone_slab[type=double]` (its `damaged` field is
+/// ignored by the decoder, as for every part). No id or char was invented and
+/// every shared palette is untouched.
+pub const BUILDING_2_1_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"$\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}]}";
+
+/// `parts/building2_2.json` from the cached jar, verbatim (2,618 B, sha256
+/// `2a9651eb393c17e38a60c6d11652657e92b52da4bc4cdc6fe3c32be99da0ebb3`): 16x16,
+/// six slices, 1,014 non-space cells. Exact census: `#` 880, `a` 80, `$` 40,
+/// `l` 6, `F` 4, `1` 2, `C` 1, `T` 1 (plus 522 spaces) - measured from the
+/// bytes. The forty `$` cells are the border ring of slice 0: ten at local
+/// x=0, ten at local z=0, no corner. Written as an escaped literal because
+/// each brick row begins `"#`, which would close a `r#"..."#` raw string
+/// immediately.
+pub const BUILDING_2_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#$$#$$#$$#$$#$$#\",\n      \"$##############$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"#######l########\",\n      \"$##############$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"#$$#$$#$$#$$#$$#\"\n    ],\n    [\n      \"################\",\n      \"#        #     #\",\n      \"#       F#     #\",\n      \"#       F#     #\",\n      \"#        #     #\",\n      \"#              #\",\n      \"#        #     #\",\n      \"#        #     #\",\n      \"#        #     #\",\n      \"####   l #     #\",\n      \"# C#######     #\",\n      \"#              #\",\n      \"#              #\",\n      \"#       1   1  #\",\n      \"#  FF          #\",\n      \"################\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a        #     a\",\n      \"a        #     a\",\n      \"#        #     #\",\n      \"a        #     a\",\n      \"a              a\",\n      \"#       T#     #\",\n      \"a        #     a\",\n      \"a        #     a\",\n      \"####   l #     #\",\n      \"a  #######     a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a        #     a\",\n      \"a        #     a\",\n      \"#        #     #\",\n      \"a        #     a\",\n      \"a        #     a\",\n      \"#        #     #\",\n      \"a        #     a\",\n      \"a        #     a\",\n      \"####   l #     #\",\n      \"a  #######     a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the second part of the second building family, by
+/// alias: the eight entries its chars use, each copied verbatim from the
+/// carried palette that declares it - `#`/`a`/`$`/`l` from
+/// `BUILDING_2_1_PALETTE_JSON`, `1`/`T`/`F`/`C` from
+/// `BUILDING_1_5_PALETTE_JSON` (the shared `#`/`a`/`l` declarations are
+/// byte-identical in both). No id or char was invented and every shared
+/// palette is untouched.
+pub const BUILDING_2_2_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"$\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}]}";
+
+/// `parts/building2_3.json` from the cached jar, verbatim (2,618 B, sha256
+/// `399c89fcd8b82a65351873acc640bad50a90e8899c4eb74a5a46986dc7a49ca5`): 16x16,
+/// six slices, 1,025 non-space cells. Exact census: `#` 886, `a` 83, `$` 40,
+/// `l` 6, `1` 2, `C` 1, `F` 2, `L` 3, `T` 2 (plus 511 spaces) - measured from
+/// the bytes. The forty `$` cells are the border ring of slice 0: ten at
+/// local x=0, ten at local z=0, no corner. Written as an escaped literal
+/// because each brick row begins `"#`, which would close a `r#"..."#` raw
+/// string immediately.
+pub const BUILDING_2_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#$$#$$#$$#$$#$$#\",\n      \"$##############$\",\n      \"$###1##########$\",\n      \"################\",\n      \"$#####1########$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"#######l########\",\n      \"$##############$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"#$$#$$#$$#$$#$$#\"\n    ],\n    [\n      \"################\",\n      \"#              #\",\n      \"#   ###        #\",\n      \"#   ###        #\",\n      \"#   ###        #\",\n      \"#              #\",\n      \"##########     #\",\n      \"#        #     #\",\n      \"#        #     #\",\n      \"#      l #     #\",\n      \"#  #######    F#\",\n      \"#             F#\",\n      \"#             L#\",\n      \"#              #\",\n      \"#              #\",\n      \"################\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"#    C         #\",\n      \"a              a\",\n      \"a       T      a\",\n      \"####aaa###     #\",\n      \"a       T#     a\",\n      \"a        #     a\",\n      \"#      l #     #\",\n      \"a  #######     a\",\n      \"a              a\",\n      \"#             L#\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"##########     #\",\n      \"a        #     a\",\n      \"a        #     a\",\n      \"#      l #     #\",\n      \"a  #######     a\",\n      \"a              a\",\n      \"#             L#\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the third part of the second building family, by
+/// alias: the nine entries its chars use, each copied verbatim from the
+/// carried palette that declares it - `#`/`a`/`$`/`l` from
+/// `BUILDING_2_1_PALETTE_JSON`, `1`/`T`/`F`/`L`/`C` from
+/// `BUILDING_1_5_PALETTE_JSON` (the shared `#`/`a`/`l` declarations are
+/// byte-identical in both). No id or char was invented and every shared
+/// palette is untouched.
+pub const BUILDING_2_3_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"$\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}]}";
+
+/// `parts/building2_4.json` from the cached jar, verbatim (2,618 B, sha256
+/// `8f7a5f246a68e2dc993408abccdaf2410f6c11a92088993a4dd72e64af558789`): 16x16,
+/// six slices, 1,009 non-space cells. Exact census: `#` 850, `a` 80, `$` 40,
+/// `l` 6, `*` 2, `1` 2, `:` 26, `F` 2, `T` 1 (plus 527 spaces) - measured from
+/// the bytes. The forty `$` cells are the border ring of slice 0: ten at
+/// local x=0, ten at local z=0, no corner. Written as an escaped literal
+/// because each brick row begins `"#`, which would close a `r#"..."#` raw
+/// string immediately.
+pub const BUILDING_2_4_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#$$#$$#$$#$$#$$#\",\n      \"$##############$\",\n      \"$###1##########$\",\n      \"################\",\n      \"$#####1########$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"#######l########\",\n      \"$##############$\",\n      \"$##############$\",\n      \"################\",\n      \"$##############$\",\n      \"$##############$\",\n      \"#$$#$$#$$#$$#$$#\"\n    ],\n    [\n      \"################\",\n      \"#        #     #\",\n      \"#        #   # #\",\n      \"#        #   # #\",\n      \"#        #     #\",\n      \"#        #     #\",\n      \"##########     #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"#     ###      #\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#FF            #\",\n      \"################\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a        :     a\",\n      \"a        :   * a\",\n      \"#        :   * #\",\n      \"a        :     a\",\n      \"a        :     a\",\n      \"#::::::::#     #\",\n      \"a              a\",\n      \"a              a\",\n      \"#      l       #\",\n      \"a     ###      a\",\n      \"a      T       a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a        :     a\",\n      \"a        :     a\",\n      \"#        :     #\",\n      \"a        :     a\",\n      \"a        :     a\",\n      \"#::::::::#     #\",\n      \"a              a\",\n      \"a              a\",\n      \"#      l       #\",\n      \"a     ###      a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the fourth part of the second building family, by
+/// alias: the nine entries its chars use, each copied verbatim from the
+/// carried palette that declares it - `#`/`a`/`$`/`l` from
+/// `BUILDING_2_1_PALETTE_JSON`, `*`/`:`/`1`/`F`/`T` from
+/// `BUILDING_1_5_PALETTE_JSON` (the shared `#`/`a`/`l` declarations are
+/// byte-identical in both). No id or char was invented and every shared
+/// palette is untouched.
+pub const BUILDING_2_4_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"$\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}]}";
+
+/// `parts/building3_1.json` from the cached jar, verbatim (2,618 B, sha256
+/// `9237b1e0642e016f9d8e004229af41e2508ee56759c1f0e4dba5fa6db4c09b26`): 16x16,
+/// six slices, 925 non-space cells. Exact census: `#` 846, `a` 72, `l` 6,
+/// `T` 1 (plus 611 spaces) - measured from the bytes. The six `l` cells are
+/// the column (7, dy 0..5, 9), no rim. It is the first part of the third
+/// building family; every char is already carried by
+/// `BUILDING_2_1_PALETTE_JSON` (`#`/`a`/`l`) or `BUILDING_1_5_PALETTE_JSON`
+/// (`T`), so only these bytes are new. Written as an escaped literal because
+/// each brick row begins `"#`, which would close a `r#"..."#` raw string
+/// immediately.
+pub const BUILDING_3_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a     T      a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ]\n  ]\n}";
+
+/// Merged palette for the first part of the third building family, by alias:
+/// the four entries its chars use, each copied verbatim from the carried
+/// palette that declares it - `#`/`a`/`l` from `BUILDING_2_1_PALETTE_JSON`,
+/// `T` from `BUILDING_1_5_PALETTE_JSON` (the shared `#`/`a`/`l` declarations
+/// are byte-identical in both). No id or char was invented and every shared
+/// palette is untouched.
+pub const BUILDING_3_1_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}]}";
+
+/// `parts/building3_2.json` from the cached jar, verbatim (2,618 B, sha256
+/// `ca2d07e3b71ad6bfb605ed1e37b94c79ade0d1207de6a2af0a2d3f308579b40d`): 16x16,
+/// six slices, 977 non-space cells. Exact census: `#` 877, `a` 72, `:` 18,
+/// `l` 6, `1` 2, `F` 1, `T` 1 (plus 559 spaces) - measured from the bytes.
+/// The six `l` cells are the column (7, dy 0..5, 9), so the inclusive 17x17
+/// fill window counts exactly 6. Written as an escaped literal because every
+/// brick row begins `"#`, which would close a `r#"..."#` raw string immediately.
+pub const BUILDING_3_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"#######1########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"#####1##########\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#F   #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##  #######   ##\",\n      \"#   :     :    #\",\n      \"#   :          #\",\n      \"#   :          #\",\n      \"#   :  l  :    #\",\n      \"##  #######   ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##  #######   ##\",\n      \"#   :  T  :    #\",\n      \"#   :          #\",\n      \"#   :          #\",\n      \"#   :  l  :    #\",\n      \"##  #######   ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##  #######   ##\",\n      \"#   :     :    #\",\n      \"#   :          #\",\n      \"#   :          #\",\n      \"#   :  l  :    #\",\n      \"##  #######   ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ]\n  ]\n}";
+
+/// Merged palette for the second part of the third building family: the
+/// entries its chars use, each copied verbatim from its jar source - `#`/`a`/`l`
+/// from `BUILDING_2_1_PALETTE_JSON` and `:`/`1`/`F`/`T` from
+/// `BUILDING_1_5_PALETTE_JSON`. The shared `#`/`a`/`l` declarations are
+/// byte-identical in both palettes, so the merge declares each char once and
+/// every shared palette stays untouched. No id or char was invented.
+pub const BUILDING_3_2_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}]}";
+
+/// `parts/building3_3.json` from the cached jar, verbatim (2,618 B, sha256
+/// `4e6332c4f86d1dd5c71b84c737e58183f223b97f40b28d85932ea85ba51d3812`):
+/// 16x16, six slices, 971 non-space cells. Exact census: `#` 882, `a` 76,
+/// `F` 4, `L` 1, `T` 2, `l` 6 (565 spaces) - measured from the artefact, not
+/// from the brief. The six `l` cells are the column (7, dy 0..5, 9). Written
+/// as an escaped literal because each brick row begins `"#`, which would close
+/// a `r#"..."#` raw string immediately.
+pub const BUILDING_3_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a  F#        a \",\n      \" a  F#        a \",\n      \" a   #F       a \",\n      \"##   #F       ##\",\n      \"#    #        L#\",\n      \"#    #         #\",\n      \"#    #         #\",\n      \"#    # l       #\",\n      \"##   ##### #####\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a   #        a \",\n      \" a   #        a \",\n      \" a   a        a \",\n      \"##   a        ##\",\n      \"#    a         #\",\n      \"#    a         #\",\n      \"#   T#         #\",\n      \"#    # l       #\",\n      \"##   ##### #####\",\n      \" a     T      a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a   #        a \",\n      \" a   #        a \",\n      \" a   #        a \",\n      \"##   #        ##\",\n      \"#    #         #\",\n      \"#    #         #\",\n      \"#    #         #\",\n      \"#    # l       #\",\n      \"##   ###########\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ]\n  ]\n}";
+
+/// Merged palette for the third part of the third building family: the entries
+/// its chars use, each copied verbatim from its jar source - `#`/`a`/`l` from
+/// `BUILDING_2_1_PALETTE_JSON` and `F`/`L`/`T` from `BUILDING_1_5_PALETTE_JSON`,
+/// in the order the part first uses them. The shared `#`/`a`/`l` declarations
+/// are byte-identical in both palettes, so the merge declares each char once
+/// and every shared palette stays untouched. No id or char was invented.
+pub const BUILDING_3_3_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}]}";
+
+/// `parts/building3_4.json` from the cached jar, verbatim (2,618 B, sha256
+/// `de687789137623dbcfbec396e07a742d202e23199a0b22d2ad8f285ba1edb818`): 16x16,
+/// six slices, 992 non-space cells. Exact census: `#` 903, `a` 72, `1` 2, `l` 6,
+/// `F` 2, `C` 1, `T` 2, `%` 4 (544 spaces) - measured from the bytes, not from
+/// the brief. The six `l` cells are the column (7, dy 0..5, 9), no rim. It is
+/// the fourth and last part of the third building family. Written as an
+/// escaped literal because each brick row begins `"#`, which would close a
+/// `r#"..."#` raw string immediately.
+pub const BUILDING_3_4_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"############1###\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"####1###########\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"#### ###########\",\n      \"#       FF     #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l      C#\",\n      \"########### ####\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a     T      a \",\n      \"#### ###########\",\n      \"#      T       #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"########### ####\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"################\",\n      \"#            %%#\",\n      \"#              #\",\n      \"#              #\",\n      \"#%     l      %#\",\n      \"################\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \" ############## \",\n      \" ############## \",\n      \" ############## \",\n      \"################\",\n      \"##   ######   ##\"\n    ]\n  ]\n}";
+
+/// Merged palette for the fourth part of the third building family: the
+/// entries its chars use, each copied verbatim from its source - `#`/`a`/`l`
+/// from `BUILDING_2_1_PALETTE_JSON`, `1`/`C`/`F`/`T` from
+/// `BUILDING_1_5_PALETTE_JSON`, and the new `%` (a weighted cobweb/air entry)
+/// from the jar's `palettes/common.json` - in the order the part first uses
+/// them. The shared `#`/`a`/`l` declarations are byte-identical in both
+/// carried palettes, so the merge declares each char once and every shared
+/// palette stays untouched. No id or char was invented.
+pub const BUILDING_3_4_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"%\", \"blocks\": [{\"random\": 40, \"block\": \"minecraft:cobweb\"}, {\"random\": 1000, \"block\": \"minecraft:air\"}]}]}";
+
+/// `parts/building4_1.json` from the cached jar, verbatim (2,618 B, sha256
+/// `71ae1ecc48f5ac29993896b513627d705789a69fbdb17de023985b3ce097ed40`): 16x16,
+/// six slices, 1,012 non-space cells. Exact census: `#` 741, `a` 120, `S` 115,
+/// `c` 12, `:` 11, `d` 6, `*` 2, `F` 2, `1` 1, `C` 1, `T` 1 (plus 524
+/// spaces) - the first part of the fourth building family.
+pub const BUILDING_4_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#SSSSSSSSSSSSSS#\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#####1########S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########cc###S\",\n      \"S##############S\",\n      \"#SSSSSSSSSSSSSS#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#C             #\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#######        #\",\n      \"a    S#        a\",\n      \"a    S#   cc   a\",\n      \"#    S#  :dd:  #\",\n      \"a     #  :  :  a\",\n      \"a        :  :  a\",\n      \"#    F#  :  :  #\",\n      \"a    F#        a\",\n      \"a     #        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#              #\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"##:::##T       #\",\n      \"a     #        a\",\n      \"a    *#        a\",\n      \"#    *#   cc   #\",\n      \"a     #   dd   a\",\n      \"a              a\",\n      \"#     #        #\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#     #        #\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#######        #\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#     #        #\",\n      \"a     #   cc   a\",\n      \"a     #   dd   a\",\n      \"#     #        #\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#SSSSSSSSSSSSSS#\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########cc###S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"#SSSSSSSSSSSSSS#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"##########  ####\",\n      \"##########  ####\",\n      \"##########  ####\",\n      \"##########cc####\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+/// `parts/building4_2.json` from the cached jar, verbatim (2,618 B, sha256
+/// `4ad3449e3a9e06c8fab3ecde422ef9c6c2e1b482ed31d9c226d8bc8112577b8c`): 16x16,
+/// six slices, 993 non-space cells. Exact census: `#` 719, `a` 128, `S` 112,
+/// `c` 12, `:` 8, `d` 6, `F` 4, `T` 2, `1` 1, `C` 1 (plus 543
+/// spaces) - the second part of the fourth building family.
+pub const BUILDING_4_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#SSSSSSSSSSSSSS#\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S###1##########S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########cc###S\",\n      \"S##############S\",\n      \"#SSSSSSSSSSSSSS#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"#             F#\",\n      \"a              a\",\n      \"a  CFF         a\",\n      \"##########  ####\",\n      \"a              a\",\n      \"a         cc   a\",\n      \"#        :dd:  #\",\n      \"a        :  :  a\",\n      \"a        :  :  a\",\n      \"#        :  :  #\",\n      \"a              a\",\n      \"a  F           a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a    T         a\",\n      \"#######aa#  #aa#\",\n      \"a    T         a\",\n      \"a              a\",\n      \"#         cc   #\",\n      \"a         dd   a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#######aa#  #aa#\",\n      \"a              a\",\n      \"a              a\",\n      \"#              #\",\n      \"a         cc   a\",\n      \"a         dd   a\",\n      \"#              #\",\n      \"a              a\",\n      \"a              a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#SSSSSSSSSSSSSS#\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########cc###S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"#SSSSSSSSSSSSSS#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"##########  ####\",\n      \"##########  ####\",\n      \"##########  ####\",\n      \"##########cc####\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// The merged palette for `building4_1`, one entry per non-space char in
+/// first-appearance order, each copied verbatim from the palette that declares
+/// it: `#`/`a` from `BUILDING_2_1_PALETTE_JSON`, `S` from
+/// `STREET_PALETTE_JSON`, `1`/`C`/`F`/`T`/`:`/`*` from
+/// `BUILDING_1_5_PALETTE_JSON`, and `c`/`d` (stone-brick stairs, south/bottom
+/// and north/top) from the jar's `palettes/default.json` - the two chars no
+/// carried palette declares. No shared palette changes.
+pub const BUILDING_4_1_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"c\", \"block\": \"minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}, {\"char\": \"d\", \"block\": \"minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]\"}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}]}";
+/// The merged palette for `building4_2`, one entry per non-space char in
+/// first-appearance order, each copied verbatim from the palette that declares
+/// it: `#`/`a` from `BUILDING_2_1_PALETTE_JSON`, `S` from
+/// `STREET_PALETTE_JSON`, `1`/`C`/`F`/`T`/`:` from `BUILDING_1_5_PALETTE_JSON`,
+/// and `c`/`d` (stone-brick stairs, south/bottom and north/top) from the jar's
+/// `palettes/default.json` - the two chars no carried palette declares. No
+/// shared palette changes.
+pub const BUILDING_4_2_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"c\", \"block\": \"minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}, {\"char\": \"d\", \"block\": \"minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}]}";
+
+/// The jar's `parts/building4_3.json` (2,618 B, sha256
+/// `155bf77982ab6d1f8cfc0c50dfad8898558c8c19bd197cdd44f5c1c628d63b78`), embedded
+/// byte-identically: 16x16, six slices, 992 non-space cells. Census in
+/// `building43/gate.log`.
+pub const BUILDING_4_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#SSSSSSSSSSSSSS#\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########cc###S\",\n      \"S##############S\",\n      \"#SSSSSSSSSSSSSS#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a     #  F     a\",\n      \"a     Q        a\",\n      \"#F    Q        #\",\n      \"a     Q        a\",\n      \"a     Q        a\",\n      \"#F    #        #\",\n      \"a              a\",\n      \"a         cc   a\",\n      \"#F    #  :dd:  #\",\n      \"a     Q  :  :  a\",\n      \"a     Q  :  :  a\",\n      \"#     Q  :  :  #\",\n      \"a     Q        a\",\n      \"a     #        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a     #        a\",\n      \"a     Q        a\",\n      \"#     Q        #\",\n      \"a     Q        a\",\n      \"a     Q        a\",\n      \"#     #        #\",\n      \"a              a\",\n      \"a              a\",\n      \"#     #   cc   #\",\n      \"a     Q   dd   a\",\n      \"a     Q        a\",\n      \"#     Q        #\",\n      \"a     Q        a\",\n      \"a     #        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a     #        a\",\n      \"a     Q        a\",\n      \"#     Q        #\",\n      \"a     Q        a\",\n      \"a     Q        a\",\n      \"#     #        #\",\n      \"a     #        a\",\n      \"a     #        a\",\n      \"#     #        #\",\n      \"a     Q   cc   a\",\n      \"a     Q   dd   a\",\n      \"#     Q        #\",\n      \"a     Q        a\",\n      \"a     #        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#SSSSSSSSSSSSSS#\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########cc###S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"#SSSSSSSSSSSSSS#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"##########  ####\",\n      \"##########  ####\",\n      \"##########  ####\",\n      \"##########cc####\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// The merged palette for `building4_3`, one entry per non-space char in
+/// first-appearance order, each copied verbatim from the palette that declares
+/// it: `#`/`a` from `BUILDING_2_1_PALETTE_JSON`, `S` from
+/// `STREET_PALETTE_JSON`, `F`/`:` from `BUILDING_1_5_PALETTE_JSON`, and
+/// `Q`/`c`/`d` (quartz block; stone-brick stairs, south/bottom and north/top)
+/// from the jar's `palettes/default.json` - the three chars no carried palette
+/// declares. No shared palette changes.
+pub const BUILDING_4_3_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"c\", \"block\": \"minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}, {\"char\": \"d\", \"block\": \"minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]\"}]}";
+
+/// The jar's `parts/building4_4.json` (2,618 B, sha256
+/// `e9ea73e1f73973fe2e8160b42e5759d320b4fc55dd00bb44a27cb4872767f25a`), embedded
+/// byte-identically: 16x16, six slices, 998 non-space cells. Census in
+/// `building44/gate.log`.
+pub const BUILDING_4_4_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#SSSSSSSSSSSSSS#\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########cc###S\",\n      \"S##############S\",\n      \"#SSSSSSSSSSSSSS#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a  F  :        a\",\n      \"a     :        a\",\n      \"#F T  #        #\",\n      \"a     :        a\",\n      \"a     :        a\",\n      \"#::#  #        #\",\n      \"a              a\",\n      \"a         cc   a\",\n      \"#     #  :dd:  #\",\n      \"a     :  :  :  a\",\n      \"a     :  :  :  a\",\n      \"#     #  :  :  #\",\n      \"a     :        a\",\n      \"a     :        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a     :        a\",\n      \"a     :        a\",\n      \"#     #        #\",\n      \"a     :        a\",\n      \"a     :        a\",\n      \"#::#  #        #\",\n      \"a              a\",\n      \"a              a\",\n      \"#     #   cc   #\",\n      \"a     :   dd   a\",\n      \"a     :        a\",\n      \"#     #        #\",\n      \"a     :        a\",\n      \"a     :        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#aa#aa#aa#aa#aa#\",\n      \"a     :        a\",\n      \"a     :        a\",\n      \"#     #        #\",\n      \"a     :        a\",\n      \"a     :        a\",\n      \"#::#  #        #\",\n      \"a              a\",\n      \"a              a\",\n      \"#     #        #\",\n      \"a     :   cc   a\",\n      \"a     :   dd   a\",\n      \"#     #        #\",\n      \"a     :        a\",\n      \"a     :        a\",\n      \"#aa#aa#aa#aa#aa#\"\n    ],\n    [\n      \"#SSSSSSSSSSSSSS#\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########  ###S\",\n      \"S#########cc###S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"S##############S\",\n      \"#SSSSSSSSSSSSSS#\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"##########  ####\",\n      \"##########  ####\",\n      \"##########  ####\",\n      \"##########cc####\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// The merged palette for `building4_4`, one entry per non-space char in
+/// first-appearance order, each copied verbatim from the palette that declares
+/// it: `#`/`a` from `BUILDING_2_1_PALETTE_JSON`, `S` from
+/// `STREET_PALETTE_JSON`, `F`/`:`/`T` from `BUILDING_1_5_PALETTE_JSON`, and
+/// `c`/`d` (stone-brick stairs, south/bottom and north/top) from the jar's
+/// `palettes/default.json` - the two chars no carried palette declares. No
+/// shared palette changes.
+pub const BUILDING_4_4_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"c\", \"block\": \"minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"d\", \"block\": \"minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]\"}]}";
+
+/// The jar's `parts/building5_1.json` (2,618 B, sha256
+/// `3d6162b34b2643c44967e9cd6938fad8b99248087ddb50e4f7d58fab00512198`), verbatim:
+/// 16x16, six slices, 876 non-space cells - the first part of the fifth
+/// building family. Exact census and cell list in `building51/gate.log`.
+pub const BUILDING_5_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"##___######___##\",\n      \"######    ######\",\n      \"_#D#        #D#_\",\n      \"_#D#        #D#_\",\n      \"_#D#        #D#_\",\n      \"####        ####\",\n      \"#              #\",\n      \"#F            L#\",\n      \"#F            L#\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \"_#            #_\",\n      \"_#    . .     #_\",\n      \"_#            #_\",\n      \"######    ######\",\n      \"##___######___##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" aK          Ka \",\n      \" aK          Ka \",\n      \" aK          Ka \",\n      \"##            ##\",\n      \"#              #\",\n      \"#             L#\",\n      \"#             L#\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a            a \",\n      \" a    - -     a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##T          T##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##T   ###    T##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##===######===##\",\n      \"################\",\n      \"=##############=\",\n      \"=##############=\",\n      \"=##############=\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"=##############=\",\n      \"=##############=\",\n      \"=##############=\",\n      \"################\",\n      \"##===######===##\"\n    ]\n  ]\n}";
+
+/// The merged palette for `building5_1`, one entry per non-space char in
+/// first-appearance order, each copied verbatim from the palette that declares
+/// it: `#`/`a`/`l` from `BUILDING_2_1_PALETTE_JSON`, `D`/`F`/`L`/`T` from
+/// `BUILDING_1_5_PALETTE_JSON`, `=`/`_` from the jar's `palettes/default.json`
+/// (bottom smooth-stone slabs) and `K`/`-`/`.` from the jar's
+/// `palettes/common.json` - the three chars no carried palette declares. No
+/// shared palette changes.
+pub const BUILDING_5_1_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"_\", \"block\": \"minecraft:smooth_stone_slab[type=bottom]\"}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \".\", \"block\": \"minecraft:oak_fence\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"K\", \"blocks\": [{\"random\": 64, \"block\": \"minecraft:poppy\"}, {\"random\": 1000, \"block\": \"minecraft:dandelion\"}]}, {\"char\": \"-\", \"block\": \"minecraft:oak_pressure_plate\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"=\", \"block\": \"minecraft:smooth_stone_slab[type=bottom]\"}]}";
+
+/// The jar's `parts/building5_2.json` (2,618 B, sha256
+/// `17b1e0050b5d1cbad21704bb1cd2a20d5182100c88663f8a592847e8afcbd2bc`), verbatim:
+/// 16x16, six slices, 881 non-space cells - the second part of the fifth
+/// building family. Exact census and cell list in `building52/gate.log`.
+pub const BUILDING_5_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"##___######___##\",\n      \"######    ######\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"########### ####\",\n      \"_#   FFFF     #_\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"######    ######\",\n      \"##___######___##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"########### ####\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##T          T##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"################\",\n      \" a     T      a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"################\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##===######===##\",\n      \"################\",\n      \"=##############=\",\n      \"=##############=\",\n      \"=##############=\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"=##############=\",\n      \"=##############=\",\n      \"=##############=\",\n      \"################\",\n      \"##===######===##\"\n    ]\n  ]\n}";
+
+/// The jar's `parts/building5_3.json` (2,618 B, sha256
+/// `8978ef22ec4e745c5c032752a15fa129983c0dfe555c847a87133f3b893bb4c2`), verbatim:
+/// 16x16, six slices, 900 non-space cells - the third part of the fifth
+/// building family. Exact census and cell list in `building53/gate.log`.
+pub const BUILDING_5_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"##___######___##\",\n      \"######    ######\",\n      \"_#F          F#_\",\n      \"_#            #_\",\n      \"_#F          F#_\",\n      \"#######  #######\",\n      \"#              #\",\n      \"# .          . #\",\n      \"# .          . #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"######    ######\",\n      \"##___######___##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaaa#  #aaaa##\",\n      \"#              #\",\n      \"# -          - #\",\n      \"# -          - #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a    T  T    a \",\n      \"##aaaa####aaaa##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##T   ###    T##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"################\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##===######===##\",\n      \"################\",\n      \"=##############=\",\n      \"=##############=\",\n      \"=##############=\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"=##############=\",\n      \"=##############=\",\n      \"=##############=\",\n      \"################\",\n      \"##===######===##\"\n    ]\n  ]\n}";
+pub const BUILDING_5_4_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ],\n    [\n      \"##___######___##\",\n      \"######    ######\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"_#            #_\",\n      \"######    ######\",\n      \"##___######___##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##T          T##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##T   ###    T##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##   ######   ##\",\n      \"##aaa#    #aaa##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##            ##\",\n      \"#              #\",\n      \"#              #\",\n      \"#              #\",\n      \"#      l       #\",\n      \"##    ###     ##\",\n      \" a            a \",\n      \" a            a \",\n      \" a            a \",\n      \"##aaa#    #aaa##\",\n      \"##   ######   ##\"\n    ],\n    [\n      \"##===######===##\",\n      \"################\",\n      \"=##############=\",\n      \"=##############=\",\n      \"=##############=\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#######l########\",\n      \"################\",\n      \"=##############=\",\n      \"=##############=\",\n      \"=##############=\",\n      \"################\",\n      \"##===######===##\"\n    ]\n  ]\n}";
+
 /// `parts/center00_1.json` from the cached jar, verbatim (2,618 B, sha256
 /// `5ade2e7903e012f38fb9e9559ccda6aa51ef4c9856d2d365b891c118acebdc54`):
 /// 16x16, six slices, 680 non-space cells. Exact census: `#` 338, `a` 126,
@@ -1922,6 +3042,125 @@ pub const CENTER00_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n 
 /// whitespace normalised to the compact style of every other carried entry.
 pub const CENTER00_2_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \")\", \"block\": \"minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"4\", \"block\": \"minecraft:spawner\", \"mob\": \"hardmobs\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}]}";
 
+/// `parts/center00_3.json` from the cached jar, verbatim (2,618 B, sha256
+/// `37672a78081c8137e87cd8e84ad111eee1cc360a5cb843f4ac7e299e23923d08`): 16x16, six slices, 771 non-space cells.
+/// Exact census: `#` 426, `a` 126, `Q` 107, `S` 97, `)` 12, `F` 2, `T` 1 -
+/// measured from the bytes. The twelve `)` cells are at (x,y,z) (13,0,14),
+/// (14,0,14), (13,1,9), (14,1,9), (13,2,10), (14,2,10), (13,3,11), (14,3,11),
+/// (13,4,12), (14,4,12), (13,5,13), (14,5,13); no `)` cell sits at local x=0
+/// or z=0. Written as an escaped literal because every brick row begins `"#`,
+/// which would close a `r#"..."#` raw string immediately.
+pub const CENTER00_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   #aaaa#   ##\",\n      \"######QSQS######\",\n      \" #SQSQSQSQSQSQSQ\",\n      \" #QSQSQSQSQSQSQS\",\n      \" #SQSQSQSQSQSQSQ\",\n      \"##QSQSQSQSQSQSQS\",\n      \"aQSQSQSQSQSQSQSQ\",\n      \"aSQSQSQSQSQSQSQS\",\n      \"aQSQSQSQSQSQSQSQ\",\n      \"aSQSQSQSQSQSQSQS\",\n      \"##SQSQSQSQSQS  Q\",\n      \" #QSQSQSQSQSQ  S\",\n      \" #SQSQSQSQSQS  Q\",\n      \" #QSQSQSQSQSQ  S\",\n      \"##SQSQSQSQSQS))Q\",\n      \"##QSQSQSQSQSQSQS\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##              \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a            )) \",\n      \"#########   Q  Q\",\n      \" a FF ###   Q  Q\",\n      \" a    ###   Q  Q\",\n      \" a    ###   Q  Q\",\n      \"### #####   Q  Q\",\n      \"##              \"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##              \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a    T          \",\n      \"#########   a))a\",\n      \" a    ###   a  a\",\n      \" a    ###   a  a\",\n      \" a    ###   a  a\",\n      \"### #####   a  a\",\n      \"##              \"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##              \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#########   a  a\",\n      \" a    ###   a))a\",\n      \" a    ###   a  a\",\n      \" a    ###   a  a\",\n      \"### #####   a  a\",\n      \"##              \"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##              \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#########   a  a\",\n      \" a    ###   a  a\",\n      \" a    ###   a))a\",\n      \" a    ###   a  a\",\n      \"### #####   a  a\",\n      \"##              \"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"################\",\n      \" ###############\",\n      \" ###############\",\n      \" ###############\",\n      \"################\",\n      \"a###############\",\n      \"a###############\",\n      \"a###############\",\n      \"a###############\",\n      \"#############  #\",\n      \" ############  #\",\n      \" ############  #\",\n      \" ############))#\",\n      \"#############  #\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the third city-centre part: the exact
+/// `CENTER00_2_PALETTE_JSON` document - every char of the part (`#` `a` `Q`
+/// `S` `)` `F` `T`) is already declared there - so no palette entry is
+/// introduced and no shared palette changes.
+pub const CENTER00_3_PALETTE_JSON: &str = CENTER00_2_PALETTE_JSON;
+
+/// `parts/center01_1.json` from the cached jar, verbatim (2,618 B, sha256
+/// `38de46acd90895e08d913eece6466967f35fd3e8fec3fc28d05002b1125c97fb`): 16x16, six slices,
+/// 649 non-space cells. Exact census: `#` 348, `a` 96, `Q` 102, `S` 102, `T` 1 -
+/// measured from the bytes. Every char is declared by the carried first-centre
+/// palette; the 96 `a` glass cells span all six layers (the in-game assertion).
+pub const CENTER01_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##SQSQSQSQSQSQSQ\",\n      \"##QSQSQSQSQSQSQS\",\n      \" #SQSQSQSQSQSQSQ\",\n      \" #QSQSQSQSQSQSQS\",\n      \" #SQSQSQSQSQSQSQ\",\n      \"##QSQSQSQSQSQSQS\",\n      \"aQSQSQSQSQSQSQSQ\",\n      \"aSQSQSQSQSQSQSQS\",\n      \"aQSQSQSQSQSQSQSQ\",\n      \"aSQSQSQSQSQSQSQS\",\n      \"##SQSQSQSQSQSQSQ\",\n      \" #QSQSQSQSQSQSQS\",\n      \" #SQSQSQSQSQSQSQ\",\n      \" #QSQSQSQSQSQSQS\",\n      \"######SQSQ######\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"##              \",\n      \"##              \",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##              \",\n      \"a               \",\n      \"a       T       \",\n      \"a               \",\n      \"a               \",\n      \"##              \",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"##              \",\n      \"##              \",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##              \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"##              \",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"##              \",\n      \"##              \",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##              \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"##              \",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"##              \",\n      \"##              \",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##              \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"##              \",\n      \" a              \",\n      \" a              \",\n      \" a              \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \" ###############\",\n      \" ###############\",\n      \" ###############\",\n      \"################\",\n      \"a###############\",\n      \"a###############\",\n      \"a###############\",\n      \"a###############\",\n      \"################\",\n      \" ###############\",\n      \" ###############\",\n      \" ###############\",\n      \"################\",\n      \"##   #aaaa#   ##\"\n    ]\n  ]\n}";
+
+/// `CENTER01_1_PALETTE_JSON` introduces no entry: every char of the part is
+/// declared verbatim by `CENTER00_1_PALETTE_JSON`, reused as an alias.
+pub const CENTER01_1_PALETTE_JSON: &str = CENTER00_1_PALETTE_JSON;
+
+/// `parts/center01_2.json` from the cached jar, verbatim (2,618 B, sha256
+/// `c1e303dd8dddcab217a8379cd47544c266b4afc44540a8dc01a06030970991e7`): 16x16,
+/// six slices, 975 non-space cells. Exact census: `#` 504, `+` 96, `:` 72,
+/// `Q` 102, `S` 102, `T` 3, `a` 96 - measured from the bytes. The `a` glass
+/// spans all six layers; the `+` (glass) and `:` (iron bars) cells sit in
+/// slices 1..4. Written as an escaped literal because every brick row begins
+/// `"#`, which would close a `r#"..."#` raw string immediately.
+pub const CENTER01_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##SQSQSQSQSQSQSQ\",\n      \"##QSQSQSQSQSQSQS\",\n      \" #SQSQSQSQSQSQSQ\",\n      \" #QSQSQSQSQSQSQS\",\n      \" #SQSQSQSQSQSQSQ\",\n      \"##QSQSQSQSQSQSQS\",\n      \"aQSQSQSQSQSQSQSQ\",\n      \"aSQSQSQSQSQSQSQS\",\n      \"aQSQSQSQSQSQSQSQ\",\n      \"aSQSQSQSQSQSQSQS\",\n      \"##SQSQSQSQSQSQSQ\",\n      \" #QSQSQSQSQSQSQS\",\n      \" #SQSQSQSQSQSQSQ\",\n      \" #QSQSQSQSQSQSQS\",\n      \"######SQSQ######\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"##              \",\n      \"##    #+:+:+:+# \",\n      \" a    ######### \",\n      \" a    #+:+:+:+# \",\n      \" a              \",\n      \"##    #+:+:+:+# \",\n      \"a     ######### \",\n      \"a     #+:+:+:+# \",\n      \"a               \",\n      \"a     #+:+:+:+# \",\n      \"##    ######### \",\n      \" a    #+:+:+:+# \",\n      \" a              \",\n      \" a              \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"##              \",\n      \"##    #+:+:+:+# \",\n      \" a   T######### \",\n      \" a    #+:+:+:+# \",\n      \" a              \",\n      \"##    #+:+:+:+# \",\n      \"a    T######### \",\n      \"a     #+:+:+:+# \",\n      \"a               \",\n      \"a     #+:+:+:+# \",\n      \"##   T######### \",\n      \" a    #+:+:+:+# \",\n      \" a              \",\n      \" a              \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"##              \",\n      \"##    #+:+:+:+# \",\n      \" a    ######### \",\n      \" a    #+:+:+:+# \",\n      \" a              \",\n      \"##    #+:+:+:+# \",\n      \"a     ######### \",\n      \"a     #+:+:+:+# \",\n      \"a               \",\n      \"a     #+:+:+:+# \",\n      \"##    ######### \",\n      \" a    #+:+:+:+# \",\n      \" a              \",\n      \" a              \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"##              \",\n      \"##    #+:+:+:+# \",\n      \" a    ######### \",\n      \" a    #+:+:+:+# \",\n      \" a              \",\n      \"##    #+:+:+:+# \",\n      \"a     ######### \",\n      \"a     #+:+:+:+# \",\n      \"a               \",\n      \"a     #+:+:+:+# \",\n      \"##    ######### \",\n      \" a    #+:+:+:+# \",\n      \" a              \",\n      \" a              \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \" ###############\",\n      \" ###############\",\n      \" ###############\",\n      \"################\",\n      \"a###############\",\n      \"a###############\",\n      \"a###############\",\n      \"a###############\",\n      \"################\",\n      \" ###############\",\n      \" ###############\",\n      \" ###############\",\n      \"################\",\n      \"##   #aaaa#   ##\"\n    ]\n  ]\n}";
+
+/// Merged palette for the second centre family's second part: the exact
+/// `CENTER01_1_PALETTE_JSON` entries plus the two chars it does not declare -
+/// `+` -> `minecraft:glass` (verbatim from `palettes/glass_full.json`, as the
+/// rail-water palette carries it) and `:` -> `minecraft:iron_bars` (verbatim
+/// from `palettes/default.json`, as the second building's palette carries it).
+/// Field names, order and values verbatim; only insignificant whitespace
+/// normalised to the compact style of every other carried entry. Every shared
+/// palette is untouched.
+pub const CENTER01_2_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \")\", \"block\": \"minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"+\",\"block\": \"minecraft:glass\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}]}";
+
+/// `parts/center10_1.json` from the cached jar, verbatim (2,618 B, sha256
+/// `02b37ee8ebdfdcd6290f971163cc09938c48db389ac9f5905ce60f07b3b7c7be`): 16x16,
+/// six slices, 648 non-space cells. Exact census: `#` 348, `Q` 102, `S` 102,
+/// `a` 96 - measured from the bytes. The `a` glass spans all six layers
+/// (8/20/20/20/20/8); every `Q` and `S` cell sits in slice 0. Written as an
+/// escaped literal because every brick row begins `"#`, which would close a
+/// `r#"..."#` raw string immediately.
+pub const CENTER10_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   #aaaa#   ##\",\n      \"######QSQS######\",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS##\",\n      \"SQSQSQSQSQSQSQSa\",\n      \"QSQSQSQSQSQSQSQa\",\n      \"SQSQSQSQSQSQSQSa\",\n      \"QSQSQSQSQSQSQSQa\",\n      \"SQSQSQSQSQSQSQ##\",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ##\",\n      \"QSQSQSQSQSQSQS##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"################\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"###############a\",\n      \"###############a\",\n      \"###############a\",\n      \"###############a\",\n      \"################\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `CENTER10_1_PALETTE_JSON` introduces no entry: every char of the part
+/// (`#` `a` `Q` `S`) is declared verbatim by `CENTER00_1_PALETTE_JSON`, reused
+/// as an alias, so no shared palette changes.
+pub const CENTER10_1_PALETTE_JSON: &str = CENTER00_1_PALETTE_JSON;
+
+/// `parts/center10_2.json` from the cached jar, verbatim (2,618 B, sha256
+/// `9a5a80e023a89126ff7698bed69d68ae342e913131b937df5d18d7dbc581d107`): 16x16, six slices.
+/// The `+` glass forms an inner box in slices 1..4 around the `Q` quartz, the
+/// two `1` spawners sit inside it in slice 1, and the `a` glass spans all six
+/// layers.
+pub const CENTER10_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   #aaaa#   ##\",\n      \"######QSQS######\",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS##\",\n      \"SQSQSQSQSQSQSQSa\",\n      \"QSQSQSQSQSQSQSQa\",\n      \"SQSQSQSQSQSQSQSa\",\n      \"QSQSQSQSQSQSQSQa\",\n      \"SQSQSQSQSQSQSQ##\",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ##\",\n      \"QSQSQSQSQSQSQS##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"   +++++++    ##\",\n      \"   +QQQQQ+     a\",\n      \"   +Q1QQQ+     a\",\n      \"   +QQQ1Q+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +++++++    ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"   +++++++    ##\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +++++++    ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"   +++++++    ##\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +++++++    ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"   +++++++    ##\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +QQQQQ+     a\",\n      \"   +++++++    ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"################\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"###############a\",\n      \"###############a\",\n      \"###############a\",\n      \"###############a\",\n      \"################\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `CENTER10_2_PALETTE_JSON` introduces no entry: every char of the part
+/// (`#` `a` `+` `1` `Q` `S`) is declared verbatim by
+/// `CENTER01_2_PALETTE_JSON` (the second centre family's merged palette: the
+/// first-centre entries plus `+` glass and `:` iron bars), reused as an alias,
+/// so no shared palette changes.
+pub const CENTER10_2_PALETTE_JSON: &str = CENTER01_2_PALETTE_JSON;
+
+/// `parts/center10_3.json` from the cached jar, verbatim (2,618 B, sha256
+/// `a4cd67ef6f6d9f6e3c6a5312c19848f74891ecddc6d96cbbf637fa73013d7e48`): 16x16, six slices.
+/// The `:` iron bars and `+` glass form the inner box in slices 1..4 around the
+/// `Q` quartz, the two `T` wall torches sit on its rim in slice 2, and the `a`
+/// glass spans all six layers.
+pub const CENTER10_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   #aaaa#   ##\",\n      \"######QSQS######\",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS##\",\n      \"SQSQSQSQSQSQSQSa\",\n      \"QSQSQSQSQSQSQSQa\",\n      \"SQSQSQSQSQSQSQSa\",\n      \"QSQSQSQSQSQSQSQa\",\n      \"SQSQSQSQSQSQSQ##\",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ##\",\n      \"QSQSQSQSQSQSQS##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"  ###   ###   ##\",\n      \"  +#+   +#+    a\",\n      \"  :#:   :#:    a\",\n      \"  +#+   +#+    a\",\n      \"  :#:   :#:    a\",\n      \"  +#+   +#+   ##\",\n      \"  :#:   :#:   a \",\n      \"  +#+   +#+   a \",\n      \"  :#:   :#:   a \",\n      \"  +#+   +#+   ##\",\n      \"  ###   ###   ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"   T     T    a \",\n      \"  ###   ###   ##\",\n      \"  +#+   +#+    a\",\n      \"  :#:   :#:    a\",\n      \"  +#+   +#+    a\",\n      \"  :#:   :#:    a\",\n      \"  +#+   +#+   ##\",\n      \"  :#:   :#:   a \",\n      \"  +#+   +#+   a \",\n      \"  :#:   :#:   a \",\n      \"  +#+   +#+   ##\",\n      \"  ###   ###   ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"  ###   ###   ##\",\n      \"  +#+   +#+    a\",\n      \"  :#:   :#:    a\",\n      \"  +#+   +#+    a\",\n      \"  :#:   :#:    a\",\n      \"  +#+   +#+   ##\",\n      \"  :#:   :#:   a \",\n      \"  +#+   +#+   a \",\n      \"  :#:   :#:   a \",\n      \"  +#+   +#+   ##\",\n      \"  ###   ###   ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"  ###   ###   ##\",\n      \"  +#+   +#+    a\",\n      \"  :#:   :#:    a\",\n      \"  +#+   +#+    a\",\n      \"  :#:   :#:    a\",\n      \"  +#+   +#+   ##\",\n      \"  :#:   :#:   a \",\n      \"  +#+   +#+   a \",\n      \"  :#:   :#:   a \",\n      \"  +#+   +#+   ##\",\n      \"  ###   ###   ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"################\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"###############a\",\n      \"###############a\",\n      \"###############a\",\n      \"###############a\",\n      \"################\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `CENTER10_3_PALETTE_JSON` introduces no entry: every char of the part
+/// (`#` `a` `+` `:` `Q` `S` `T`) is declared verbatim by
+/// `CENTER01_2_PALETTE_JSON` (the second centre family's merged palette: the
+/// first-centre entries plus `+` glass, `:` iron bars and `T` wall torches),
+/// reused as an alias, so no shared palette changes.
+pub const CENTER10_3_PALETTE_JSON: &str = CENTER01_2_PALETTE_JSON;
+
+/// The third centre family's fourth part, `center10_4.json`, carried verbatim
+/// from the cached jar (2,618 B, sha256
+/// `aba2a829422e5f73613ac1ad64f5a83d20fef4a3722c4d382eec58fae2b7bd80`): 16x16, six slices.
+/// The `+` glass forms the inner box in slices 1..4 around the `Q` quartz, with
+/// the two `4` spawners and four `C` chests in its wall, the two `T` wall
+/// torches on the rim in slice 2, and the `a` glass spanning all six layers.
+pub const CENTER10_4_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"##   #aaaa#   ##\",\n      \"######QSQS######\",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS##\",\n      \"SQSQSQSQSQSQSQSa\",\n      \"QSQSQSQSQSQSQSQa\",\n      \"SQSQSQSQSQSQSQSa\",\n      \"QSQSQSQSQSQSQSQa\",\n      \"SQSQSQSQSQSQSQ##\",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ##\",\n      \"QSQSQSQSQSQSQS##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"   ########   ##\",\n      \"   ++++4CC#    a\",\n      \"          #    a\",\n      \"          #    a\",\n      \"   ++++4CC#    a\",\n      \"   ########   ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"       T      a \",\n      \"   ########   ##\",\n      \"   +++++++#    a\",\n      \"          #    a\",\n      \"          #    a\",\n      \"   +++++++#    a\",\n      \"   ########   ##\",\n      \"       T      a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"   ########   ##\",\n      \"   +++++++#    a\",\n      \"          #    a\",\n      \"          #    a\",\n      \"   +++++++#    a\",\n      \"   ########   ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"##aaa#    #aaa##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"   ########   ##\",\n      \"   +++++++#    a\",\n      \"          #    a\",\n      \"          #    a\",\n      \"   +++++++#    a\",\n      \"   ########   ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"              ##\"\n    ],\n    [\n      \"##   #aaaa#   ##\",\n      \"################\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"###############a\",\n      \"###############a\",\n      \"###############a\",\n      \"###############a\",\n      \"################\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the fourth part of the third centre family: the exact
+/// `CENTER01_2_PALETTE_JSON` document (every shared declaration byte-identical)
+/// plus the two entries `4` spawner and `C` chest copied verbatim from
+/// `CENTER00_2_PALETTE_JSON`, the only carried palette that declares them. No
+/// shared palette is changed; a unit test pins the merge.
+pub const CENTER10_4_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \")\", \"block\": \"minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"+\",\"block\": \"minecraft:glass\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}, {\"char\": \"4\", \"block\": \"minecraft:spawner\", \"mob\": \"hardmobs\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}]}";
+
+/// The fourth centre family's first part, `center11_1.json`, carried verbatim
+/// from the cached jar (2,618 B, sha256
+/// `bf82d42471c20310639286fec912be01863254ba9122efa9b7775950deaeae7f`): 16x16, six
+/// slices, 492 non-space cells. Exact census: `#` 248, `:` 44, `Q` 52, `S` 52,
+/// `a` 96. The `Q` quartz and `S` double slabs alternate on the floor (slice 0),
+/// the `:` iron bars form one square ring in slice 1, the `#` stonebrick walls
+/// stand on slices 0 and 5 with 20 cells in each middle slice, and the `a` glass
+/// spans all six layers (8/20/20/20/20/8).
+pub const CENTER11_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"SQSQSQSQSQSQSQ##\",\n      \"Q          SQS##\",\n      \"S          QSQ# \",\n      \"Q          SQS# \",\n      \"S          QSQ# \",\n      \"Q          SQS##\",\n      \"S          QSQSa\",\n      \"Q          SQSQa\",\n      \"S          QSQSa\",\n      \"Q          SQSQa\",\n      \"S          QSQ##\",\n      \"QSQSQSQSQSQSQS# \",\n      \"SQSQSQSQSQSQSQ# \",\n      \"QSQSQSQSQSQSQS# \",\n      \"######SQSQ######\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"::::::::::::  ##\",\n      \":          :  ##\",\n      \":          :  a \",\n      \":          :  a \",\n      \":          :  a \",\n      \":          :  ##\",\n      \":          :   a\",\n      \":          :   a\",\n      \":          :   a\",\n      \":          :   a\",\n      \":          :  ##\",\n      \"::::::::::::  a \",\n      \"              a \",\n      \"              a \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"              ##\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"              ##\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"              ##\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"              ##\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"              ##\",\n      \"              a \",\n      \"              a \",\n      \"              a \",\n      \"##aaa#    #aaa##\",\n      \"##   #aaaa#   ##\"\n    ],\n    [\n      \"################\",\n      \"#          #####\",\n      \"#          #### \",\n      \"#          #### \",\n      \"#          #### \",\n      \"#          #####\",\n      \"#          ####a\",\n      \"#          ####a\",\n      \"#          ####a\",\n      \"#          ####a\",\n      \"#          #####\",\n      \"############### \",\n      \"############### \",\n      \"############### \",\n      \"################\",\n      \"##   #aaaa#   ##\"\n    ]\n  ]\n}";
+
+/// `CENTER11_1_PALETTE_JSON` introduces no entry: every char of the part
+/// (`#` `:` `Q` `S` `a`) is declared verbatim by `CENTER01_2_PALETTE_JSON`
+/// (the second centre family's merged palette), reused as an alias, so no
+/// shared palette changes.
+pub const CENTER11_1_PALETTE_JSON: &str = CENTER01_2_PALETTE_JSON;
+
 /// `parts/library10_2.json` from the cached jar, verbatim (2,618 B, sha256
 /// `e52c4556d19cf3eb5617161852cba5a0f632f7b5794a6acc3e888976d5fcc30b`):
 /// 16x16, six slices, 680 non-space cells. Exact census: `#` 361, `Q` 144,
@@ -1939,6 +3178,150 @@ pub const LIBRARY_10_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\
 /// Field names, order and values verbatim; only insignificant whitespace
 /// normalised to the compact style of every other carried entry.
 pub const LIBRARY_10_2_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \")\", \"block\": \"minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"4\", \"block\": \"minecraft:spawner\", \"mob\": \"hardmobs\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}, {\"char\": \"-\", \"block\": \"minecraft:oak_pressure_plate\"}, {\"char\": \".\", \"block\": \"minecraft:oak_fence\"}]}";
+
+/// The second library part, `library10_3.json`, carried verbatim from the
+/// cached jar (2,618 B, sha256
+/// `ed29c078d35a118709250d92605361753f18f0adda1a8c949ed567b309a2df7f`): 16x16, six
+/// slices, 727 non-space cells. Exact census: `#` 361, `Q` 144, `L` 84, `a` 75,
+/// `S` 56, `%` 4, `T` 2, `C` 1 - measured from the bytes. The four `%` cells
+/// are at (x,y,z) (11,1,6), (4,1,10), (5,4,4) and (8,4,6); every one resolves
+/// to `minecraft:air` under the deterministic pick of the 40/1000 weighted
+/// cobweb/air list. Written as an escaped literal because every brick row
+/// begins `"#`, which would close a raw string.
+pub const LIBRARY_10_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"#############SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL%   a\",\n      \"               #\",\n      \"     LLLLLLC   a\",\n      \"               a\",\n      \"    %LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"    TLLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               #\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"    TLLLLLL    #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               #\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"################\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"     %         #\",\n      \"               #\",\n      \"        %      #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// The third library part, `library10_4.json`, carried verbatim from the
+/// jar: measured byte-identical to `library10_3` (2,618 B, sha256
+/// `ed29c078…`) in both cached jars at the gate.
+pub const LIBRARY_10_4_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"#############SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL%   a\",\n      \"               #\",\n      \"     LLLLLLC   a\",\n      \"               a\",\n      \"    %LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"    TLLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               #\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"    TLLLLLL    #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               #\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"     LLLLLL    a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"################\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"     %         #\",\n      \"               #\",\n      \"        %      #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the second library part: the exact
+/// `CENTER00_2_PALETTE_JSON` document (every shared declaration
+/// byte-identical) plus the one `%` weighted entry (`minecraft:cobweb` 40 /
+/// `minecraft:air` 1000) copied verbatim from the jar's `palettes/common.json`,
+/// which `BUILDING_3_4_PALETTE_JSON` already carries. No shared palette is
+/// changed; a unit test pins the merge.
+pub const LIBRARY_10_3_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \")\", \"block\": \"minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"4\", \"block\": \"minecraft:spawner\", \"mob\": \"hardmobs\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}, {\"char\": \"%\", \"blocks\": [{\"random\": 40, \"block\": \"minecraft:cobweb\"}, {\"random\": 1000, \"block\": \"minecraft:air\"}]}]}";
+
+/// Every char of `library10_4` is declared by the identical part's carried
+/// palette, so it is that document verbatim and no shared palette changes.
+pub const LIBRARY_10_4_PALETTE_JSON: &str = LIBRARY_10_3_PALETTE_JSON;
+
+/// The fourth library part, `library10_5.json`, carried verbatim from the
+/// cached jar (2,618 B, sha256
+/// `19ab8c80cbe19f76451ac06868a7e46af23bc20a70ac7a0371536a13e29ca11a`): 16x16,
+/// six slices, 1,038 non-space cells. Exact census: `#` 711, `Q` 144, `a` 75,
+/// `S` 56, `L` 33, `F` 6, `1` 3, `C` 4, `%` 4, `4` 1, `T` 1 - measured from the
+/// bytes, and not a twin of the earlier library parts. The four `%` cells are at
+/// (x,y,z) (5,4,7), (8,4,7), (5,4,11) and (8,4,11); every one resolves to
+/// `minecraft:air` under the deterministic pick of the 40/1000 weighted
+/// cobweb/air list. Written as an escaped literal because every brick row
+/// begins `"#`, which would close a raw string.
+pub const LIBRARY_10_5_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"#############SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"    FLLLLF     a\",\n      \"  ##########   a\",\n      \"  #1######1#   a\",\n      \"  ##########   a\",\n      \"  ###C C ###F  #\",\n      \"  ###    ###L  a\",\n      \"  ###  C ###L  a\",\n      \"         ###L  a\",\n      \"  ###   C###F  a\",\n      \"  ##########   #\",\n      \"  #4######1#   a\",\n      \"  ##########   a\",\n      \"    FLLLLF     a\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"   T LLLL      a\",\n      \"  ##########   a\",\n      \"  ##########   a\",\n      \"  ##########   a\",\n      \"  ###    ###   #\",\n      \"  ###    ###L  a\",\n      \"  ###    ###L  a\",\n      \"         ###L  a\",\n      \"  ###    ###   a\",\n      \"  ##########   #\",\n      \"  ##########   a\",\n      \"  ##########   a\",\n      \"     LLLL      a\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"     LLLL      a\",\n      \"  ##########   a\",\n      \"  ##########   a\",\n      \"  ##########   a\",\n      \"  ###    ###   #\",\n      \"  ###    ###L  a\",\n      \"  ###    ###L  a\",\n      \"  ###    ###L  a\",\n      \"  ###    ###   a\",\n      \"  ##########   #\",\n      \"  ##########   a\",\n      \"  ##########   a\",\n      \"     LLLL      a\"\n    ],\n    [\n      \"################\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"  ##########   #\",\n      \"  ##########   #\",\n      \"  ##########   #\",\n      \"  ###%  %###   #\",\n      \"  ###    ###   #\",\n      \"  ###    ###   #\",\n      \"  ###    ###   #\",\n      \"  ###%  %###   #\",\n      \"  ##########   #\",\n      \"  ##########   #\",\n      \"  ##########   #\",\n      \"               #\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Every char of `library10_5` (`#` `a` `S` `Q` `L` `F` `1` `4` `C` `T` `%`) is
+/// declared by the merged library palette (`CENTER00_2_PALETTE_JSON` plus the
+/// one `%` entry), so it is that document verbatim and no shared palette changes.
+pub const LIBRARY_10_5_PALETTE_JSON: &str = LIBRARY_10_3_PALETTE_JSON;
+
+/// The fifth library part, `library10_1.json`, carried verbatim from the jar
+/// (2,618 B, sha256 `c26cdd14…`): 16x16, six slices, 676 non-space cells -
+/// `#` 361 stonebrick variants, `Q` 144 quartz blocks, `a` 75 glass, `S` 56
+/// double slabs, `L` 36 bookshelves, `T` 2 wall torches and `%` 2 weighted
+/// cobweb/air cells that both resolve to air.
+pub const LIBRARY_10_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"#############SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"     LLLL      a\",\n      \"               a\",\n      \"     LLLL      a\",\n      \"               #\",\n      \"     LLLL      a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"    TLLLL      a\",\n      \"               a\",\n      \"     LLLL      a\",\n      \"               #\",\n      \"    TLLLL      a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"aaa#aaaa#aaaa#aa\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"     LLLL      a\",\n      \"               a\",\n      \"     LLLL      a\",\n      \"               #\",\n      \"     LLLL      a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"               a\",\n      \"               a\"\n    ],\n    [\n      \"################\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"       %%      #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Every char of `library10_1` (`#` `Q` `a` `S` `L` `T` `%`) is declared by
+/// the merged library palette (`CENTER00_2_PALETTE_JSON` plus the one
+/// weighted `%` entry), so no entry is introduced and no shared palette
+/// changes.
+pub const LIBRARY_10_1_PALETTE_JSON: &str = LIBRARY_10_3_PALETTE_JSON;
+
+/// The sixth library part, `parts/library11_1.json` from the cached jar,
+/// embedded byte-identically (2,618 B, sha256 `8aa5857d…`): 16x16, six slices,
+/// 688 non-space cells - `#` 361 stonebrick variants, `Q` 144 quartz blocks,
+/// `a` 75 glass, `S` 56 double slabs, `L` 48 bookshelves, `T` 2 wall torches and
+/// `%` 2 weighted cobweb/air cells that both resolve to air. Not a twin of the
+/// earlier library parts.
+pub const LIBRARY_11_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"#############SS#\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"################\"\n    ],\n    [\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"      LLLL     #\",\n      \"               a\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"aaa#aaaa#aaaa#aa\"\n    ],\n    [\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"     TLLLL     a\",\n      \"               a\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"      LLLL     #\",\n      \"               a\",\n      \"     TLLLL     a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"aaa#aaaa#aaaa#aa\"\n    ],\n    [\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"      LLLL     #\",\n      \"               a\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"aaa#aaaa#aaaa#aa\"\n    ],\n    [\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"      %        #\",\n      \"               #\",\n      \"       %       #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Every char of `library11_1` (`#` `%` `L` `Q` `S` `T` `a`) is declared by
+/// the merged library palette (`CENTER00_2_PALETTE_JSON` plus the one
+/// weighted `%` entry), so no entry is introduced and no shared palette
+/// changes.
+pub const LIBRARY_11_1_PALETTE_JSON: &str = LIBRARY_10_3_PALETTE_JSON;
+
+/// The seventh library part, `parts/library11_2.json` from the cached jar,
+/// embedded byte-identically (2,618 B, sha256 `48735d17…`): 16x16, six slices,
+/// 708 non-space cells - `#` 361 stonebrick variants, `Q` 176 quartz blocks,
+/// `a` 75 glass, `S` 56 double slabs, `L` 32 bookshelves, `T` 2 north-facing
+/// wall torches and `%` 6 weighted cobweb/air cells: the decoder's
+/// deterministic pick makes (7,4,6) a cobweb and the other five air. Not a
+/// twin of the earlier library parts.
+pub const LIBRARY_11_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"QQQQQQQQQQQQ#SS#\",\n      \"#############SS#\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"SSSSSSSSSSSSSSS#\",\n      \"################\"\n    ],\n    [\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"      LLLL     a\",\n      \"      QQQQ     a\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"      LLLL     #\",\n      \"      QQQQ     a\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"aaa#aaaa#aaaa#aa\"\n    ],\n    [\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"     TLLLL     a\",\n      \"      QQQQ     a\",\n      \"      LLLL     a\",\n      \"               a\",\n      \"      LLLL     #\",\n      \"      QQQQ     a\",\n      \"     TLLLL     a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"aaa#aaaa#aaaa#aa\"\n    ],\n    [\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"      QQQQ     a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"      QQQQ     a\",\n      \"               a\",\n      \"               a\",\n      \"               a\",\n      \"               #\",\n      \"               a\",\n      \"aaa#aaaa#aaaa#aa\"\n    ],\n    [\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"         %     #\",\n      \"      QQQQ     #\",\n      \"       %%      #\",\n      \"               #\",\n      \"               #\",\n      \"      QQQQ%    #\",\n      \"      %        #\",\n      \"               #\",\n      \"               #\",\n      \"               #\",\n      \"   %           #\",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Every char of `library11_2` (`#` `%` `L` `Q` `S` `T` `a`) is declared by
+/// the merged library palette (`CENTER00_2_PALETTE_JSON` plus the one `%`
+/// entry), so no entry is introduced and no shared palette changes.
+pub const LIBRARY_11_2_PALETTE_JSON: &str = LIBRARY_10_3_PALETTE_JSON;
+
+/// The eighth library part, `parts/library00_1.json` from the cached jar
+/// (2,618 B, sha256
+/// `68c356bbe0bacc1b9ab80ce3e5cdb529ef7f8f12dd19f5b3e64acaffa4633e07`): 16x16,
+/// six slices, 697 non-space cells. Exact census: `#` 351, `Q` 134, `a` 75,
+/// `S` 56, `:` 30, `L` 24, `)` 12, `w` 10, `%` 3, `T` 2 - measured from the
+/// bytes. It is not a twin of any earlier library part (a sha diff against
+/// every `library*.json` in the jar finds only itself).
+pub const LIBRARY_00_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"################\",\n      \"#SSSSSSSSSSSSSSS\",\n      \"#SSSSSSSSSSSSSSS\",\n      \"#SS#############\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQ  Q\",\n      \"#SS#QQQQQQQQQ  Q\",\n      \"#SS#QQQQQQQQQ  Q\",\n      \"#SS#QQQQQQQQQ  Q\",\n      \"#SS#QQQQQQQQQ))Q\",\n      \"#SS#QQQQQQQQQQQQ\"\n    ],\n    [\n      \"aa#aaaa#aaaa#aaa\",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"#               \",\n      \"a               \",\n      \"a            )) \",\n      \"a           w  w\",\n      \"a           w  w\",\n      \"#           w  w\",\n      \"a           w  w\",\n      \"a           w  w\",\n      \"a               \"\n    ],\n    [\n      \"aa#aaaa#aaaa#aaa\",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a      LLLLT    \",\n      \"a               \",\n      \"a      LLLLT    \",\n      \"#               \",\n      \"a               \",\n      \"a               \",\n      \"a           :)):\",\n      \"a           :  :\",\n      \"#           :  :\",\n      \"a           :  :\",\n      \"a           :  :\",\n      \"a               \"\n    ],\n    [\n      \"aa#aaaa#aaaa#aaa\",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"#               \",\n      \"a               \",\n      \"a               \",\n      \"a           :  :\",\n      \"a           :)):\",\n      \"#           :  :\",\n      \"a           :  :\",\n      \"a           :  :\",\n      \"a               \"\n    ],\n    [\n      \"################\",\n      \"#        %      \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#          %:  :\",\n      \"#           :  :\",\n      \"#           :)):\",\n      \"#          %:  :\",\n      \"#           :  :\",\n      \"#               \"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"#############  #\",\n      \"#############  #\",\n      \"#############  #\",\n      \"#############))#\",\n      \"#############  #\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the eighth library part: the exact
+/// `LIBRARY_10_3_PALETTE_JSON` document (every shared declaration
+/// byte-identical) plus the two entries it does not declare - `w`
+/// (`minecraft:cobblestone_wall`) and `:` (`minecraft:iron_bars`) - copied
+/// verbatim from the jar's `palettes/default.json`. No shared palette changes;
+/// a unit test pins the merge.
+pub const LIBRARY_00_1_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \")\", \"block\": \"minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"4\", \"block\": \"minecraft:spawner\", \"mob\": \"hardmobs\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}, {\"char\": \"%\", \"blocks\": [{\"random\": 40, \"block\": \"minecraft:cobweb\"}, {\"random\": 1000, \"block\": \"minecraft:air\"}]}, {\"char\": \"w\", \"block\": \"minecraft:cobblestone_wall\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}]}";
+
+/// The ninth library part, `parts/library01_1.json` from the cached jar
+/// (2,618 B, sha256 `383e176e0bcc072e0a35347f4aaa6a29cc7c8edcb32b76c67efc9dae4abd2ced`):
+/// 16x16, six slices, 691 non-space cells. Every one of its chars (`#` `%` `L`
+/// `Q` `S` `T` `a`) is declared by the carried merged library palette, so no
+/// shared palette changes. Kept as an escaped literal: every brick row begins
+/// `"#`, which would close an `r#"..."#` raw string.
+pub const LIBRARY_01_1_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#############\",\n      \"#SSSSSSSSSSSSSSS\",\n      \"#SSSSSSSSSSSSSSS\",\n      \"################\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#       %       \",\n      \"a      LLLL     \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"a        %%     \",\n      \"#      LLLL     \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"a      %%       \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a      LLLLT    \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"a               \",\n      \"#      LLLL     \",\n      \"a               \",\n      \"a      LLLLT    \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a      LLLL     \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"a               \",\n      \"#      LLLL     \",\n      \"a               \",\n      \"a      LLLL     \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `library01_1`'s palette: the carried merged library palette verbatim (all
+/// seven chars of the part are already declared there).
+pub const LIBRARY_01_1_PALETTE_JSON: &str = LIBRARY_10_3_PALETTE_JSON;
+
+/// `parts/library01_2.json` from the cached jar, verbatim (2,618 B, sha256
+/// `333922725b9ae38c69592d8c6020f9a0d0b5b44700fb0ccabcc484ea18944053`):
+/// 16x16, no `refpalette`, six slices, every row 16 chars. Its exact non-space
+/// census is `#` 361, `Q` 164, `a` 75, `S` 56, `L` 16 and `*` 4 (676 cells; 860
+/// spaces). Kept as an escaped literal: every brick row begins `"#`, which would
+/// close an `r#"..."#` raw string.
+pub const LIBRARY_01_2_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#############\",\n      \"#SSSSSSSSSSSSSSS\",\n      \"#SSSSSSSSSSSSSSS\",\n      \"################\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a      LLLL     \",\n      \"a     QQQQQQ    \",\n      \"a     QLLLLQ    \",\n      \"a     Q    Q    \",\n      \"#               \",\n      \"a     Q    Q    \",\n      \"a     QLLLLQ    \",\n      \"a     QQQQQQ    \",\n      \"a      LLLL     \",\n      \"#               \",\n      \"a               \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a      **       \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a               \",\n      \"a        * *    \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// `library01_2`'s palette: the carried merged library palette verbatim (all
+/// six chars of the part are already declared there).
+pub const LIBRARY_01_2_PALETTE_JSON: &str = LIBRARY_10_3_PALETTE_JSON;
+
+/// `parts/library01_3.json` from the cached jar, verbatim (2,618 B, sha256
+/// `202b32eddf309481129b52fa5a397e7f972337ae0d54d8eda24fc3b5791034f3`):
+/// 16x16, no `refpalette`, six slices, every row 16 chars. Its exact non-space
+/// census is `#` 395, `Q` 144, `a` 75, `S` 56, `:` 36, `L` 18, `F` 1 and `T` 1
+/// (726 cells; 810 spaces). Not a twin of any of the 207 part files. Kept as an
+/// escaped literal: every brick row begins `"#`, which would close an
+/// `r#"..."#` raw string.
+pub const LIBRARY_01_3_PART_JSON: &str = "{\n  \"xsize\": 16,\n  \"zsize\": 16,\n  \"slices\": [\n    [\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#QQQQQQQQQQQQ\",\n      \"#SS#############\",\n      \"#SSSSSSSSSSSSSSS\",\n      \"#SSSSSSSSSSSSSSS\",\n      \"################\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"###:::::::###   \",\n      \"a               \",\n      \"a   LLL     #   \",\n      \"a           :   \",\n      \"a   LLL     :   \",\n      \"#           #   \",\n      \"a F         #   \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"###:::::::###   \",\n      \"a               \",\n      \"a   LLL     #   \",\n      \"a           :   \",\n      \"a   LLLT    :   \",\n      \"#           #   \",\n      \"a           #   \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"#               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"a               \",\n      \"###:::::::###   \",\n      \"a           #   \",\n      \"a   LLL     #   \",\n      \"a           :   \",\n      \"a   LLL     :   \",\n      \"#           #   \",\n      \"a           #   \",\n      \"aa#aaaa#aaaa#aaa\"\n    ],\n    [\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"#               \",\n      \"###:::::::###   \",\n      \"#           #   \",\n      \"#           #   \",\n      \"#           :   \",\n      \"#           :   \",\n      \"#           #   \",\n      \"#           #   \",\n      \"################\"\n    ],\n    [\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\",\n      \"################\"\n    ]\n  ]\n}";
+
+/// Merged palette for the eleventh library part: the exact
+/// `LIBRARY_10_3_PALETTE_JSON` document (every shared declaration
+/// byte-identical) plus the one entry it does not declare - `:`
+/// (`minecraft:iron_bars`) - copied verbatim from the jar's
+/// `palettes/default.json`. No shared palette changes; a unit test pins the
+/// merge.
+pub const LIBRARY_01_3_PALETTE_JSON: &str = "{\"palette\": [{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"a\", \"block\": \"minecraft:glass\"}, {\"char\": \"@\", \"frompalette\": \"#\"}, {\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}, {\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}, {\"char\": \"F\", \"blocks\": [{\"random\": 25, \"block\": \"minecraft:furnace[facing=north]\"}, {\"random\": 20, \"block\": \"minecraft:crafting_table\"}, {\"random\": 7, \"block\": \"minecraft:brewing_stand\"}, {\"random\": 6, \"block\": \"minecraft:anvil[facing=north]\"}, {\"random\": 5, \"block\": \"minecraft:cauldron\"}, {\"random\": 2, \"block\": \"minecraft:enchanting_table\"}, {\"random\": 1000, \"block\": \"minecraft:cobweb\"}]}, {\"char\": \"D\", \"block\": \"minecraft:dirt\"}, {\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}, {\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}, {\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}, {\"char\": \" \", \"block\": \"minecraft:air\"}, {\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \"S\", \"block\": \"minecraft:smooth_stone_slab[type=double]\", \"damaged\": \"minecraft:iron_bars\"}, {\"char\": \")\", \"block\": \"minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]\"}, {\"char\": \"4\", \"block\": \"minecraft:spawner\", \"mob\": \"hardmobs\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}, {\"char\": \"%\", \"blocks\": [{\"random\": 40, \"block\": \"minecraft:cobweb\"}, {\"random\": 1000, \"block\": \"minecraft:air\"}]}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}]}";
 
 /// `parts/shopping_open01_1.json` from the cached jar, verbatim (2,697 B, sha256
 /// `c16f5ff65b9a32b168b8c5bb5edfbdaa970a994bc1434f4a35679b30b4a4ed5d`):
@@ -6242,6 +7625,8287 @@ mod street_t_tests {
                 .count(),
             128,
             "the straight street writes 128 double slabs"
+        );
+    }
+}
+
+#[cfg(test)]
+mod street_all_tests {
+    use super::*;
+
+    /// The street-all sibling of `street_straight`/`street_t`:
+    /// `parts/street_all.json` (478 B, sha256 `7844aaac…c239`),
+    /// `xsize: 16`, `zsize: 16`, no `refpalette`, one slice, 256
+    /// non-space cells. Census and rim arithmetic re-derived from the
+    /// jar bytes in `streetall/gate.log`.
+    #[test]
+    fn embedded_street_all_part_has_one_16x16_layer() {
+        let part =
+            Part::from_json(&parse_json(STREET_ALL_PART_JSON).expect("jar street_all part parses"))
+                .expect("jar street_all part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('S'), 192, "192 street cells");
+        assert_eq!(census('b'), 64, "64 border cells");
+
+        // Rim arithmetic behind the in-game 208: eight `S` cells at local
+        // x=0 (world x=16 from chunk (1,0)), eight at local z=0 (world
+        // z=16 from chunk (0,1)), and the corner (0,0) is `b`, so it adds
+        // nothing: 192 + 8 + 8 = 208.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'S')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 192, "192 S cells collected");
+        assert_eq!(
+            slab.iter().filter(|(dx, _, _)| *dx == 0).count(),
+            8,
+            "8 S cells at local x=0 give the x=16 rim"
+        );
+        assert_eq!(
+            slab.iter().filter(|(_, _, dz)| *dz == 0).count(),
+            8,
+            "8 S cells at local z=0 give the z=16 rim"
+        );
+        assert_eq!(slab[0], (4, 0, 0), "the first S cell is at (4,0,0)");
+        let corner = part.slices[0][0].chars().next().expect("corner char");
+        assert_eq!(corner, 'b', "the (0,0) corner is b, so it adds no slab");
+    }
+
+    /// Every `S` cell resolves through the already-carried street palette
+    /// to the double smooth-stone slab; every `b` to structure_void.
+    #[test]
+    fn street_all_s_resolves_to_192_double_slabs() {
+        let placements = decode_city(STREET_ALL_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street_all part decodes");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 192, "the 192 S cells resolve to double slabs");
+        for p in &slabs {
+            assert_eq!(p.dy, 0, "every S cell sits in slice 0");
+            assert_eq!(
+                p.properties,
+                vec![("type".to_string(), "double".to_string())],
+                "the S entry keeps the jar type=double property"
+            );
+        }
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            64,
+            "the 64 b cells resolve to structure_void"
+        );
+        // Differential: street_t writes 160 slabs at its own band (y=34);
+        // this part writes 192 at y=35.
+        let street_t = decode_city(STREET_T_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street_t part decodes");
+        assert_eq!(
+            street_t
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            160,
+            "the street-T part writes 160 double slabs"
+        );
+    }
+}
+
+#[cfg(test)]
+mod street_none_tests {
+    use super::*;
+
+    /// The first of the remaining street family:
+    /// `parts/street_none.json` (478 B, sha256
+    /// `2f8dd6b1a571a97eac962399190bb155af3ac7835fecc2d050af75c2c885ac45`),
+    /// `xsize: 16`, `zsize: 16`, no `refpalette`, one slice, 256
+    /// non-space cells. Census and rim arithmetic re-derived from the
+    /// jar bytes in `streetnone/gate-facts.log`.
+    #[test]
+    fn embedded_street_none_part_has_one_16x16_layer() {
+        let part = Part::from_json(
+            &parse_json(STREET_NONE_PART_JSON).expect("jar street_none part parses"),
+        )
+        .expect("jar street_none part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('S'), 64, "64 street cells");
+        assert_eq!(census('b'), 192, "192 border cells");
+
+        // Rim arithmetic behind the in-game 64: the S cells occupy local
+        // x=4..11 and z=4..11, so no S cell sits at local x=0 or z=0 and the
+        // inclusive 17x17 fill window adds no rim copy: 64 in-chunk + 0.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'S')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 64, "64 S cells collected");
+        assert_eq!(
+            slab.iter().filter(|(dx, _, _)| *dx == 0).count(),
+            0,
+            "no S cell at local x=0, so the x=16 rim adds no slab"
+        );
+        assert_eq!(
+            slab.iter().filter(|(_, _, dz)| *dz == 0).count(),
+            0,
+            "no S cell at local z=0, so the z=16 rim adds no slab"
+        );
+        assert_eq!(slab[0], (4, 0, 4), "the first S cell is at (4,0,4)");
+        let corner = part.slices[0][0].chars().next().expect("corner char");
+        assert_eq!(corner, 'b', "the (0,0) corner is b");
+    }
+
+    /// Every `S` cell resolves through the already-carried street palette
+    /// to the double smooth-stone slab; every `b` to structure_void.
+    #[test]
+    fn street_none_s_resolves_to_64_double_slabs() {
+        let placements = decode_city(STREET_NONE_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street_none part decodes");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 64, "the 64 S cells resolve to double slabs");
+        for p in &slabs {
+            assert_eq!(p.dy, 0, "every S cell sits in slice 0");
+            assert_eq!(
+                p.properties,
+                vec![("type".to_string(), "double".to_string())],
+                "the S entry keeps the jar type=double property"
+            );
+        }
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            192,
+            "the 192 b cells resolve to structure_void"
+        );
+        // Differential: street_all writes 192 slabs; this part writes 64.
+        let street_all = decode_city(STREET_ALL_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street_all part decodes");
+        assert_eq!(
+            street_all
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            192,
+            "the street-all part writes 192 double slabs"
+        );
+    }
+}
+
+/// The second of the remaining street family: `parts/street_full.json`
+/// (478 B, sha256 `9d073111…`) is a 16x16 single layer whose perimeter is
+/// the street slab `S` and whose 14x14 interior is `B`. `B` is the jar
+/// `default.json` bricks entry, which `STREET_PALETTE_JSON` does not
+/// declare, so `STREET_FULL_PALETTE_JSON` is that document plus the one
+/// entry; no shared palette changes.
+#[cfg(test)]
+mod street_full_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate (`streetfull/gate-facts.log`):
+    /// 16x16, one slice, 256 non-space cells, census `S` 60 and `B` 196.
+    #[test]
+    fn embedded_street_full_part_has_one_16x16_layer() {
+        let part = Part::from_json(
+            &parse_json(STREET_FULL_PART_JSON).expect("jar street_full part parses"),
+        )
+        .expect("jar street_full part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('S'), 60, "60 street cells");
+        assert_eq!(census('B'), 196, "196 bricks cells");
+
+        // Rim arithmetic behind the in-game 93: the S ring touches every
+        // rim (16 S cells at local x=0, 16 at local z=0, 1 corner), so the
+        // inclusive 17x17 fill window counts 60 + 16 + 16 + 1.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'S')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 60, "60 S cells collected");
+        let x0 = slab.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let z0 = slab.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let corner = slab
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(x0, 16, "16 S cells at local x=0, so the x=16 rim adds 16");
+        assert_eq!(z0, 16, "16 S cells at local z=0, so the z=16 rim adds 16");
+        assert_eq!(
+            corner, 1,
+            "the (0,0) corner is counted by both rims once more"
+        );
+        assert_eq!(
+            slab.len() + x0 + z0 + corner,
+            93,
+            "the 17x17 window slab count"
+        );
+        assert_eq!(
+            part.slices[0][0].chars().next(),
+            Some('S'),
+            "the (0,0) corner is S"
+        );
+        assert_eq!(
+            part.slices[0][1].chars().next(),
+            Some('S'),
+            "the (0,1) edge is S"
+        );
+        assert_eq!(
+            part.slices[0][1].chars().nth(1),
+            Some('B'),
+            "the (1,1) cell is B"
+        );
+    }
+
+    /// Every `S` cell resolves through the merged palette to the double
+    /// smooth-stone slab; every `B` to bricks.
+    #[test]
+    fn street_full_chars_resolve_to_60_slabs_and_196_bricks() {
+        let placements = decode_city(STREET_FULL_PART_JSON, STREET_FULL_PALETTE_JSON)
+            .expect("the embedded jar street_full part and merged palette decode");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 60, "the 60 S cells resolve to double slabs");
+        for p in &slabs {
+            assert_eq!(p.dy, 0, "every S cell sits in slice 0");
+            assert_eq!(
+                p.properties,
+                vec![("type".to_string(), "double".to_string())],
+                "the S entry keeps the jar type=double property"
+            );
+        }
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:bricks")
+                .count(),
+            196,
+            "the 196 B cells resolve to bricks"
+        );
+        // Differential: street_all writes 192 slabs and no bricks; this part
+        // writes the perimeter ring 60 slabs and a solid brick interior.
+        let street_all = decode_city(STREET_ALL_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street_all part decodes");
+        assert_eq!(
+            street_all
+                .iter()
+                .filter(|p| p.block == "minecraft:bricks")
+                .count(),
+            0,
+            "the street-all part writes no bricks"
+        );
+    }
+
+    /// The merged palette keeps both carried street entries verbatim and adds
+    /// exactly the jar `default.json` `B` entry.
+    #[test]
+    fn street_full_palette_is_the_street_palette_plus_the_jar_bricks() {
+        let declared = |text: &str, ch: char| -> Option<(Option<String>, Option<String>)> {
+            let palette = parse_json(text).expect("the palette parses");
+            let entries = palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array");
+            entries
+                .iter()
+                .find(|e| {
+                    e.get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        == Some(ch)
+                })
+                .map(|e| {
+                    (
+                        e.get("block").and_then(Json::as_str).map(str::to_string),
+                        e.get("damaged").and_then(Json::as_str).map(str::to_string),
+                    )
+                })
+        };
+        for ch in ['S', 'b'] {
+            assert_eq!(
+                declared(STREET_FULL_PALETTE_JSON, ch),
+                declared(STREET_PALETTE_JSON, ch),
+                "the merged palette keeps the carried street entry {ch:?} verbatim"
+            );
+        }
+        assert_eq!(
+            declared(STREET_PALETTE_JSON, 'B'),
+            None,
+            "the carried street palette does not declare B"
+        );
+        assert_eq!(
+            declared(STREET_FULL_PALETTE_JSON, 'B'),
+            Some((
+                Some("minecraft:bricks".to_string()),
+                Some("minecraft:iron_bars".to_string())
+            )),
+            "the merged palette adds the jar default.json B entry"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_FULL_PALETTE_JSON),
+            count(STREET_PALETTE_JSON) + 1,
+            "exactly one entry is added"
+        );
+    }
+}
+
+/// The third of the remaining street family: `parts/street_stair.json`
+/// (3,166 B, sha256 `4b07dd25…`) is a 16x16 seven-layer staircase whose `S`
+/// run shrinks by two cells per layer, with one `_` at the end of each run
+/// from slice 1 on. `_` is the jar `default.json` bottom smooth-stone slab,
+/// which `STREET_PALETTE_JSON` does not declare, so
+/// `STREET_STAIR_PALETTE_JSON` is that document plus the one entry; no
+/// shared palette changes.
+#[cfg(test)]
+mod street_stair_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate (`streetstair/gate-facts.log`):
+    /// 16x16, seven slices, 1,792 non-space cells (no spaces), census `S` 512,
+    /// `_` 48 and `b` 1232; the private `meta` (`z1` 4 / `z2` 11) is carried
+    /// byte-identically and ignored by the decoder.
+    #[test]
+    fn embedded_street_stair_part_has_seven_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(STREET_STAIR_PART_JSON).expect("jar street_stair part parses"),
+        )
+        .expect("jar street_stair part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 7, "the part has seven slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1792, "the part has 1792 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('S'), 512, "512 street cells");
+        assert_eq!(census('_'), 48, "48 bottom-slab cells");
+        assert_eq!(census('b'), 1232, "1232 border cells");
+        assert_eq!(census(' '), 0, "no space cells");
+
+        // The private meta array is carried in the part JSON but is not part
+        // of the decoded Part.
+        let raw = parse_json(STREET_STAIR_PART_JSON).expect("parses");
+        let meta = raw
+            .get("meta")
+            .and_then(Json::as_arr)
+            .expect("the part has a meta array");
+        assert_eq!(meta.len(), 2, "two meta entries");
+        assert_eq!(
+            meta[0].get("key").and_then(Json::as_str),
+            Some("z1"),
+            "first meta key"
+        );
+        assert_eq!(meta[0].get("integer").and_then(Json::as_usize), Some(4));
+        assert_eq!(
+            meta[1].get("key").and_then(Json::as_str),
+            Some("z2"),
+            "second meta key"
+        );
+        assert_eq!(meta[1].get("integer").and_then(Json::as_usize), Some(11));
+
+        // Rim arithmetic behind the in-game 616: every S run starts at local
+        // x=0 (8 rows in each of the 7 slices = 56 cells), no S cell sits at
+        // local z=0 and none at the corner, so the inclusive 17x17 fill window
+        // adds 56 x-rim copies to the 512 S + 48 `_` cells: 616.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'S')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 512, "512 S cells collected");
+        let x0 = slab.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let z0 = slab.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let corner = slab
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(x0, 56, "8 rows x 7 slices of S cells at local x=0");
+        assert_eq!(z0, 0, "no S cell at local z=0");
+        assert_eq!(corner, 0, "no S cell at the corner");
+        assert_eq!(
+            slab.len() + 48 + x0 + z0 + corner,
+            616,
+            "the 17x17 window slab count"
+        );
+    }
+
+    /// Every `S` cell resolves to the double smooth-stone slab through the
+    /// carried street palette, every `_` to the jar bottom slab and every `b`
+    /// to structure_void.
+    #[test]
+    fn street_stair_chars_resolve_to_512_double_and_48_bottom_slabs() {
+        let placements = decode_city(STREET_STAIR_PART_JSON, STREET_STAIR_PALETTE_JSON)
+            .expect("the embedded jar street_stair part and merged palette decode");
+        assert_eq!(
+            placements.len(),
+            1792,
+            "every non-space cell is a placement"
+        );
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 560, "the 512 S + 48 _ cells resolve to slabs");
+        let props = |p: &Placement| p.properties.clone();
+        let doubles = slabs
+            .iter()
+            .filter(|p| props(p) == vec![("type".to_string(), "double".to_string())])
+            .count();
+        assert_eq!(doubles, 512, "the 512 S cells are double slabs");
+        let bottoms = slabs
+            .iter()
+            .filter(|p| props(p) == vec![("type".to_string(), "bottom".to_string())])
+            .count();
+        assert_eq!(bottoms, 48, "the 48 _ cells are bottom slabs");
+        for p in &slabs {
+            assert!((0..7).contains(&p.dy), "every slab sits in slices 0..6");
+        }
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            1232,
+            "the 1232 b cells resolve to structure_void"
+        );
+        // Differential: street_none writes 64 double slabs and no bottom
+        // slab; this part writes 560 slabs of two property variants.
+        let street_none = decode_city(STREET_NONE_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street_none part decodes");
+        assert_eq!(
+            street_none
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            64,
+            "the first remaining street part writes 64 slabs"
+        );
+        assert_eq!(
+            street_none
+                .iter()
+                .filter(|p| p
+                    .properties
+                    .iter()
+                    .any(|(k, v)| k == "type" && v == "bottom"))
+                .count(),
+            0,
+            "and no bottom slab"
+        );
+    }
+
+    /// The merged palette keeps both carried street entries verbatim and adds
+    /// exactly the jar `default.json` `_` entry.
+    #[test]
+    fn street_stair_palette_is_the_street_palette_plus_the_jar_bottom_slab() {
+        let declared = |text: &str, ch: char| -> Option<(Option<String>, Option<String>)> {
+            let palette = parse_json(text).expect("the palette parses");
+            let entries = palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array");
+            entries
+                .iter()
+                .find(|e| {
+                    e.get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        == Some(ch)
+                })
+                .map(|e| {
+                    (
+                        e.get("block").and_then(Json::as_str).map(str::to_string),
+                        e.get("damaged").and_then(Json::as_str).map(str::to_string),
+                    )
+                })
+        };
+        for ch in ['S', 'b'] {
+            assert_eq!(
+                declared(STREET_STAIR_PALETTE_JSON, ch),
+                declared(STREET_PALETTE_JSON, ch),
+                "the merged palette keeps the carried street entry {ch:?} verbatim"
+            );
+        }
+        assert_eq!(
+            declared(STREET_PALETTE_JSON, '_'),
+            None,
+            "the carried street palette does not declare _"
+        );
+        assert_eq!(
+            declared(STREET_STAIR_PALETTE_JSON, '_'),
+            Some((
+                Some("minecraft:smooth_stone_slab[type=bottom]".to_string()),
+                None
+            )),
+            "the merged palette adds the jar default.json _ entry"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_STAIR_PALETTE_JSON),
+            count(STREET_PALETTE_JSON) + 1,
+            "exactly one entry is added"
+        );
+    }
+}
+
+#[cfg(test)]
+mod building1_4_tests {
+    use super::*;
+
+    /// The jar's `parts/building1_4.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars — the same footprint as the
+    /// earlier buildings. Census re-derived in `building14/gate.log`.
+    #[test]
+    fn embedded_building1_4_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_1_4_PART_JSON).expect("jar building1_4 part parses"),
+        )
+        .expect("jar building1_4 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1026, "the part has 1026 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 843, "843 stonebrick-variant cells");
+        assert_eq!(census('a'), 147, "147 glass cells");
+        assert_eq!(census('@'), 24, "24 frompalette cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('F'), 3, "3 furniture cells");
+        assert_eq!(census('T'), 1, "1 wall-torch cell");
+        assert_eq!(census('1'), 2, "2 spawner cells");
+        assert_eq!(census(' '), 510, "510 space cells");
+    }
+
+    /// The `l` cells resolve through the carried building palette to
+    /// `minecraft:ladder[facing=north]` at (7, 0..5, 9) — so a ladder
+    /// count at y=42..47 can only come from this part (its own disjoint
+    /// band), and no ladder cell sits at local x=0/z=0, so the inclusive
+    /// 17x17 fill window adds no rim: exactly 6.
+    #[test]
+    fn building1_4_chars_resolve_to_the_jar_ladder_id() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_1_4_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_4 part and merged palette decode");
+        assert_eq!(
+            placements.len(),
+            1026,
+            "every non-space cell is a placement"
+        );
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the 6 l cells resolve to ladders");
+        for (i, p) in ladders.iter().enumerate() {
+            assert_eq!((p.dx, p.dy, p.dz), (7, i, 9), "ladder cell {i} position");
+            assert_eq!(
+                p.properties,
+                vec![("facing".to_string(), "north".to_string())],
+                "the l entry keeps the jar facing=north property"
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:spawner"), 2, "2 spawner cells");
+        assert_eq!(count("minecraft:wall_torch"), 1, "1 wall-torch cell");
+        assert_eq!(count("minecraft:glass"), 147, "147 a cells");
+        assert_eq!(count("minecraft:water"), 0, "this part writes no water");
+
+        // Differential: building1_3 writes 168 water at its own band
+        // (y=176); this part writes 6 ladders at y=42..47 and no water.
+        let building13 =
+            decode_city_with_variants(BUILDING_1_3_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_3 part decodes");
+        assert_eq!(
+            building13
+                .iter()
+                .filter(|p| p.block == "minecraft:water")
+                .count(),
+            168,
+            "the third building writes 168 water blocks"
+        );
+    }
+}
+
+/// The building1_5 slice: the fifth six-layer building part, the sibling of
+/// `building1_1`..`building1_4`. Its two genuinely new chars are `X`
+/// (`bricks_standard`'s infested stone bricks) and `C` (the chest
+/// `palettes/common.json` already declares for the second city centre).
+#[cfg(test)]
+mod building1_5_tests {
+    use super::*;
+
+    /// The jar's `parts/building1_5.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived in
+    /// `building15/gate.log` from the cached jar (sha `f552e53e…`).
+    #[test]
+    fn embedded_building1_5_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_1_5_PART_JSON).expect("jar building1_5 part parses"),
+        )
+        .expect("jar building1_5 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1016, "the part has 1016 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 815, "815 stonebrick-variant cells");
+        assert_eq!(census('a'), 144, "144 glass cells");
+        assert_eq!(census('@'), 24, "24 frompalette cells");
+        assert_eq!(census('X'), 6, "6 infested stone-brick cells");
+        assert_eq!(census('Q'), 12, "12 quartz block cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('L'), 4, "4 bookshelf cells");
+        assert_eq!(census('F'), 1, "1 furniture cell");
+        assert_eq!(census('T'), 1, "1 wall-torch cell");
+        assert_eq!(census('1'), 2, "2 spawner cells");
+        assert_eq!(census('C'), 1, "1 chest cell");
+        assert_eq!(census(' '), 520, "520 space cells");
+    }
+
+    /// The `C` cell at (7, 1, 11) is a north-facing chest and the six `X`
+    /// cells are infested stone bricks at (4/6/8/10, 0, 9) and (5/9, 1, 9):
+    /// neither id is written by any other decoded part, so a chest or
+    /// infested-brick count at y=48..53 can only come from this part. No
+    /// chest/X cell sits at local x=0 or z=0, so the inclusive 17x17 fill
+    /// window adds no rim: chest exactly 1, infested exactly 6.
+    #[test]
+    fn building1_5_chars_resolve_to_the_jar_chest_and_infested_ids() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_1_5_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_5 part and merged palette decode");
+        assert_eq!(
+            placements.len(),
+            1016,
+            "every non-space cell is a placement"
+        );
+
+        let chests: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:chest")
+            .collect();
+        assert_eq!(chests.len(), 1, "the one C cell resolves to a chest");
+        assert_eq!(
+            (chests[0].dx, chests[0].dy, chests[0].dz),
+            (7, 1, 11),
+            "chest cell position"
+        );
+        assert_eq!(
+            chests[0].properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the C entry keeps the jar facing=north property"
+        );
+
+        let infested: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:infested_stone_bricks")
+            .collect();
+        assert_eq!(
+            infested.len(),
+            6,
+            "the six X cells resolve to infested stone bricks"
+        );
+        let mut cells: Vec<(usize, usize, usize)> =
+            infested.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (4, 0, 9),
+                (5, 1, 9),
+                (6, 0, 9),
+                (8, 0, 9),
+                (9, 1, 9),
+                (10, 0, 9)
+            ],
+            "the six X cells sit in the z=9 wall"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:quartz_block"), 12, "12 Q quartz cells");
+        assert_eq!(count("minecraft:ladder"), 6, "6 l ladder cells");
+        assert_eq!(count("minecraft:bookshelf"), 4, "4 L bookshelf cells");
+        assert_eq!(count("minecraft:spawner"), 2, "2 spawner cells");
+
+        // Differential: building1_4 writes neither id.
+        let building14 =
+            decode_city_with_variants(BUILDING_1_4_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_4 part decodes");
+        assert_eq!(
+            building14
+                .iter()
+                .filter(|p| p.block == "minecraft:chest")
+                .count(),
+            0,
+            "the fourth building writes no chest"
+        );
+        assert_eq!(
+            building14
+                .iter()
+                .filter(|p| p.block == "minecraft:infested_stone_bricks")
+                .count(),
+            0,
+            "the fourth building writes no infested stone bricks"
+        );
+    }
+}
+
+/// The building1_6 slice: the sixth six-layer building part, the sibling of
+/// `building1_1`..`building1_5`. Every char is already declared verbatim in
+/// the carried `BUILDING_1_3_PALETTE_JSON`, so this slice adds only the part
+/// bytes and leaves the shared palette untouched.
+#[cfg(test)]
+mod building1_6_tests {
+    use super::*;
+
+    /// The jar's `parts/building1_6.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived in
+    /// `building16/gate.log` from the cached jar (sha `543942fa…`).
+    #[test]
+    fn embedded_building1_6_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_1_6_PART_JSON).expect("jar building1_6 part parses"),
+        )
+        .expect("jar building1_6 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1021, "the part has 1021 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 843, "843 stonebrick-variant cells");
+        assert_eq!(census('a'), 144, "144 glass cells");
+        assert_eq!(census('@'), 24, "24 frompalette cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('T'), 2, "2 wall-torch cells");
+        assert_eq!(census('F'), 1, "1 furniture cell");
+        assert_eq!(census(':'), 1, "1 iron-bars cell");
+        assert_eq!(census(' '), 515, "515 space cells");
+    }
+
+    /// The six `l` cells at (7, dy 0..5, 9) are north-facing ladders and the
+    /// one `:` cell at (12, 2, 7) is iron bars. No ladder cell sits at local
+    /// x=0 or z=0, so the inclusive 17x17 fill window adds no rim: ladder
+    /// exactly 6 in its y=60..65 band.
+    #[test]
+    fn building1_6_chars_resolve_to_the_jar_ladder_and_iron_bars() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_1_6_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_6 part and carried palette decode");
+        assert_eq!(
+            placements.len(),
+            1021,
+            "every non-space cell is a placement"
+        );
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six l cells climb the z=9 wall"
+        );
+        assert_eq!(
+            ladders[0].properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the l entry keeps the jar facing=north property"
+        );
+
+        let bars: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:iron_bars")
+            .collect();
+        assert_eq!(bars.len(), 1, "the one : cell resolves to iron bars");
+        assert_eq!(
+            (bars[0].dx, bars[0].dy, bars[0].dz),
+            (12, 2, 7),
+            "iron-bars cell position"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 144, "144 a glass cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "2 T wall-torch cells");
+
+        // Differential: building1_5 writes no iron bars, so the one `:` cell
+        // is this part's alone.
+        let building15 =
+            decode_city_with_variants(BUILDING_1_5_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_5 part decodes");
+        assert_eq!(
+            building15
+                .iter()
+                .filter(|p| p.block == "minecraft:iron_bars")
+                .count(),
+            0,
+            "the fifth building writes no iron bars"
+        );
+    }
+}
+
+/// The building1_7 slice: the seventh six-layer building part, the sibling of
+/// `building1_1`..`building1_6`. Every char is already declared verbatim in
+/// the carried `BUILDING_1_3_PALETTE_JSON`, so this slice adds only the part
+/// bytes and leaves the shared palette untouched.
+#[cfg(test)]
+mod building1_7_tests {
+    use super::*;
+
+    /// The jar's `parts/building1_7.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived in
+    /// `building17/gate.log` from the cached jar (sha `4b783c33…`).
+    #[test]
+    fn embedded_building1_7_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_1_7_PART_JSON).expect("jar building1_7 part parses"),
+        )
+        .expect("jar building1_7 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1028, "the part has 1028 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 848, "848 stonebrick-variant cells");
+        assert_eq!(census('a'), 144, "144 glass cells");
+        assert_eq!(census('@'), 24, "24 frompalette cells");
+        assert_eq!(census('L'), 4, "4 bookshelf cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('F'), 1, "1 furniture cell");
+        assert_eq!(census('T'), 1, "1 wall-torch cell");
+        assert_eq!(census(' '), 508, "508 space cells");
+    }
+
+    /// The six `l` cells at (7, dy 0..5, 9) are north-facing ladders. No
+    /// ladder cell sits at local x=0 or z=0, so the inclusive 17x17 fill
+    /// window adds no rim: ladder exactly 6 in the y=66..71 band.
+    #[test]
+    fn building1_7_chars_resolve_to_the_jar_ladder() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_1_7_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_7 part and carried palette decode");
+        assert_eq!(
+            placements.len(),
+            1028,
+            "every non-space cell is a placement"
+        );
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six l cells climb the z=9 wall"
+        );
+        assert_eq!(
+            ladders[0].properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the l entry keeps the jar facing=north property"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 144, "144 a glass cells");
+        assert_eq!(count("minecraft:bookshelf"), 4, "4 L bookshelf cells");
+        assert_eq!(count("minecraft:wall_torch"), 1, "1 T wall-torch cell");
+
+        // Differential: building1_6 writes no bookshelf with the same carried
+        // palette, so the four L cells are this part's alone.
+        let building16 =
+            decode_city_with_variants(BUILDING_1_6_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_6 part decodes");
+        assert_eq!(
+            building16
+                .iter()
+                .filter(|p| p.block == "minecraft:bookshelf")
+                .count(),
+            0,
+            "the sixth building writes no bookshelves"
+        );
+    }
+}
+
+/// The building1_8 slice: the eighth six-layer building part, the sibling of
+/// `building1_1`..`building1_7`. Every char is already declared verbatim in
+/// the carried `BUILDING_1_3_PALETTE_JSON`, so this slice adds only the part
+/// bytes and leaves the shared palette untouched.
+#[cfg(test)]
+mod building1_8_tests {
+    use super::*;
+
+    /// The jar's `parts/building1_8.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived in
+    /// `building18/gate.log` from the cached jar (sha `e60fb19d…`).
+    #[test]
+    fn embedded_building1_8_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_1_8_PART_JSON).expect("jar building1_8 part parses"),
+        )
+        .expect("jar building1_8 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1010, "the part has 1010 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 777, "777 stonebrick-variant cells");
+        assert_eq!(census('a'), 144, "144 glass cells");
+        assert_eq!(census('Q'), 44, "44 quartz cells");
+        assert_eq!(census('@'), 24, "24 frompalette cells");
+        assert_eq!(census(':'), 15, "15 iron-bars cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census(' '), 526, "526 space cells");
+    }
+
+    /// The fifteen `:` cells at (10..14, dy 1..3, 6) are plain iron bars and
+    /// the forty-four `Q` cells quartz blocks. No `:` cell sits at local x=0
+    /// or z=0, so the inclusive 17x17 fill window adds no rim: iron bars
+    /// exactly 15 in the y=78..83 band.
+    #[test]
+    fn building1_8_chars_resolve_to_the_jar_iron_bars_and_quartz() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_1_8_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_8 part and carried palette decode");
+        assert_eq!(
+            placements.len(),
+            1010,
+            "every non-space cell is a placement"
+        );
+
+        let bars: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:iron_bars")
+            .collect();
+        assert_eq!(bars.len(), 15, "the fifteen : cells resolve to iron bars");
+        let mut cells: Vec<(usize, usize, usize)> =
+            bars.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (10, 1, 6),
+                (10, 2, 6),
+                (10, 3, 6),
+                (11, 1, 6),
+                (11, 2, 6),
+                (11, 3, 6),
+                (12, 1, 6),
+                (12, 2, 6),
+                (12, 3, 6),
+                (13, 1, 6),
+                (13, 2, 6),
+                (13, 3, 6),
+                (14, 1, 6),
+                (14, 2, 6),
+                (14, 3, 6),
+            ],
+            "the fifteen : cells sit at x=10..14, dy=1..3, z=6"
+        );
+        assert!(
+            bars[0].properties.is_empty(),
+            "the : entry is plain minecraft:iron_bars"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:quartz_block"), 44, "44 Q quartz cells");
+        assert_eq!(count("minecraft:glass"), 144, "144 a glass cells");
+        assert_eq!(count("minecraft:ladder"), 6, "6 l ladder cells");
+
+        // Differential: building1_7 writes no iron bars with the same carried
+        // palette, so the fifteen : cells are this part's alone.
+        let building17 =
+            decode_city_with_variants(BUILDING_1_7_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_7 part decodes");
+        assert_eq!(
+            building17
+                .iter()
+                .filter(|p| p.block == "minecraft:iron_bars")
+                .count(),
+            0,
+            "the seventh building writes no iron bars"
+        );
+    }
+}
+
+/// The building1_9 slice: the ninth six-layer building part, the sibling of
+/// `building1_1`..`building1_8`. It reuses the merged `BUILDING_1_5_PALETTE_JSON`
+/// by alias (`X` infested stone bricks, `C` chest), so every shared palette
+/// stays untouched and only the part bytes are new.
+#[cfg(test)]
+mod building1_9_tests {
+    use super::*;
+
+    /// The jar's `parts/building1_9.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived in
+    /// `building19/gate.log` from the cached jar (sha `666cd25d…`).
+    #[test]
+    fn embedded_building1_9_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_1_9_PART_JSON).expect("jar building1_9 part parses"),
+        )
+        .expect("jar building1_9 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1036, "the part has 1036 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 839, "839 stonebrick-variant cells");
+        assert_eq!(census('a'), 144, "144 glass cells");
+        assert_eq!(census('@'), 24, "24 frompalette cells");
+        assert_eq!(census('X'), 7, "7 infested-stone-bricks cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census(':'), 6, "6 iron-bars cells");
+        assert_eq!(census(' '), 500, "500 space cells");
+    }
+
+    /// The seven `X` cells resolve through the aliased building1_5 palette to
+    /// infested stone bricks, and the one `C` cell to a chest. No `X` cell
+    /// sits at local x=0 or z=0, so the inclusive 17x17 fill window adds no
+    /// rim: exactly 7 in the y=84..89 band.
+    #[test]
+    fn building1_9_chars_resolve_to_the_jar_infested_stone_bricks_and_chest() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_1_9_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_9 part and aliased palette decode");
+        assert_eq!(
+            placements.len(),
+            1036,
+            "every non-space cell is a placement"
+        );
+
+        let infested: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:infested_stone_bricks")
+            .collect();
+        assert_eq!(
+            infested.len(),
+            7,
+            "the seven X cells resolve to infested stone bricks"
+        );
+        let mut cells: Vec<(usize, usize, usize)> =
+            infested.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (4, 0, 10),
+                (5, 0, 11),
+                (6, 0, 10),
+                (8, 0, 10),
+                (9, 0, 11),
+                (9, 1, 10),
+                (10, 0, 10),
+            ],
+            "the seven X cells sit at dy 0..1, away from local x=0 and z=0"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:chest"), 1, "the one C cell is a chest");
+        assert_eq!(count("minecraft:ladder"), 6, "6 l ladder cells");
+
+        // Differential: building1_8 writes no infested stone bricks with the
+        // same variant table, so the seven X cells are this part's alone.
+        let building18 =
+            decode_city_with_variants(BUILDING_1_8_PART_JSON, BUILDING_1_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building1_8 part decodes");
+        assert_eq!(
+            building18
+                .iter()
+                .filter(|p| p.block == "minecraft:infested_stone_bricks")
+                .count(),
+            0,
+            "the eighth building writes no infested stone bricks"
+        );
+    }
+}
+
+/// The building2_1 slice: the first part of the second building family. Its
+/// `$` char is the only one no carried palette declares; the jar's
+/// `palettes/bricks_standard.json` declares it
+/// `minecraft:smooth_stone_slab[type=double]`, so this slice carries one new
+/// merged palette and leaves every shared palette untouched.
+#[cfg(test)]
+mod building2_1_tests {
+    use super::*;
+
+    /// The jar's `parts/building2_1.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `666cd25d…`) in `building21/gate.log`.
+    #[test]
+    fn embedded_building2_1_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_2_1_PART_JSON).expect("jar building2_1 part parses"),
+        )
+        .expect("jar building2_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 960, "the part has 960 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 834, "834 stonebrick-variant cells");
+        assert_eq!(census('a'), 80, "80 glass cells");
+        assert_eq!(census('$'), 40, "40 double-slab cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census(' '), 576, "576 space cells");
+    }
+
+    /// The forty `$` cells are the border ring of slice 0: ten at local x=0,
+    /// ten at local z=0, no corner. The inclusive 17x17 fill window therefore
+    /// counts 40 + 10 + 10 = 60, and (1,122,0) reads back as the double slab.
+    #[test]
+    fn building2_1_chars_resolve_to_the_jar_smooth_stone_slab() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_2_1_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar building2_1 part and merged palette decode");
+        assert_eq!(placements.len(), 960, "every non-space cell is a placement");
+
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 40, "the forty $ cells resolve to double slabs");
+        let mut cells: Vec<(usize, usize, usize)> =
+            slabs.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (0, 0, 1),
+                (0, 0, 2),
+                (0, 0, 4),
+                (0, 0, 5),
+                (0, 0, 7),
+                (0, 0, 8),
+                (0, 0, 10),
+                (0, 0, 11),
+                (0, 0, 13),
+                (0, 0, 14),
+                (1, 0, 0),
+                (1, 0, 15),
+                (2, 0, 0),
+                (2, 0, 15),
+                (4, 0, 0),
+                (4, 0, 15),
+                (5, 0, 0),
+                (5, 0, 15),
+                (7, 0, 0),
+                (7, 0, 15),
+                (8, 0, 0),
+                (8, 0, 15),
+                (10, 0, 0),
+                (10, 0, 15),
+                (11, 0, 0),
+                (11, 0, 15),
+                (13, 0, 0),
+                (13, 0, 15),
+                (14, 0, 0),
+                (14, 0, 15),
+                (15, 0, 1),
+                (15, 0, 2),
+                (15, 0, 4),
+                (15, 0, 5),
+                (15, 0, 7),
+                (15, 0, 8),
+                (15, 0, 10),
+                (15, 0, 11),
+                (15, 0, 13),
+                (15, 0, 14),
+            ],
+            "the forty $ cells are slice 0's border ring, no corner"
+        );
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every $ entry keeps the jar type=double property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (10, 10), "ten rim cells on each axis");
+        assert_eq!(
+            cells.iter().filter(|c| c.0 == 0 && c.2 == 0).count(),
+            0,
+            "no corner is a $ cell, so no rim cell is counted twice"
+        );
+        assert_eq!(
+            40 + rim_x + rim_z,
+            60,
+            "the inclusive 17x17 fill window counts exactly 60"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:ladder"), 6, "6 l ladder cells");
+    }
+}
+
+/// The building2_2 slice: the second part of the second building family. Its
+/// chars come from two palettes - `#`/`a`/`$`/`l` from `BUILDING_2_1_PALETTE_JSON`
+/// and `F`/`1`/`C`/`T` from `BUILDING_1_5_PALETTE_JSON` - so this slice carries
+/// one merged palette that declares each char once, every entry verbatim, and
+/// leaves every shared palette untouched.
+#[cfg(test)]
+mod building2_2_tests {
+    use super::*;
+
+    /// The jar's `parts/building2_2.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `666cd25d…`) in `building22/gate.log`.
+    #[test]
+    fn embedded_building2_2_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_2_2_PART_JSON).expect("jar building2_2 part parses"),
+        )
+        .expect("jar building2_2 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1014, "the part has 1,014 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 880, "880 stonebrick-variant cells");
+        assert_eq!(census('a'), 80, "80 glass cells");
+        assert_eq!(census('$'), 40, "40 double-slab cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('F'), 4, "4 weighted-furniture cells");
+        assert_eq!(census('1'), 2, "2 spawner cells");
+        assert_eq!(census('C'), 1, "1 chest cell");
+        assert_eq!(census('T'), 1, "1 torch cell");
+        assert_eq!(census(' '), 522, "522 space cells");
+    }
+
+    /// The forty `$` cells are the border ring of slice 0: ten at local x=0,
+    /// ten at local z=0, no corner. The inclusive 17x17 fill window therefore
+    /// counts 40 + 10 + 10 = 60, and (1,134,0) reads back as the double slab.
+    #[test]
+    fn building2_2_chars_resolve_to_the_jar_smooth_stone_slab() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_2_2_PART_JSON, BUILDING_2_2_PALETTE_JSON, &variants)
+                .expect("the embedded jar building2_2 part and merged palette decode");
+        assert_eq!(
+            placements.len(),
+            1014,
+            "every non-space cell is a placement"
+        );
+
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 40, "the forty $ cells resolve to double slabs");
+        let mut cells: Vec<(usize, usize, usize)> =
+            slabs.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (0, 0, 1),
+                (0, 0, 2),
+                (0, 0, 4),
+                (0, 0, 5),
+                (0, 0, 7),
+                (0, 0, 8),
+                (0, 0, 10),
+                (0, 0, 11),
+                (0, 0, 13),
+                (0, 0, 14),
+                (1, 0, 0),
+                (1, 0, 15),
+                (2, 0, 0),
+                (2, 0, 15),
+                (4, 0, 0),
+                (4, 0, 15),
+                (5, 0, 0),
+                (5, 0, 15),
+                (7, 0, 0),
+                (7, 0, 15),
+                (8, 0, 0),
+                (8, 0, 15),
+                (10, 0, 0),
+                (10, 0, 15),
+                (11, 0, 0),
+                (11, 0, 15),
+                (13, 0, 0),
+                (13, 0, 15),
+                (14, 0, 0),
+                (14, 0, 15),
+                (15, 0, 1),
+                (15, 0, 2),
+                (15, 0, 4),
+                (15, 0, 5),
+                (15, 0, 7),
+                (15, 0, 8),
+                (15, 0, 10),
+                (15, 0, 11),
+                (15, 0, 13),
+                (15, 0, 14),
+            ],
+            "the forty $ cells are slice 0's border ring, no corner"
+        );
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every $ entry keeps the jar type=double property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (10, 10), "ten rim cells on each axis");
+        assert_eq!(
+            cells.iter().filter(|c| c.0 == 0 && c.2 == 0).count(),
+            0,
+            "no corner is a $ cell, so no rim cell is counted twice"
+        );
+        assert_eq!(
+            40 + rim_x + rim_z,
+            60,
+            "the inclusive 17x17 fill window counts exactly 60"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:ladder"), 6, "6 l ladder cells");
+        assert_eq!(count("minecraft:spawner"), 2, "2 1 spawner cells");
+        assert_eq!(count("minecraft:wall_torch"), 1, "1 T torch cell");
+        assert_eq!(count("minecraft:chest"), 1, "1 C chest cell");
+        let furniture = [
+            "minecraft:furnace",
+            "minecraft:crafting_table",
+            "minecraft:brewing_stand",
+            "minecraft:anvil",
+            "minecraft:cauldron",
+            "minecraft:enchanting_table",
+            "minecraft:cobweb",
+        ];
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| furniture.contains(&p.block.as_str()))
+                .count(),
+            4,
+            "every F cell resolves to one of the jar's weighted furniture blocks"
+        );
+    }
+
+    /// Each source palette alone cannot decode the part: `F`/`1`/`C`/`T` are
+    /// declared only by `BUILDING_1_5_PALETTE_JSON`, `$` only by
+    /// `BUILDING_2_1_PALETTE_JSON`. The merged literal is their alias union,
+    /// so neither half is redundant.
+    #[test]
+    fn building2_2_needs_both_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_2_2_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the F/1/C/T chars");
+        assert!(
+            err.contains("'F'") && err.contains("(8,1,2)"),
+            "the first missing char is F at (8,1,2): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_2_2_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect_err("building1_5's palette alone lacks the $ char");
+        assert!(
+            err.contains("'$'") && err.contains("(1,0,0)"),
+            "the first missing char is $ at (1,0,0): {err}"
+        );
+        assert!(
+            decode_city_with_variants(BUILDING_2_2_PART_JSON, BUILDING_2_2_PALETTE_JSON, &variants)
+                .is_ok(),
+            "the merged palette decodes the part"
+        );
+    }
+}
+
+/// The building2_3 slice: the third part of the second building family. Its
+/// chars come from two palettes - `#`/`a`/`$`/`l` from `BUILDING_2_1_PALETTE_JSON`
+/// and `F`/`1`/`C`/`T`/`L` from `BUILDING_1_5_PALETTE_JSON` - so this slice carries
+/// one merged palette that declares each char once, every entry verbatim, and
+/// leaves every shared palette untouched.
+#[cfg(test)]
+mod building2_3_tests {
+    use super::*;
+
+    /// The jar's `parts/building2_3.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `666cd25d…`) in `building23/gate.log`.
+    #[test]
+    fn embedded_building2_3_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_2_3_PART_JSON).expect("jar building2_3 part parses"),
+        )
+        .expect("jar building2_3 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1025, "the part has 1,025 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 886, "886 stonebrick-variant cells");
+        assert_eq!(census('a'), 83, "83 glass cells");
+        assert_eq!(census('$'), 40, "40 double-slab cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('1'), 2, "2 spawner cells");
+        assert_eq!(census('C'), 1, "1 chest cell");
+        assert_eq!(census('F'), 2, "2 weighted-furniture cells");
+        assert_eq!(census('L'), 3, "3 bookshelf cells");
+        assert_eq!(census('T'), 2, "2 torch cells");
+        assert_eq!(census(' '), 511, "511 space cells");
+    }
+
+    /// The forty `$` cells are the border ring of slice 0: ten at local x=0,
+    /// ten at local z=0, no corner. The inclusive 17x17 fill window therefore
+    /// counts 40 + 10 + 10 = 60, and (1,146,0) reads back as the double slab.
+    #[test]
+    fn building2_3_chars_resolve_to_the_jar_smooth_stone_slab() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_2_3_PART_JSON, BUILDING_2_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building2_3 part and merged palette decode");
+        assert_eq!(
+            placements.len(),
+            1025,
+            "every non-space cell is a placement"
+        );
+
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 40, "the forty $ cells resolve to double slabs");
+        let mut cells: Vec<(usize, usize, usize)> =
+            slabs.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert!(
+            cells
+                .iter()
+                .all(|&(x, y, z)| y == 0 && (x == 0 || z == 0 || x == 15 || z == 15)),
+            "every $ cell is on slice 0's border ring: {cells:?}"
+        );
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every $ entry keeps the jar type=double property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (10, 10), "ten rim cells on each axis");
+        assert_eq!(
+            cells.iter().filter(|c| c.0 == 0 && c.2 == 0).count(),
+            0,
+            "no corner is a $ cell, so no rim cell is counted twice"
+        );
+        assert_eq!(
+            40 + rim_x + rim_z,
+            60,
+            "the inclusive 17x17 fill window counts exactly 60"
+        );
+        assert!(
+            cells.contains(&(1, 0, 0)),
+            "(1,0,0) is a $ cell, so the in-game read-back at (1,146,0) hits the double slab"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:ladder"), 6, "6 l ladder cells");
+        assert_eq!(count("minecraft:spawner"), 2, "2 1 spawner cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "2 T torch cells");
+        assert_eq!(count("minecraft:chest"), 1, "1 C chest cell");
+        assert_eq!(count("minecraft:bookshelf"), 3, "3 L bookshelf cells");
+        let furniture = [
+            "minecraft:furnace",
+            "minecraft:crafting_table",
+            "minecraft:brewing_stand",
+            "minecraft:anvil",
+            "minecraft:cauldron",
+            "minecraft:enchanting_table",
+            "minecraft:cobweb",
+        ];
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| furniture.contains(&p.block.as_str()))
+                .count(),
+            2,
+            "every F cell resolves to one of the jar's weighted furniture blocks"
+        );
+    }
+
+    /// Each source palette alone cannot decode the part: `F`/`1`/`C`/`T`/`L`
+    /// are declared only by `BUILDING_1_5_PALETTE_JSON`, `$` only by
+    /// `BUILDING_2_1_PALETTE_JSON`. The merged literal is their alias union,
+    /// so neither half is redundant.
+    #[test]
+    fn building2_3_needs_both_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_2_3_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the F/1/C/T/L chars");
+        assert!(
+            err.contains("'1'") && err.contains("(4,0,2)"),
+            "the first missing char is 1 at (4,0,2): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_2_3_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect_err("building1_5's palette alone lacks the $ char");
+        assert!(
+            err.contains("'$'") && err.contains("(1,0,0)"),
+            "the first missing char is $ at (1,0,0): {err}"
+        );
+        assert!(
+            decode_city_with_variants(BUILDING_2_3_PART_JSON, BUILDING_2_3_PALETTE_JSON, &variants)
+                .is_ok(),
+            "the merged palette decodes the part"
+        );
+    }
+}
+
+/// The building2_4 slice: the fourth part of the second building family. Its
+/// chars come from two palettes - `#`/`a`/`$`/`l` from `BUILDING_2_1_PALETTE_JSON`
+/// and `*`/`:`/`1`/`F`/`T` from `BUILDING_1_5_PALETTE_JSON` - so this slice carries
+/// one merged palette that declares each char once, every entry verbatim, and
+/// leaves every shared palette untouched.
+#[cfg(test)]
+mod building2_4_tests {
+    use super::*;
+
+    /// The jar's `parts/building2_4.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `666cd25d…`) in `building24/gate.log`.
+    #[test]
+    fn embedded_building2_4_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_2_4_PART_JSON).expect("jar building2_4 part parses"),
+        )
+        .expect("jar building2_4 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1009, "the part has 1,009 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 850, "850 stonebrick-variant cells");
+        assert_eq!(census('a'), 80, "80 glass cells");
+        assert_eq!(census('$'), 40, "40 double-slab cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('*'), 2, "2 potted-cactus cells");
+        assert_eq!(census('1'), 2, "2 spawner cells");
+        assert_eq!(census(':'), 26, "26 iron-bar cells");
+        assert_eq!(census('F'), 2, "2 weighted-furniture cells");
+        assert_eq!(census('T'), 1, "1 torch cell");
+        assert_eq!(census(' '), 527, "527 space cells");
+    }
+
+    /// The forty `$` cells are the border ring of slice 0: ten at local x=0,
+    /// ten at local z=0, no corner. The inclusive 17x17 fill window therefore
+    /// counts 40 + 10 + 10 = 60, and (1,206,0) reads back as the double slab.
+    #[test]
+    fn building2_4_chars_resolve_to_the_jar_smooth_stone_slab() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_2_4_PART_JSON, BUILDING_2_4_PALETTE_JSON, &variants)
+                .expect("the embedded jar building2_4 part and merged palette decode");
+        assert_eq!(
+            placements.len(),
+            1009,
+            "every non-space cell is a placement"
+        );
+
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 40, "the forty $ cells resolve to double slabs");
+        let mut cells: Vec<(usize, usize, usize)> =
+            slabs.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert!(
+            cells
+                .iter()
+                .all(|&(x, y, z)| y == 0 && (x == 0 || z == 0 || x == 15 || z == 15)),
+            "every $ cell is on slice 0's border ring: {cells:?}"
+        );
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every $ entry keeps the jar type=double property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (10, 10), "ten rim cells on each axis");
+        assert_eq!(
+            cells.iter().filter(|c| c.0 == 0 && c.2 == 0).count(),
+            0,
+            "no corner is a $ cell, so no rim cell is counted twice"
+        );
+        assert_eq!(
+            40 + rim_x + rim_z,
+            60,
+            "the inclusive 17x17 fill window counts exactly 60"
+        );
+        assert!(
+            cells.contains(&(1, 0, 0)),
+            "(1,0,0) is a $ cell, so the in-game read-back at (1,206,0) hits the double slab"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:ladder"), 6, "6 l ladder cells");
+        assert_eq!(count("minecraft:spawner"), 2, "2 1 spawner cells");
+        assert_eq!(count("minecraft:wall_torch"), 1, "1 T torch cell");
+        assert_eq!(count("minecraft:iron_bars"), 26, "26 : iron-bar cells");
+        assert_eq!(
+            count("minecraft:potted_cactus"),
+            2,
+            "2 * potted-cactus cells"
+        );
+        let furniture = [
+            "minecraft:furnace",
+            "minecraft:crafting_table",
+            "minecraft:brewing_stand",
+            "minecraft:anvil",
+            "minecraft:cauldron",
+            "minecraft:enchanting_table",
+            "minecraft:cobweb",
+        ];
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| furniture.contains(&p.block.as_str()))
+                .count(),
+            2,
+            "every F cell resolves to one of the jar's weighted furniture blocks"
+        );
+    }
+
+    /// Each source palette alone cannot decode the part: `F`/`1`/`*`/`:`/`T`
+    /// are declared only by `BUILDING_1_5_PALETTE_JSON`, `$` only by
+    /// `BUILDING_2_1_PALETTE_JSON`. The merged literal is their alias union,
+    /// so neither half is redundant.
+    #[test]
+    fn building2_4_needs_both_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_2_4_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the * / : / 1 / F / T chars");
+        assert!(
+            err.contains("'1'") && err.contains("(4,0,2)"),
+            "the first missing char is 1 at (4,0,2): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_2_4_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect_err("building1_5's palette alone lacks the $ char");
+        assert!(
+            err.contains("'$'") && err.contains("(1,0,0)"),
+            "the first missing char is $ at (1,0,0): {err}"
+        );
+        assert!(
+            decode_city_with_variants(BUILDING_2_4_PART_JSON, BUILDING_2_4_PALETTE_JSON, &variants)
+                .is_ok(),
+            "the merged palette decodes the part"
+        );
+    }
+}
+
+/// The building3_1 slice: the first part of the third building family. Every
+/// char is already carried - `#`/`a`/`l` by `BUILDING_2_1_PALETTE_JSON`, `T`
+/// by `BUILDING_1_5_PALETTE_JSON` - so only the part bytes are new. The merged
+/// palette declares each char once, every entry verbatim from the palette that
+/// declares it, and leaves every shared palette untouched.
+#[cfg(test)]
+mod building3_1_tests {
+    use super::*;
+
+    /// The jar's `parts/building3_1.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `666cd25d…`) in `building31/gate.log`.
+    #[test]
+    fn embedded_building3_1_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_3_1_PART_JSON).expect("jar building3_1 part parses"),
+        )
+        .expect("jar building3_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 925, "the part has 925 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 846, "846 stonebrick-variant cells");
+        assert_eq!(census('a'), 72, "72 glass cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('T'), 1, "1 torch cell");
+        assert_eq!(census(' '), 611, "611 space cells");
+    }
+
+    /// The six `l` cells are the column (7, dy 0..5, 9) with no local x=0 or
+    /// z=0 cell. The inclusive 17x17 fill window therefore counts exactly 6,
+    /// and (7,218,9) reads back as the north-facing ladder.
+    #[test]
+    fn building3_1_chars_resolve_to_the_jar_ladders() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_3_1_PART_JSON, BUILDING_3_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar building3_1 part and merged palette decode");
+        assert_eq!(placements.len(), 925, "every non-space cell is a placement");
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six ladders are the column (7, dy 0..5, 9)"
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|p| p.properties == vec![("facing".to_string(), "north".to_string())]),
+            "every l entry keeps the jar facing=north property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no ladder cell sits on the rim");
+        assert_eq!(
+            6 + rim_x + rim_z,
+            6,
+            "the inclusive 17x17 fill window counts exactly 6"
+        );
+        assert!(
+            cells.contains(&(7, 0, 9)),
+            "(7,0,9) is a ladder cell, so the in-game read-back at (7,218,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:wall_torch"), 1, "1 T torch cell");
+    }
+
+    /// `T` is declared only by `BUILDING_1_5_PALETTE_JSON`; the shared
+    /// `#`/`a`/`l` entries are byte-identical in both source palettes.
+    /// `BUILDING_2_1_PALETTE_JSON` alone therefore cannot decode the part.
+    /// `BUILDING_1_5_PALETTE_JSON` alone happens to declare all four chars, so
+    /// the merged literal is asserted to resolve exactly as it does - an
+    /// honest one-sided differential, not a second fake Err.
+    #[test]
+    fn building3_1_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_3_1_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the T char");
+        assert!(
+            err.contains("'T'") && err.contains("(7,2,11)"),
+            "the first missing char is T at (7,2,11): {err}"
+        );
+
+        let alone =
+            decode_city_with_variants(BUILDING_3_1_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect("building1_5's palette alone happens to declare all four chars");
+        let merged =
+            decode_city_with_variants(BUILDING_3_1_PART_JSON, BUILDING_3_1_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(alone.len(), merged.len(), "same placement count");
+        assert!(
+            alone.iter().zip(merged.iter()).all(|(a, m)| {
+                (a.dx, a.dy, a.dz) == (m.dx, m.dy, m.dz)
+                    && a.block == m.block
+                    && a.properties == m.properties
+            }),
+            "every merged entry resolves exactly as its source palette entry"
+        );
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}")
+                && BUILDING_2_1_PALETTE_JSON
+                    .contains("{\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}"),
+            "the # / a / l entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON.contains(
+                "{\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}"
+            ),
+            "the T entry is copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+    }
+}
+
+/// The building3_2 slice: the second part of the third building family. Its
+/// `#`/`a`/`l` chars are already carried by `BUILDING_2_1_PALETTE_JSON` and its
+/// `:`/`1`/`F`/`T` by `BUILDING_1_5_PALETTE_JSON`, so only the part bytes are
+/// new. The merged palette declares each char once, every entry verbatim from
+/// the palette that declares it, and leaves every shared palette untouched.
+#[cfg(test)]
+mod building3_2_tests {
+    use super::*;
+
+    /// The jar's `parts/building3_2.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `f7dd1820…`) in `building32/gate.log`.
+    #[test]
+    fn embedded_building3_2_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_3_2_PART_JSON).expect("jar building3_2 part parses"),
+        )
+        .expect("jar building3_2 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 977, "the part has 977 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 877, "877 stonebrick-variant cells");
+        assert_eq!(census('a'), 72, "72 glass cells");
+        assert_eq!(census(':'), 18, "18 iron-bar cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('1'), 2, "2 spawner cells");
+        assert_eq!(census('F'), 1, "1 weighted-furniture cell");
+        assert_eq!(census('T'), 1, "1 torch cell");
+        assert_eq!(census(' '), 559, "559 space cells");
+    }
+
+    /// The six `l` cells are the column (7, dy 0..5, 9) with no local x=0 or
+    /// z=0 cell. The inclusive 17x17 fill window therefore counts exactly 6,
+    /// and (7,230,9) reads back as the north-facing ladder.
+    #[test]
+    fn building3_2_chars_resolve_to_the_jar_ladders() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_3_2_PART_JSON, BUILDING_3_2_PALETTE_JSON, &variants)
+                .expect("the embedded jar building3_2 part and merged palette decode");
+        assert_eq!(placements.len(), 977, "every non-space cell is a placement");
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six ladders are the column (7, dy 0..5, 9)"
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|p| p.properties == vec![("facing".to_string(), "north".to_string())]),
+            "every l entry keeps the jar facing=north property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no ladder cell sits on the rim");
+        assert_eq!(
+            6 + rim_x + rim_z,
+            6,
+            "the inclusive 17x17 fill window counts exactly 6"
+        );
+        assert!(
+            cells.contains(&(7, 0, 9)),
+            "(7,0,9) is a ladder cell, so the in-game read-back at (7,230,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:wall_torch"), 1, "1 T torch cell");
+        assert_eq!(count("minecraft:iron_bars"), 18, "18 : iron-bar cells");
+        assert_eq!(count("minecraft:spawner"), 2, "2 1 spawner cells");
+        assert_eq!(count("minecraft:glass"), 72, "72 a glass cells");
+    }
+
+    /// `:`/`1`/`F`/`T` are declared only by `BUILDING_1_5_PALETTE_JSON`; the
+    /// shared `#`/`a`/`l` entries are byte-identical in both source palettes.
+    /// `BUILDING_2_1_PALETTE_JSON` alone therefore cannot decode the part (the
+    /// first missing char in scan order is `1` at (7,0,5)).
+    /// `BUILDING_1_5_PALETTE_JSON` alone happens to declare all seven chars, so
+    /// the merged literal is asserted to resolve exactly as it does - an
+    /// honest one-sided differential, not a second fake Err.
+    #[test]
+    fn building3_2_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_3_2_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the :/1/F/T chars");
+        assert!(
+            err.contains("'1'") && err.contains("(7,0,5)"),
+            "the first missing char is 1 at (7,0,5): {err}"
+        );
+
+        let alone =
+            decode_city_with_variants(BUILDING_3_2_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect("building1_5's palette alone happens to declare all seven chars");
+        let merged =
+            decode_city_with_variants(BUILDING_3_2_PART_JSON, BUILDING_3_2_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(alone.len(), merged.len(), "same placement count");
+        assert!(
+            alone.iter().zip(merged.iter()).all(|(a, m)| {
+                (a.dx, a.dy, a.dz) == (m.dx, m.dy, m.dz)
+                    && a.block == m.block
+                    && a.properties == m.properties
+            }),
+            "every merged entry resolves exactly as its source palette entry"
+        );
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}")
+                && BUILDING_2_1_PALETTE_JSON
+                    .contains("{\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}"),
+            "the # / a / l entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON.contains(
+                "{\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}"
+            ) && BUILDING_1_5_PALETTE_JSON.contains("{\"char\": \":\", \"block\": \"minecraft:iron_bars\"}")
+                && BUILDING_1_5_PALETTE_JSON
+                    .contains("{\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}"),
+            "the : / 1 / T entries are copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+    }
+}
+
+/// The building3_3 slice: the third part of the third building family. Its
+/// `#`/`a`/`l` chars are already carried by `BUILDING_2_1_PALETTE_JSON` and its
+/// `F`/`L`/`T` by `BUILDING_1_5_PALETTE_JSON`, so only the part bytes are new.
+/// The merged palette declares each char once, every entry verbatim from the
+/// palette that declares it, and leaves every shared palette untouched.
+#[cfg(test)]
+mod building3_3_tests {
+    use super::*;
+
+    /// The jar's `parts/building3_3.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `f7dd1820…`) in `building33/gate.log`.
+    #[test]
+    fn embedded_building3_3_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_3_3_PART_JSON).expect("jar building3_3 part parses"),
+        )
+        .expect("jar building3_3 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 971, "the part has 971 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 882, "882 stonebrick-variant cells");
+        assert_eq!(census('a'), 76, "76 glass cells");
+        assert_eq!(census('F'), 4, "4 weighted-furniture cells");
+        assert_eq!(census('L'), 1, "1 bookshelf cell");
+        assert_eq!(census('T'), 2, "2 torch cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census(' '), 565, "565 space cells");
+    }
+
+    /// The six `l` cells are the column (7, dy 0..5, 9) with no local x=0 or
+    /// z=0 cell. The inclusive 17x17 fill window therefore counts exactly 6,
+    /// and (7,182,9) reads back as the north-facing ladder.
+    #[test]
+    fn building3_3_chars_resolve_to_the_jar_ladders() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_3_3_PART_JSON, BUILDING_3_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building3_3 part and merged palette decode");
+        assert_eq!(placements.len(), 971, "every non-space cell is a placement");
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six ladders are the column (7, dy 0..5, 9)"
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|p| p.properties == vec![("facing".to_string(), "north".to_string())]),
+            "every l entry keeps the jar facing=north property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no ladder cell sits on the rim");
+        assert_eq!(
+            6 + rim_x + rim_z,
+            6,
+            "the inclusive 17x17 fill window counts exactly 6"
+        );
+        assert!(
+            cells.contains(&(7, 0, 9)),
+            "(7,0,9) is a ladder cell, so the in-game read-back at (7,182,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:wall_torch"), 2, "2 T torch cells");
+        assert_eq!(count("minecraft:bookshelf"), 1, "1 L bookshelf cell");
+        assert_eq!(count("minecraft:glass"), 76, "76 a glass cells");
+    }
+
+    /// `F`/`L`/`T` are declared only by `BUILDING_1_5_PALETTE_JSON`; the
+    /// shared `#`/`a`/`l` entries are byte-identical in both source palettes.
+    /// `BUILDING_2_1_PALETTE_JSON` alone therefore cannot decode the part (the
+    /// first missing char in scan order is `F` at (4,1,2)).
+    /// `BUILDING_1_5_PALETTE_JSON` alone happens to declare all six chars, so
+    /// the merged literal is asserted to resolve exactly as it does - an
+    /// honest one-sided differential, not a second fake Err.
+    #[test]
+    fn building3_3_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_3_3_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the F/L/T chars");
+        assert!(
+            err.contains("'F'") && err.contains("(4,1,2)"),
+            "the first missing char is F at (4,1,2): {err}"
+        );
+
+        let alone =
+            decode_city_with_variants(BUILDING_3_3_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect("building1_5's palette alone happens to declare all six chars");
+        let merged =
+            decode_city_with_variants(BUILDING_3_3_PART_JSON, BUILDING_3_3_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(alone.len(), merged.len(), "same placement count");
+        assert!(
+            alone.iter().zip(merged.iter()).all(|(a, m)| {
+                (a.dx, a.dy, a.dz) == (m.dx, m.dy, m.dz)
+                    && a.block == m.block
+                    && a.properties == m.properties
+            }),
+            "every merged entry resolves exactly as its source palette entry"
+        );
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}")
+                && BUILDING_2_1_PALETTE_JSON
+                    .contains("{\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}"),
+            "the # / a / l entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON.contains(
+                "{\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}"
+            ) && BUILDING_1_5_PALETTE_JSON
+                .contains("{\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}")
+                && BUILDING_1_5_PALETTE_JSON.contains("{\"char\": \"F\", \"blocks\": ["),
+            "the F / L / T entries are copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+    }
+}
+
+/// The building3_4 slice: the fourth and last part of the third building
+/// family. Its `#`/`a`/`l` chars are already carried by
+/// `BUILDING_2_1_PALETTE_JSON`, its `1`/`C`/`F`/`T` by
+/// `BUILDING_1_5_PALETTE_JSON`, and its `%` is copied verbatim from the jar's
+/// `palettes/common.json` (a weighted cobweb/air entry no carried palette
+/// declares). The merged palette declares each char once, every entry
+/// verbatim from the palette that declares it, and leaves every shared
+/// palette untouched.
+#[cfg(test)]
+mod building3_4_tests {
+    use super::*;
+
+    /// The jar's `parts/building3_4.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `de687789…`) in `building34/gate.log`.
+    #[test]
+    fn embedded_building3_4_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_3_4_PART_JSON).expect("jar building3_4 part parses"),
+        )
+        .expect("jar building3_4 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 992, "the part has 992 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 903, "903 stonebrick-variant cells");
+        assert_eq!(census('a'), 72, "72 glass cells");
+        assert_eq!(census('1'), 2, "2 spawner cells");
+        assert_eq!(census('F'), 2, "2 weighted-furniture cells");
+        assert_eq!(census('C'), 1, "1 chest cell");
+        assert_eq!(census('T'), 2, "2 torch cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('%'), 4, "4 weighted cobweb cells");
+        assert_eq!(census(' '), 544, "544 space cells");
+    }
+
+    /// The six `l` cells are the column (7, dy 0..5, 9) with no local x=0 or
+    /// z=0 cell. The inclusive 17x17 fill window therefore counts exactly 6,
+    /// and (7,194,9) reads back as the north-facing ladder.
+    #[test]
+    fn building3_4_chars_resolve_to_the_jar_ladders() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_3_4_PART_JSON, BUILDING_3_4_PALETTE_JSON, &variants)
+                .expect("the embedded jar building3_4 part and merged palette decode");
+        assert_eq!(placements.len(), 992, "every non-space cell is a placement");
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six ladders are the column (7, dy 0..5, 9)"
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|p| p.properties == vec![("facing".to_string(), "north".to_string())]),
+            "every l entry keeps the jar facing=north property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no ladder cell sits on the rim");
+        assert_eq!(
+            6 + rim_x + rim_z,
+            6,
+            "the inclusive 17x17 fill window counts exactly 6"
+        );
+        assert!(
+            cells.contains(&(7, 0, 9)),
+            "(7,0,9) is a ladder cell, so the in-game read-back at (7,194,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:wall_torch"), 2, "2 T torch cells");
+        assert_eq!(count("minecraft:glass"), 72, "72 a glass cells");
+        assert_eq!(count("minecraft:spawner"), 2, "2 1 spawner cells");
+        assert_eq!(count("minecraft:chest"), 1, "1 C chest cell");
+    }
+
+    /// `1`/`C`/`F`/`T` are declared only by `BUILDING_1_5_PALETTE_JSON`, and
+    /// `%` by neither carried palette (only the jar's `common.json` declares
+    /// it); the shared `#`/`a`/`l` entries are byte-identical in both source
+    /// palettes. This part therefore has a **two-sided** differential:
+    /// `BUILDING_2_1_PALETTE_JSON` alone fails on `1` at (12,0,5), and
+    /// `BUILDING_1_5_PALETTE_JSON` alone fails on `%` at (13,3,6) - neither
+    /// single palette can decode it. The merged literal is asserted to
+    /// resolve every entry as its source palette does.
+    #[test]
+    fn building3_4_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_3_4_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the 1/C/F/T chars");
+        assert!(
+            err.contains("'1'") && err.contains("(12,0,5)"),
+            "the first missing char is 1 at (12,0,5): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_3_4_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect_err("building1_5's palette alone lacks the % char");
+        assert!(
+            err.contains("'%'") && err.contains("(13,3,6)"),
+            "the first missing char is % at (13,3,6): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_3_4_PART_JSON, BUILDING_3_4_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(merged.len(), 992, "the merged palette resolves every cell");
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}")
+                && BUILDING_2_1_PALETTE_JSON
+                    .contains("{\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}"),
+            "the # / a / l entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON.contains(
+                "{\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}"
+            ) && BUILDING_1_5_PALETTE_JSON
+                .contains("{\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}")
+                && BUILDING_1_5_PALETTE_JSON
+                    .contains("{\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}"),
+            "the 1 / C / T entries are copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_3_4_PALETTE_JSON.contains(
+                "{\"char\": \"%\", \"blocks\": [{\"random\": 40, \"block\": \"minecraft:cobweb\"}, {\"random\": 1000, \"block\": \"minecraft:air\"}]}"
+            ),
+            "the % entry is copied verbatim from the jar's common.json"
+        );
+    }
+}
+
+/// The building4_1 slice: the first part of the fourth building family. Its
+/// `#`/`a` chars are carried by `BUILDING_2_1_PALETTE_JSON`, its
+/// `1`/`C`/`F`/`T`/`:`/`*` by `BUILDING_1_5_PALETTE_JSON`, its `S` by
+/// `STREET_PALETTE_JSON`, and its `c`/`d` are the jar's
+/// `palettes/default.json` entries (stone-brick stairs, south/bottom and
+/// north/top) no carried palette declares. The merged palette declares each
+/// char once, every entry verbatim from the palette that declares it, and
+/// leaves every shared palette untouched.
+#[cfg(test)]
+mod building4_1_tests {
+    use super::*;
+
+    /// The jar's `parts/building4_1.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `71ae1ecc…`) in `building41/gate.log`.
+    #[test]
+    fn embedded_building4_1_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_4_1_PART_JSON).expect("jar building4_1 part parses"),
+        )
+        .expect("jar building4_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1012, "the part has 1012 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 741, "741 stonebrick-variant cells");
+        assert_eq!(census('a'), 120, "120 glass cells");
+        assert_eq!(census('S'), 115, "115 double-slab cells");
+        assert_eq!(census('c'), 12, "12 bottom/south stone-brick stair cells");
+        assert_eq!(census('d'), 6, "6 top/north stone-brick stair cells");
+        assert_eq!(census(':'), 11, "11 iron-bar cells");
+        assert_eq!(census('*'), 2, "2 potted-cactus cells");
+        assert_eq!(census('F'), 2, "2 weighted-furniture cells");
+        assert_eq!(census('1'), 1, "1 spawner cell");
+        assert_eq!(census('C'), 1, "1 chest cell");
+        assert_eq!(census('T'), 1, "1 torch cell");
+        assert_eq!(census(' '), 524, "524 space cells");
+    }
+
+    /// The twelve `c` cells are south/bottom/straight stone-brick stairs and
+    /// the six `d` cells north/top/straight ones; no stair cell sits at local
+    /// x=0 or z=0, so the inclusive 17x17 fill window counts exactly 18.
+    /// (10,91,13) and (10,92,9) are the in-game read-back cells.
+    #[test]
+    fn building4_1_chars_resolve_to_the_jar_stair_properties() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_4_1_PART_JSON, BUILDING_4_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar building4_1 part and merged palette decode");
+        assert_eq!(
+            placements.len(),
+            1012,
+            "every non-space cell is a placement"
+        );
+
+        let stairs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:stone_brick_stairs")
+            .collect();
+        assert_eq!(stairs.len(), 18, "the 12 c + 6 d cells resolve to stairs");
+
+        let bottom: Vec<(usize, usize, usize)> = stairs
+            .iter()
+            .filter(|p| {
+                p.properties
+                    == vec![
+                        ("facing".to_string(), "south".to_string()),
+                        ("half".to_string(), "bottom".to_string()),
+                        ("shape".to_string(), "straight".to_string()),
+                    ]
+            })
+            .map(|p| (p.dx, p.dy, p.dz))
+            .collect();
+        assert_eq!(
+            bottom,
+            vec![
+                (10, 0, 13),
+                (11, 0, 13),
+                (10, 1, 8),
+                (11, 1, 8),
+                (10, 2, 9),
+                (11, 2, 9),
+                (10, 3, 10),
+                (11, 3, 10),
+                (10, 4, 11),
+                (11, 4, 11),
+                (10, 5, 12),
+                (11, 5, 12)
+            ],
+            "the twelve c cells are the south/bottom/straight stairs"
+        );
+        let top: Vec<(usize, usize, usize)> = stairs
+            .iter()
+            .filter(|p| {
+                p.properties
+                    == vec![
+                        ("facing".to_string(), "north".to_string()),
+                        ("half".to_string(), "top".to_string()),
+                        ("shape".to_string(), "straight".to_string()),
+                    ]
+            })
+            .map(|p| (p.dx, p.dy, p.dz))
+            .collect();
+        assert_eq!(
+            top,
+            vec![
+                (10, 1, 9),
+                (11, 1, 9),
+                (10, 2, 10),
+                (11, 2, 10),
+                (10, 3, 11),
+                (11, 3, 11)
+            ],
+            "the six d cells are the north/top/straight stairs"
+        );
+
+        let rim_x = stairs.iter().filter(|p| p.dx == 0).count();
+        let rim_z = stairs.iter().filter(|p| p.dz == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no stair cell sits on the rim");
+        assert_eq!(
+            18 + rim_x + rim_z,
+            18,
+            "the inclusive 17x17 fill window counts exactly 18"
+        );
+        assert!(
+            stairs.iter().any(|p| (p.dx, p.dy, p.dz) == (10, 0, 13)),
+            "(10,0,13) is a c stair, so the read-back at (10,91,13) hits it"
+        );
+        assert!(
+            stairs.iter().any(|p| (p.dx, p.dy, p.dz) == (10, 1, 9)),
+            "(10,1,9) is a d stair, so the read-back at (10,92,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 120, "120 a glass cells");
+        assert_eq!(
+            count("minecraft:smooth_stone_slab"),
+            115,
+            "115 S double-slab cells"
+        );
+        assert_eq!(count("minecraft:iron_bars"), 11, "11 : iron-bar cells");
+        assert_eq!(count("minecraft:wall_torch"), 1, "1 T torch cell");
+        assert_eq!(count("minecraft:spawner"), 1, "1 1 spawner cell");
+        assert_eq!(count("minecraft:chest"), 1, "1 C chest cell");
+        assert_eq!(
+            count("minecraft:potted_cactus"),
+            2,
+            "2 * potted-cactus cells"
+        );
+    }
+
+    /// `#`/`a` are declared only by `BUILDING_2_1_PALETTE_JSON`, `S` only by
+    /// `STREET_PALETTE_JSON`, and `c`/`d` by neither carried palette (only the
+    /// jar's `default.json` declares them). This part therefore has a
+    /// **two-sided** differential: the first palette alone fails on `S` at
+    /// (1,0,0), the street palette alone fails on `#` at (0,0,0) - neither
+    /// single palette can decode it. The merged literal is asserted to
+    /// resolve every entry as its source palette does.
+    #[test]
+    fn building4_1_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_4_1_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the S/c/d chars");
+        assert!(
+            err.contains("'S'") && err.contains("(1,0,0)"),
+            "the first missing char is S at (1,0,0): {err}"
+        );
+        let err = decode_city_with_variants(BUILDING_4_1_PART_JSON, STREET_PALETTE_JSON, &variants)
+            .expect_err("the street palette alone lacks the # char");
+        assert!(
+            err.contains("'#'") && err.contains("(0,0,0)"),
+            "the first missing char is # at (0,0,0): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_4_1_PART_JSON, BUILDING_4_1_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(merged.len(), 1012, "the merged palette resolves every cell");
+
+        let palette = parse_json(BUILDING_4_1_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(entries.len(), 11, "one entry per non-space char");
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        let mut unique = chars.clone();
+        unique.sort_unstable();
+        unique.dedup();
+        assert_eq!(unique.len(), chars.len(), "no char is declared twice");
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}"),
+            "the # / a entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON.contains(
+                "{\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}"
+            ) && BUILDING_1_5_PALETTE_JSON
+                .contains("{\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}")
+                && BUILDING_1_5_PALETTE_JSON
+                    .contains("{\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}")
+                && BUILDING_1_5_PALETTE_JSON
+                    .contains("{\"char\": \":\", \"block\": \"minecraft:iron_bars\"}")
+                && BUILDING_1_5_PALETTE_JSON
+                    .contains("{\"char\": \"*\", \"block\": \"minecraft:potted_cactus\"}"),
+            "the 1 / C / T / : / * entries are copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+        let street = parse_json(STREET_PALETTE_JSON).expect("the carried street palette parses");
+        let street_entries = street
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the street palette has a palette array");
+        let street_s = street_entries
+            .iter()
+            .find(|e| e.get("char").and_then(Json::as_str) == Some("S"))
+            .expect("STREET_PALETTE_JSON declares S");
+        assert_eq!(
+            street_s.get("block").and_then(Json::as_str),
+            Some("minecraft:smooth_stone_slab[type=double]"),
+            "the S entry is the carried street palette's"
+        );
+        assert!(
+            BUILDING_4_1_PALETTE_JSON.contains(
+                "{\"char\": \"c\", \"block\": \"minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]\"}"
+            ) && BUILDING_4_1_PALETTE_JSON.contains(
+                "{\"char\": \"d\", \"block\": \"minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]\"}"
+            ),
+            "the c / d entries are the jar default.json entries verbatim"
+        );
+    }
+}
+
+/// The building4_2 slice: the second part of the fourth building family. Its
+/// `#`/`a` chars are carried by `BUILDING_2_1_PALETTE_JSON`, its
+/// `1`/`C`/`F`/`T`/`:` by `BUILDING_1_5_PALETTE_JSON`, its `S` by
+/// `STREET_PALETTE_JSON`, and its `c`/`d` are the jar's
+/// `palettes/default.json` entries (stone-brick stairs, south/bottom and
+/// north/top) no carried palette declares. The merged palette declares each
+/// char once, every entry verbatim from the palette that declares it, and
+/// leaves every shared palette untouched.
+#[cfg(test)]
+mod building4_2_tests {
+    use super::*;
+
+    /// The jar's `parts/building4_2.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `4ad3449e…`) in `building42/gate.log`.
+    #[test]
+    fn embedded_building4_2_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_4_2_PART_JSON).expect("jar building4_2 part parses"),
+        )
+        .expect("jar building4_2 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 993, "the part has 993 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 719, "719 stonebrick-variant cells");
+        assert_eq!(census('a'), 128, "128 glass cells");
+        assert_eq!(census('S'), 112, "112 double-slab cells");
+        assert_eq!(census('c'), 12, "12 bottom/south stone-brick stair cells");
+        assert_eq!(census('d'), 6, "6 top/north stone-brick stair cells");
+        assert_eq!(census(':'), 8, "8 iron-bar cells");
+        assert_eq!(census('F'), 4, "4 weighted-furniture cells");
+        assert_eq!(census('T'), 2, "2 torch cells");
+        assert_eq!(census('1'), 1, "1 spawner cell");
+        assert_eq!(census('C'), 1, "1 chest cell");
+        assert_eq!(census(' '), 543, "543 space cells");
+    }
+
+    /// The twelve `c` cells are south/bottom/straight stone-brick stairs and
+    /// the six `d` cells north/top/straight ones; no stair cell sits at local
+    /// x=0 or z=0, so the inclusive 17x17 fill window counts exactly 18.
+    /// (10,158,13) and (10,159,9) are the in-game read-back cells.
+    #[test]
+    fn building4_2_chars_resolve_to_the_jar_stair_properties() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_4_2_PART_JSON, BUILDING_4_2_PALETTE_JSON, &variants)
+                .expect("the embedded jar building4_2 part and merged palette decode");
+        assert_eq!(placements.len(), 993, "every non-space cell is a placement");
+
+        let stairs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:stone_brick_stairs")
+            .collect();
+        assert_eq!(stairs.len(), 18, "the 12 c + 6 d cells resolve to stairs");
+
+        let bottom: Vec<(usize, usize, usize)> = stairs
+            .iter()
+            .filter(|p| {
+                p.properties
+                    == vec![
+                        ("facing".to_string(), "south".to_string()),
+                        ("half".to_string(), "bottom".to_string()),
+                        ("shape".to_string(), "straight".to_string()),
+                    ]
+            })
+            .map(|p| (p.dx, p.dy, p.dz))
+            .collect();
+        assert_eq!(
+            bottom,
+            vec![
+                (10, 0, 13),
+                (11, 0, 13),
+                (10, 1, 8),
+                (11, 1, 8),
+                (10, 2, 9),
+                (11, 2, 9),
+                (10, 3, 10),
+                (11, 3, 10),
+                (10, 4, 11),
+                (11, 4, 11),
+                (10, 5, 12),
+                (11, 5, 12)
+            ],
+            "the twelve c cells are the south/bottom/straight stairs"
+        );
+        let top: Vec<(usize, usize, usize)> = stairs
+            .iter()
+            .filter(|p| {
+                p.properties
+                    == vec![
+                        ("facing".to_string(), "north".to_string()),
+                        ("half".to_string(), "top".to_string()),
+                        ("shape".to_string(), "straight".to_string()),
+                    ]
+            })
+            .map(|p| (p.dx, p.dy, p.dz))
+            .collect();
+        assert_eq!(
+            top,
+            vec![
+                (10, 1, 9),
+                (11, 1, 9),
+                (10, 2, 10),
+                (11, 2, 10),
+                (10, 3, 11),
+                (11, 3, 11)
+            ],
+            "the six d cells are the north/top/straight stairs"
+        );
+
+        let rim_x = stairs.iter().filter(|p| p.dx == 0).count();
+        let rim_z = stairs.iter().filter(|p| p.dz == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no stair cell sits on the rim");
+        assert_eq!(
+            18 + rim_x + rim_z,
+            18,
+            "the inclusive 17x17 fill window counts exactly 18"
+        );
+        assert!(
+            stairs.iter().any(|p| (p.dx, p.dy, p.dz) == (10, 0, 13)),
+            "(10,0,13) is a c stair, so the read-back at (10,158,13) hits it"
+        );
+        assert!(
+            stairs.iter().any(|p| (p.dx, p.dy, p.dz) == (10, 1, 9)),
+            "(10,1,9) is a d stair, so the read-back at (10,159,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 128, "128 a glass cells");
+        assert_eq!(
+            count("minecraft:smooth_stone_slab"),
+            112,
+            "112 S double-slab cells"
+        );
+        assert_eq!(count("minecraft:iron_bars"), 8, "8 : iron-bar cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "2 T torch cells");
+        assert_eq!(count("minecraft:spawner"), 1, "1 1 spawner cell");
+        assert_eq!(count("minecraft:chest"), 1, "1 C chest cell");
+    }
+
+    /// `#`/`a` are declared only by `BUILDING_2_1_PALETTE_JSON`, `S` only by
+    /// `STREET_PALETTE_JSON`, and `c`/`d` by neither carried palette (only the
+    /// jar's `default.json` declares them). This part therefore has a
+    /// **two-sided** differential: the first palette alone fails on `S` at
+    /// (1,0,0), the street palette alone fails on `#` at (0,0,0) - neither
+    /// single palette can decode it. The merged literal is asserted to
+    /// resolve every entry as its source palette does.
+    #[test]
+    fn building4_2_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_4_2_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the S/c/d chars");
+        assert!(
+            err.contains("'S'") && err.contains("(1,0,0)"),
+            "the first missing char is S at (1,0,0): {err}"
+        );
+        let err = decode_city_with_variants(BUILDING_4_2_PART_JSON, STREET_PALETTE_JSON, &variants)
+            .expect_err("the street palette alone lacks the # char");
+        assert!(
+            err.contains("'#'") && err.contains("(0,0,0)"),
+            "the first missing char is # at (0,0,0): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_4_2_PART_JSON, BUILDING_4_2_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(merged.len(), 993, "the merged palette resolves every cell");
+
+        let palette = parse_json(BUILDING_4_2_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(entries.len(), 10, "one entry per non-space char");
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        let mut unique = chars.clone();
+        unique.sort_unstable();
+        unique.dedup();
+        assert_eq!(unique.len(), chars.len(), "no char is declared twice");
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}"),
+            "the # / a entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON.contains(
+                "{\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}"
+            ) && BUILDING_1_5_PALETTE_JSON
+                .contains("{\"char\": \"1\", \"block\": \"minecraft:spawner\", \"mob\": \"easymobs\"}")
+                && BUILDING_1_5_PALETTE_JSON
+                    .contains("{\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}")
+                && BUILDING_1_5_PALETTE_JSON
+                    .contains("{\"char\": \":\", \"block\": \"minecraft:iron_bars\"}"),
+            "the 1 / C / T / : entries are copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+        let street = parse_json(STREET_PALETTE_JSON).expect("the carried street palette parses");
+        let street_entries = street
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the street palette has a palette array");
+        let street_s = street_entries
+            .iter()
+            .find(|e| e.get("char").and_then(Json::as_str) == Some("S"))
+            .expect("STREET_PALETTE_JSON declares S");
+        assert_eq!(
+            street_s.get("block").and_then(Json::as_str),
+            Some("minecraft:smooth_stone_slab[type=double]"),
+            "the S entry is the carried street palette's"
+        );
+        assert!(
+            BUILDING_4_2_PALETTE_JSON.contains(
+                "{\"char\": \"c\", \"block\": \"minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]\"}"
+            ) && BUILDING_4_2_PALETTE_JSON.contains(
+                "{\"char\": \"d\", \"block\": \"minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]\"}"
+            ),
+            "the c / d entries are the jar default.json entries verbatim"
+        );
+    }
+}
+
+/// The forty-third decoded part, `parts/building4_3.json` from the cached jar
+/// (2,618 B, sha256 `155bf779…`), embedded byte-identically in
+/// `BUILDING_4_3_PART_JSON`. Its `#`/`a` chars are carried by
+/// `BUILDING_2_1_PALETTE_JSON`, its `F`/`:` by `BUILDING_1_5_PALETTE_JSON`, its
+/// `S` by `STREET_PALETTE_JSON`, and its `Q`/`c`/`d` are the jar's
+/// `palettes/default.json` entries (quartz block; stone-brick stairs,
+/// south/bottom and north/top) no carried palette declares. The merged palette
+/// declares each char once, every entry verbatim from the palette that declares
+/// it, and leaves every shared palette untouched.
+#[cfg(test)]
+mod building4_3_tests {
+    use super::*;
+
+    /// The jar's `parts/building4_3.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `155bf779…`) in `building43/gate.log`.
+    #[test]
+    fn embedded_building4_3_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_4_3_PART_JSON).expect("jar building4_3 part parses"),
+        )
+        .expect("jar building4_3 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 992, "the part has 992 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 706, "706 stonebrick-variant cells");
+        assert_eq!(census('a'), 120, "120 glass cells");
+        assert_eq!(census('S'), 112, "112 double-slab cells");
+        assert_eq!(census('Q'), 24, "24 quartz-block cells");
+        assert_eq!(census('c'), 12, "12 bottom/south stone-brick stair cells");
+        assert_eq!(census('d'), 6, "6 top/north stone-brick stair cells");
+        assert_eq!(census(':'), 8, "8 iron-bar cells");
+        assert_eq!(census('F'), 4, "4 weighted-furniture cells");
+        assert_eq!(census(' '), 544, "544 space cells");
+    }
+
+    /// The twelve `c` cells are south/bottom/straight stone-brick stairs and
+    /// the six `d` cells north/top/straight ones; no stair cell sits at local
+    /// x=0 or z=0, so the inclusive 17x17 fill window counts exactly 18.
+    /// (10,171,13) and (10,172,9) are the in-game read-back cells.
+    #[test]
+    fn building4_3_chars_resolve_to_the_jar_stair_properties() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_4_3_PART_JSON, BUILDING_4_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar building4_3 part and merged palette decode");
+        assert_eq!(placements.len(), 992, "every non-space cell is a placement");
+
+        let stairs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:stone_brick_stairs")
+            .collect();
+        assert_eq!(stairs.len(), 18, "the 12 c + 6 d cells resolve to stairs");
+
+        let bottom: Vec<(usize, usize, usize)> = stairs
+            .iter()
+            .filter(|p| {
+                p.properties
+                    == vec![
+                        ("facing".to_string(), "south".to_string()),
+                        ("half".to_string(), "bottom".to_string()),
+                        ("shape".to_string(), "straight".to_string()),
+                    ]
+            })
+            .map(|p| (p.dx, p.dy, p.dz))
+            .collect();
+        assert_eq!(
+            bottom,
+            vec![
+                (10, 0, 13),
+                (11, 0, 13),
+                (10, 1, 8),
+                (11, 1, 8),
+                (10, 2, 9),
+                (11, 2, 9),
+                (10, 3, 10),
+                (11, 3, 10),
+                (10, 4, 11),
+                (11, 4, 11),
+                (10, 5, 12),
+                (11, 5, 12)
+            ],
+            "the twelve c cells are the south/bottom/straight stairs"
+        );
+        let top: Vec<(usize, usize, usize)> = stairs
+            .iter()
+            .filter(|p| {
+                p.properties
+                    == vec![
+                        ("facing".to_string(), "north".to_string()),
+                        ("half".to_string(), "top".to_string()),
+                        ("shape".to_string(), "straight".to_string()),
+                    ]
+            })
+            .map(|p| (p.dx, p.dy, p.dz))
+            .collect();
+        assert_eq!(
+            top,
+            vec![
+                (10, 1, 9),
+                (11, 1, 9),
+                (10, 2, 10),
+                (11, 2, 10),
+                (10, 3, 11),
+                (11, 3, 11)
+            ],
+            "the six d cells are the north/top/straight stairs"
+        );
+
+        let rim_x = stairs.iter().filter(|p| p.dx == 0).count();
+        let rim_z = stairs.iter().filter(|p| p.dz == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no stair cell sits on the rim");
+        assert_eq!(
+            18 + rim_x + rim_z,
+            18,
+            "the inclusive 17x17 fill window counts exactly 18"
+        );
+        assert!(
+            stairs.iter().any(|p| (p.dx, p.dy, p.dz) == (10, 0, 13)),
+            "(10,0,13) is a c stair, so the read-back at (10,171,13) hits it"
+        );
+        assert!(
+            stairs.iter().any(|p| (p.dx, p.dy, p.dz) == (10, 1, 9)),
+            "(10,1,9) is a d stair, so the read-back at (10,172,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 120, "120 a glass cells");
+        assert_eq!(
+            count("minecraft:smooth_stone_slab"),
+            112,
+            "112 S double-slab cells"
+        );
+        assert_eq!(count("minecraft:quartz_block"), 24, "24 Q quartz cells");
+        assert_eq!(count("minecraft:iron_bars"), 8, "8 : iron-bar cells");
+    }
+
+    /// `#`/`a` are declared only by `BUILDING_2_1_PALETTE_JSON` and `S` only by
+    /// `STREET_PALETTE_JSON` (neither carried palette declares `Q`/`c`/`d`; only
+    /// the jar's `default.json` does). This part therefore has a **two-sided**
+    /// differential: the first palette alone fails on `S` at (1,0,0), the
+    /// street palette alone fails on `#` at (0,0,0) - neither single palette
+    /// can decode it. The merged literal is asserted to resolve every entry as
+    /// its source palette does.
+    #[test]
+    fn building4_3_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_4_3_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the S/Q/c/d chars");
+        assert!(
+            err.contains("'S'") && err.contains("(1,0,0)"),
+            "the first missing char is S at (1,0,0): {err}"
+        );
+        let err = decode_city_with_variants(BUILDING_4_3_PART_JSON, STREET_PALETTE_JSON, &variants)
+            .expect_err("the street palette alone lacks the # char");
+        assert!(
+            err.contains("'#'") && err.contains("(0,0,0)"),
+            "the first missing char is # at (0,0,0): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_4_3_PART_JSON, BUILDING_4_3_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(merged.len(), 992, "the merged palette resolves every cell");
+
+        let palette = parse_json(BUILDING_4_3_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(entries.len(), 8, "one entry per non-space char");
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        let mut unique = chars.clone();
+        unique.sort_unstable();
+        unique.dedup();
+        assert_eq!(unique.len(), chars.len(), "no char is declared twice");
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}"),
+            "the # / a entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON
+                .contains("{\"char\": \":\", \"block\": \"minecraft:iron_bars\"}")
+                && BUILDING_1_5_PALETTE_JSON.contains("{\"char\": \"F\", \"blocks\": ["),
+            "the F / : entries are copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+        let street = parse_json(STREET_PALETTE_JSON).expect("the carried street palette parses");
+        let street_entries = street
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the street palette has a palette array");
+        let street_s = street_entries
+            .iter()
+            .find(|e| e.get("char").and_then(Json::as_str) == Some("S"))
+            .expect("STREET_PALETTE_JSON declares S");
+        assert_eq!(
+            street_s.get("block").and_then(Json::as_str),
+            Some("minecraft:smooth_stone_slab[type=double]"),
+            "the S entry is the carried street palette's"
+        );
+        assert!(
+            BUILDING_4_3_PALETTE_JSON.contains(
+                "{\"char\": \"Q\", \"block\": \"minecraft:quartz_block\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_4_3_PALETTE_JSON.contains(
+                "{\"char\": \"c\", \"block\": \"minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]\"}"
+            ) && BUILDING_4_3_PALETTE_JSON.contains(
+                "{\"char\": \"d\", \"block\": \"minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]\"}"
+            ),
+            "the Q / c / d entries are the jar default.json entries verbatim"
+        );
+    }
+}
+
+/// The forty-fourth decoded part, `parts/building4_4.json` from the cached jar
+/// (2,618 B, sha256 `e9ea73e1…`), embedded byte-identically in
+/// `BUILDING_4_4_PART_JSON`. Its `#`/`a` chars are carried by
+/// `BUILDING_2_1_PALETTE_JSON`, its `F`/`:`/`T` by `BUILDING_1_5_PALETTE_JSON`,
+/// its `S` by `STREET_PALETTE_JSON`, and its `c`/`d` are the jar's
+/// `palettes/default.json` entries (stone-brick stairs, south/bottom and
+/// north/top) no carried palette declares. The merged palette declares each
+/// char once, every entry verbatim from the palette that declares it, and
+/// leaves every shared palette untouched.
+#[cfg(test)]
+mod building4_4_tests {
+    use super::*;
+
+    /// The jar's `parts/building4_4.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `e9ea73e1…`) in `building44/gate.log`.
+    #[test]
+    fn embedded_building4_4_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_4_4_PART_JSON).expect("jar building4_4 part parses"),
+        )
+        .expect("jar building4_4 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 998, "the part has 998 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 707, "707 stonebrick-variant cells");
+        assert_eq!(census('a'), 120, "120 glass cells");
+        assert_eq!(census('S'), 112, "112 double-slab cells");
+        assert_eq!(census(':'), 38, "38 iron-bar cells");
+        assert_eq!(census('c'), 12, "12 bottom/south stone-brick stair cells");
+        assert_eq!(census('d'), 6, "6 top/north stone-brick stair cells");
+        assert_eq!(census('F'), 2, "2 weighted-furniture cells");
+        assert_eq!(census('T'), 1, "1 wall-torch cell");
+        assert_eq!(census(' '), 538, "538 space cells");
+    }
+
+    /// The twelve `c` cells are south/bottom/straight stone-brick stairs and
+    /// the six `d` cells north/top/straight ones; no stair cell sits at local
+    /// x=0 or z=0, so the inclusive 17x17 fill window counts exactly 18.
+    /// (10,0,13) and (10,1,9) are the in-game read-back cells.
+    #[test]
+    fn building4_4_chars_resolve_to_the_jar_stair_properties() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_4_4_PART_JSON, BUILDING_4_4_PALETTE_JSON, &variants)
+                .expect("the embedded jar building4_4 part and merged palette decode");
+        assert_eq!(placements.len(), 998, "every non-space cell is a placement");
+
+        let stairs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:stone_brick_stairs")
+            .collect();
+        assert_eq!(stairs.len(), 18, "the 12 c + 6 d cells resolve to stairs");
+
+        let bottom: Vec<(usize, usize, usize)> = stairs
+            .iter()
+            .filter(|p| {
+                p.properties
+                    == vec![
+                        ("facing".to_string(), "south".to_string()),
+                        ("half".to_string(), "bottom".to_string()),
+                        ("shape".to_string(), "straight".to_string()),
+                    ]
+            })
+            .map(|p| (p.dx, p.dy, p.dz))
+            .collect();
+        assert_eq!(
+            bottom,
+            vec![
+                (10, 0, 13),
+                (11, 0, 13),
+                (10, 1, 8),
+                (11, 1, 8),
+                (10, 2, 9),
+                (11, 2, 9),
+                (10, 3, 10),
+                (11, 3, 10),
+                (10, 4, 11),
+                (11, 4, 11),
+                (10, 5, 12),
+                (11, 5, 12)
+            ],
+            "the twelve c cells are the south/bottom/straight stairs"
+        );
+        let top: Vec<(usize, usize, usize)> = stairs
+            .iter()
+            .filter(|p| {
+                p.properties
+                    == vec![
+                        ("facing".to_string(), "north".to_string()),
+                        ("half".to_string(), "top".to_string()),
+                        ("shape".to_string(), "straight".to_string()),
+                    ]
+            })
+            .map(|p| (p.dx, p.dy, p.dz))
+            .collect();
+        assert_eq!(
+            top,
+            vec![
+                (10, 1, 9),
+                (11, 1, 9),
+                (10, 2, 10),
+                (11, 2, 10),
+                (10, 3, 11),
+                (11, 3, 11)
+            ],
+            "the six d cells are the north/top/straight stairs"
+        );
+
+        let rim_x = stairs.iter().filter(|p| p.dx == 0).count();
+        let rim_z = stairs.iter().filter(|p| p.dz == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no stair cell sits on the rim");
+        assert_eq!(
+            18 + rim_x + rim_z,
+            18,
+            "the inclusive 17x17 fill window counts exactly 18"
+        );
+        assert!(
+            stairs.iter().any(|p| (p.dx, p.dy, p.dz) == (10, 0, 13)),
+            "(10,0,13) is a c stair, so the read-back at (10,0,13) hits it"
+        );
+        assert!(
+            stairs.iter().any(|p| (p.dx, p.dy, p.dz) == (10, 1, 9)),
+            "(10,1,9) is a d stair, so the read-back at (10,1,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 120, "120 a glass cells");
+        assert_eq!(
+            count("minecraft:smooth_stone_slab"),
+            112,
+            "112 S double-slab cells"
+        );
+        assert_eq!(count("minecraft:iron_bars"), 38, "38 : iron-bar cells");
+        assert_eq!(count("minecraft:wall_torch"), 1, "1 T wall-torch cell");
+    }
+
+    /// `#`/`a` are declared only by `BUILDING_2_1_PALETTE_JSON` and `S` only by
+    /// `STREET_PALETTE_JSON` (neither carried palette declares `c`/`d`; only
+    /// the jar's `default.json` does). This part therefore has a **two-sided**
+    /// differential: the first palette alone fails on `S` at (1,0,0), the
+    /// street palette alone fails on `#` at (0,0,0) - neither single palette
+    /// can decode it. The merged literal is asserted to resolve every entry as
+    /// its source palette does.
+    #[test]
+    fn building4_4_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_4_4_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the S/c/d chars");
+        assert!(
+            err.contains("'S'") && err.contains("(1,0,0)"),
+            "the first missing char is S at (1,0,0): {err}"
+        );
+        let err = decode_city_with_variants(BUILDING_4_4_PART_JSON, STREET_PALETTE_JSON, &variants)
+            .expect_err("the street palette alone lacks the # char");
+        assert!(
+            err.contains("'#'") && err.contains("(0,0,0)"),
+            "the first missing char is # at (0,0,0): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_4_4_PART_JSON, BUILDING_4_4_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(merged.len(), 998, "the merged palette resolves every cell");
+
+        let palette = parse_json(BUILDING_4_4_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(entries.len(), 8, "one entry per non-space char");
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        let mut unique = chars.clone();
+        unique.sort_unstable();
+        unique.dedup();
+        assert_eq!(unique.len(), chars.len(), "no char is declared twice");
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}"),
+            "the # / a entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON
+                .contains("{\"char\": \":\", \"block\": \"minecraft:iron_bars\"}")
+                && BUILDING_1_5_PALETTE_JSON.contains("{\"char\": \"F\", \"blocks\": ["),
+            "the F / : entries are copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+        let street = parse_json(STREET_PALETTE_JSON).expect("the carried street palette parses");
+        let street_entries = street
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the street palette has a palette array");
+        let street_s = street_entries
+            .iter()
+            .find(|e| e.get("char").and_then(Json::as_str) == Some("S"))
+            .expect("STREET_PALETTE_JSON declares S");
+        assert_eq!(
+            street_s.get("block").and_then(Json::as_str),
+            Some("minecraft:smooth_stone_slab[type=double]"),
+            "the S entry is the carried street palette's"
+        );
+        assert!(
+            BUILDING_4_4_PALETTE_JSON.contains(
+                "{\"char\": \"c\", \"block\": \"minecraft:stone_brick_stairs[facing=south,half=bottom,shape=straight]\"}"
+            ) && BUILDING_4_4_PALETTE_JSON.contains(
+                "{\"char\": \"d\", \"block\": \"minecraft:stone_brick_stairs[facing=north,half=top,shape=straight]\"}"
+            ),
+            "the c / d entries are the jar default.json entries verbatim"
+        );
+    }
+}
+
+/// The forty-fifth decoded part, `parts/building5_1.json` from the cached jar
+/// (2,618 B, sha256 `3d6162b3…`), embedded byte-identically in
+/// `BUILDING_5_1_PART_JSON`. Its `#`/`a`/`l` chars are carried by
+/// `BUILDING_2_1_PALETTE_JSON`, its `D`/`F`/`L`/`T` by
+/// `BUILDING_1_5_PALETTE_JSON`, its `=`/`_` are the jar's
+/// `palettes/default.json` entries (bottom smooth-stone slabs), and its
+/// `K`/`-`/`.` are the jar's `palettes/common.json` entries (weighted
+/// poppy/dandelion, oak pressure plate, oak fence) no carried palette
+/// declares. The merged palette declares each char once, every entry
+/// verbatim from the palette that declares it, and leaves every shared
+/// palette untouched.
+#[cfg(test)]
+mod building5_1_tests {
+    use super::*;
+
+    /// The jar's `parts/building5_1.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `3d6162b3…`) in `building51/gate.log`.
+    #[test]
+    fn embedded_building5_1_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_5_1_PART_JSON).expect("jar building5_1 part parses"),
+        )
+        .expect("jar building5_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 876, "the part has 876 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 724, "724 stonebrick-variant cells");
+        assert_eq!(census('a'), 72, "72 glass cells");
+        assert_eq!(census('='), 24, "24 bottom-slab cells");
+        assert_eq!(census('_'), 24, "24 bottom-slab cells");
+        assert_eq!(census('D'), 6, "6 dirt cells");
+        assert_eq!(census('K'), 6, "6 weighted-flower cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('L'), 4, "4 bookshelf cells");
+        assert_eq!(census('T'), 4, "4 wall-torch cells");
+        assert_eq!(census('F'), 2, "2 weighted-furniture cells");
+        assert_eq!(census('-'), 2, "2 pressure-plate cells");
+        assert_eq!(census('.'), 2, "2 fence cells");
+        assert_eq!(census(' '), 660, "660 space cells");
+    }
+
+    /// The six `l` cells are the column (7, dy 0..5, 9) with no local x=0 or
+    /// z=0 cell. The inclusive 17x17 fill window therefore counts exactly 6,
+    /// and (7,110,9)/(7,115,9) read back as the north-facing ladder.
+    #[test]
+    fn building5_1_chars_resolve_to_the_jar_ladders() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_5_1_PART_JSON, BUILDING_5_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar building5_1 part and merged palette decode");
+        assert_eq!(placements.len(), 876, "every non-space cell is a placement");
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six ladders are the column (7, dy 0..5, 9)"
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|p| p.properties == vec![("facing".to_string(), "north".to_string())]),
+            "every l entry keeps the jar facing=north property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no ladder cell sits on the rim");
+        assert_eq!(
+            6 + rim_x + rim_z,
+            6,
+            "the inclusive 17x17 fill window counts exactly 6"
+        );
+        assert!(
+            cells.contains(&(7, 0, 9)),
+            "(7,0,9) is a ladder cell, so the in-game read-back at (7,110,9) hits it"
+        );
+        assert!(
+            cells.contains(&(7, 5, 9)),
+            "(7,5,9) is a ladder cell, so the in-game read-back at (7,115,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(
+            count("minecraft:smooth_stone_slab"),
+            48,
+            "the 24 = + 24 _ cells are bottom smooth-stone slabs"
+        );
+        assert_eq!(count("minecraft:glass"), 72, "72 a glass cells");
+        assert_eq!(count("minecraft:dirt"), 6, "6 D dirt cells");
+        assert_eq!(count("minecraft:bookshelf"), 4, "4 L bookshelf cells");
+        assert_eq!(count("minecraft:wall_torch"), 4, "4 T torch cells");
+        assert_eq!(
+            count("minecraft:oak_pressure_plate"),
+            2,
+            "2 - pressure-plate cells"
+        );
+        assert_eq!(count("minecraft:oak_fence"), 2, "2 . fence cells");
+
+        let at = |dx: usize, dy: usize, dz: usize| {
+            placements
+                .iter()
+                .find(|p| (p.dx, p.dy, p.dz) == (dx, dy, dz))
+                .expect("cell present")
+                .block
+                .as_str()
+        };
+        let furniture = [
+            "minecraft:furnace",
+            "minecraft:crafting_table",
+            "minecraft:brewing_stand",
+            "minecraft:anvil",
+            "minecraft:cauldron",
+            "minecraft:enchanting_table",
+            "minecraft:cobweb",
+        ];
+        for (x, z) in [(1, 7), (1, 8)] {
+            assert!(
+                furniture.contains(&at(x, 1, z)),
+                "the F at ({x},1,{z}) resolves to one of the weighted furniture blocks"
+            );
+        }
+        let flowers = ["minecraft:poppy", "minecraft:dandelion"];
+        for (x, z) in [(2, 2), (13, 2), (2, 3), (13, 3), (2, 4), (13, 4)] {
+            assert!(
+                flowers.contains(&at(x, 2, z)),
+                "the K at ({x},2,{z}) resolves to one of the weighted flowers"
+            );
+        }
+    }
+
+    /// `_`/`=` are declared only by the jar's `default.json` (and `_` by
+    /// `RAILS_DOWN1_PALETTE_JSON`), `K`/`-`/`.` by neither carried palette
+    /// (only the jar's `common.json` declares them), and `#` by
+    /// `BUILDING_2_1_PALETTE_JSON`. This part therefore has a **multi-sided**
+    /// differential: `BUILDING_2_1_PALETTE_JSON` alone and
+    /// `BUILDING_1_5_PALETTE_JSON` alone both fail on `_` at (2,1,0), and
+    /// `RAILS_DOWN1_PALETTE_JSON` alone (which does declare `_`) fails on `#`
+    /// at (0,0,0) - no single carried palette can decode it. The merged
+    /// literal is asserted to resolve every entry as its source palette does.
+    #[test]
+    fn building5_1_merges_the_palettes_by_alias() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_5_1_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the _/D/F/L/./K/-/T/= chars");
+        assert!(
+            err.contains("'_'") && err.contains("(2,1,0)"),
+            "the first missing char is _ at (2,1,0): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_5_1_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect_err("building1_5's palette alone lacks the _/./K/-/= chars");
+        assert!(
+            err.contains("'_'") && err.contains("(2,1,0)"),
+            "the first missing char is _ at (2,1,0): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_5_1_PART_JSON, RAILS_DOWN1_PALETTE_JSON, &variants)
+                .expect_err("the rails_down1 palette alone lacks the #/a/D/F/L/./K/-/T/= chars");
+        assert!(
+            err.contains("'#'") && err.contains("(0,0,0)"),
+            "the first missing char is # at (0,0,0): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_5_1_PART_JSON, BUILDING_5_1_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(merged.len(), 876, "the merged palette resolves every cell");
+
+        let palette = parse_json(BUILDING_5_1_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(entries.len(), 12, "one entry per non-space char");
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        assert_eq!(
+            chars,
+            vec!["#", "l", "_", "D", "F", "L", ".", "a", "K", "-", "T", "="],
+            "the entries keep first-appearance order"
+        );
+        let mut unique = chars.clone();
+        unique.sort_unstable();
+        unique.dedup();
+        assert_eq!(unique.len(), chars.len(), "no char is declared twice");
+
+        assert!(
+            BUILDING_2_1_PALETTE_JSON.contains(
+                "{\"char\": \"#\", \"variant\": \"stonebrick\", \"damaged\": \"minecraft:iron_bars\"}"
+            ) && BUILDING_2_1_PALETTE_JSON
+                .contains("{\"char\": \"a\", \"block\": \"minecraft:glass\"}")
+                && BUILDING_2_1_PALETTE_JSON
+                    .contains("{\"char\": \"l\", \"block\": \"minecraft:ladder[facing=north]\"}"),
+            "the # / a / l entries are copied verbatim from BUILDING_2_1_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_1_5_PALETTE_JSON.contains("{\"char\": \"D\", \"block\": \"minecraft:dirt\"}")
+                && BUILDING_1_5_PALETTE_JSON.contains("{\"char\": \"L\", \"block\": \"minecraft:bookshelf\"}")
+                && BUILDING_1_5_PALETTE_JSON
+                    .contains("{\"char\": \"T\", \"block\": \"minecraft:wall_torch[facing=north]\", \"torch\": true}")
+                && BUILDING_1_5_PALETTE_JSON.contains("{\"char\": \"F\", \"blocks\": ["),
+            "the D / F / L / T entries are copied verbatim from BUILDING_1_5_PALETTE_JSON"
+        );
+        assert!(
+            BUILDING_5_1_PALETTE_JSON.contains(
+                "{\"char\": \"_\", \"block\": \"minecraft:smooth_stone_slab[type=bottom]\"}"
+            ) && BUILDING_5_1_PALETTE_JSON.contains(
+                "{\"char\": \"=\", \"block\": \"minecraft:smooth_stone_slab[type=bottom]\"}"
+            ),
+            "the _ / = entries are the jar default.json entries verbatim"
+        );
+        assert!(
+            BUILDING_5_1_PALETTE_JSON.contains(
+                "{\"char\": \"K\", \"blocks\": [{\"random\": 64, \"block\": \"minecraft:poppy\"}, {\"random\": 1000, \"block\": \"minecraft:dandelion\"}]}"
+            ) && BUILDING_5_1_PALETTE_JSON
+                .contains("{\"char\": \"-\", \"block\": \"minecraft:oak_pressure_plate\"}")
+                && BUILDING_5_1_PALETTE_JSON
+                    .contains("{\"char\": \".\", \"block\": \"minecraft:oak_fence\"}"),
+            "the K / - / . entries are the jar common.json entries verbatim"
+        );
+    }
+}
+
+/// The forty-sixth decoded part, `parts/building5_2.json` from the cached jar
+/// (2,618 B, sha256 `17b1e005…`), embedded byte-identically in
+/// `BUILDING_5_2_PART_JSON`. All seven of its chars (`#` `a` `=` `_` `l` `F`
+/// `T`) are already declared verbatim by `BUILDING_5_1_PALETTE_JSON`, so this
+/// slice introduces no palette entry: the part decodes against that carried
+/// merged palette and every shared palette is untouched.
+#[cfg(test)]
+mod building5_2_tests {
+    use super::*;
+
+    /// The jar's `parts/building5_2.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `17b1e005…`) in `building52/gate.log`.
+    #[test]
+    fn embedded_building5_2_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_5_2_PART_JSON).expect("jar building5_2 part parses"),
+        )
+        .expect("jar building5_2 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 881, "the part has 881 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 748, "748 stonebrick-variant cells");
+        assert_eq!(census('a'), 72, "72 glass cells");
+        assert_eq!(census('='), 24, "24 bottom-slab cells");
+        assert_eq!(census('_'), 24, "24 bottom-slab cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('F'), 4, "4 weighted-furniture cells");
+        assert_eq!(census('T'), 3, "3 wall-torch cells");
+        assert_eq!(census(' '), 655, "655 space cells");
+    }
+
+    /// The six `l` cells are the column (7, dy 0..5, 9) with no local x=0 or
+    /// z=0 cell. The inclusive 17x17 fill window therefore counts exactly 6,
+    /// and (7,97,9)/(7,102,9) read back as the north-facing ladder.
+    #[test]
+    fn building5_2_chars_resolve_to_the_jar_ladders() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_5_2_PART_JSON, BUILDING_5_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar building5_2 part and carried palette decode");
+        assert_eq!(placements.len(), 881, "every non-space cell is a placement");
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six ladders are the column (7, dy 0..5, 9)"
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|p| p.properties == vec![("facing".to_string(), "north".to_string())]),
+            "every l entry keeps the jar facing=north property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no ladder cell sits on the rim");
+        assert_eq!(
+            6 + rim_x + rim_z,
+            6,
+            "the inclusive 17x17 fill window counts exactly 6"
+        );
+        assert!(
+            cells.contains(&(7, 0, 9)),
+            "(7,0,9) is a ladder cell, so the read-back at (7,97,9) hits it"
+        );
+        assert!(
+            cells.contains(&(7, 5, 9)),
+            "(7,5,9) is a ladder cell, so the read-back at (7,102,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(
+            count("minecraft:smooth_stone_slab"),
+            48,
+            "the 24 = + 24 _ cells are bottom smooth-stone slabs"
+        );
+        assert_eq!(count("minecraft:glass"), 72, "72 a glass cells");
+        assert_eq!(count("minecraft:wall_torch"), 3, "3 T torch cells");
+    }
+
+    /// `BUILDING_5_1_PALETTE_JSON` declares all seven chars, so no palette
+    /// entry is introduced; a palette that lacks one refuses the part at the
+    /// decoder's scan-order first cell. This part is multi-sided too: the
+    /// second family's palette alone and building1_5's alone both fail on `_`
+    /// at (2,1,0), and the rails_down1 palette alone (which declares `_`)
+    /// fails on `#` at (0,0,0).
+    #[test]
+    fn building5_2_reuses_the_carried_fifth_family_palette() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_5_2_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the _/F/T/= chars");
+        assert!(
+            err.contains("'_'") && err.contains("(2,1,0)"),
+            "the first missing char is _ at (2,1,0): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_5_2_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect_err("building1_5's palette alone lacks the _/= chars");
+        assert!(
+            err.contains("'_'") && err.contains("(2,1,0)"),
+            "the first missing char is _ at (2,1,0): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_5_2_PART_JSON, RAILS_DOWN1_PALETTE_JSON, &variants)
+                .expect_err("the rails_down1 palette alone lacks the #/a/F/T chars");
+        assert!(
+            err.contains("'#'") && err.contains("(0,0,0)"),
+            "the first missing char is # at (0,0,0): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_5_2_PART_JSON, BUILDING_5_1_PALETTE_JSON, &variants)
+                .expect("the carried palette decodes the part");
+        assert_eq!(merged.len(), 881, "the carried palette resolves every cell");
+
+        let palette = parse_json(BUILDING_5_1_PALETTE_JSON).expect("the carried palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the carried palette has a palette array");
+        assert_eq!(
+            entries.len(),
+            12,
+            "the carried palette keeps its twelve entries"
+        );
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        for ch in ['#', 'a', '=', '_', 'l', 'F', 'T'] {
+            let named = ch.to_string();
+            assert!(
+                chars.contains(&named.as_str()),
+                "{ch} is declared by the carried palette"
+            );
+        }
+    }
+}
+
+/// The forty-seventh decoded part, `parts/building5_3.json` from the cached jar
+/// (2,618 B, sha256 `8978ef22…`), embedded byte-identically in
+/// `BUILDING_5_3_PART_JSON`. All nine of its chars (`#` `a` `=` `_` `l` `F`
+/// `T` `-` `.`) are already declared verbatim by `BUILDING_5_1_PALETTE_JSON`,
+/// so this slice introduces no palette entry: the part decodes against that
+/// carried merged palette and every shared palette is untouched.
+#[cfg(test)]
+mod building5_3_tests {
+    use super::*;
+
+    /// The jar's `parts/building5_3.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `8978ef22…`) in `building53/gate.log`.
+    #[test]
+    fn embedded_building5_3_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_5_3_PART_JSON).expect("jar building5_3 part parses"),
+        )
+        .expect("jar building5_3 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 900, "the part has 900 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 742, "742 stonebrick-variant cells");
+        assert_eq!(census('a'), 88, "88 glass cells");
+        assert_eq!(census('='), 24, "24 bottom-slab cells");
+        assert_eq!(census('_'), 24, "24 bottom-slab cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('F'), 4, "4 weighted-furniture cells");
+        assert_eq!(census('T'), 4, "4 wall-torch cells");
+        assert_eq!(census('-'), 4, "4 pressure-plate cells");
+        assert_eq!(census('.'), 4, "4 fence cells");
+        assert_eq!(census(' '), 636, "636 space cells");
+    }
+
+    /// The six `l` cells are the column (7, dy 0..5, 9) with no local x=0 or
+    /// z=0 cell. The inclusive 17x17 fill window therefore counts exactly 6,
+    /// and (7,250,9)/(7,255,9) read back as the north-facing ladder.
+    #[test]
+    fn building5_3_chars_resolve_to_the_jar_ladders() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_5_3_PART_JSON, BUILDING_5_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar building5_3 part and carried palette decode");
+        assert_eq!(placements.len(), 900, "every non-space cell is a placement");
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six ladders are the column (7, dy 0..5, 9)"
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|p| p.properties == vec![("facing".to_string(), "north".to_string())]),
+            "every l entry keeps the jar facing=north property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no ladder cell sits on the rim");
+        assert_eq!(
+            6 + rim_x + rim_z,
+            6,
+            "the inclusive 17x17 fill window counts exactly 6"
+        );
+        assert!(
+            cells.contains(&(7, 0, 9)),
+            "(7,0,9) is a ladder cell, so the read-back at (7,250,9) hits it"
+        );
+        assert!(
+            cells.contains(&(7, 5, 9)),
+            "(7,5,9) is a ladder cell, so the read-back at (7,255,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(
+            count("minecraft:smooth_stone_slab"),
+            48,
+            "the 24 = + 24 _ cells are bottom smooth-stone slabs"
+        );
+        assert_eq!(count("minecraft:glass"), 88, "88 a glass cells");
+        assert_eq!(count("minecraft:wall_torch"), 4, "4 T torch cells");
+        assert_eq!(count("minecraft:oak_fence"), 4, "4 . fence cells");
+        assert_eq!(
+            count("minecraft:oak_pressure_plate"),
+            4,
+            "4 - pressure-plate cells"
+        );
+    }
+
+    /// `BUILDING_5_1_PALETTE_JSON` declares all nine chars, so no palette
+    /// entry is introduced; a palette that lacks one refuses the part at the
+    /// decoder's scan-order first cell. This part is multi-sided too: the
+    /// second family's palette alone and building1_5's alone both fail on `_`
+    /// at (2,1,0), and the rails_down1 palette alone fails on `#` at (0,0,0).
+    #[test]
+    fn building5_3_reuses_the_carried_fifth_family_palette() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_5_3_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the _/F/T/= chars");
+        assert!(
+            err.contains("'_'") && err.contains("(2,1,0)"),
+            "the first missing char is _ at (2,1,0): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_5_3_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect_err("building1_5's palette alone lacks the _/= chars");
+        assert!(
+            err.contains("'_'") && err.contains("(2,1,0)"),
+            "the first missing char is _ at (2,1,0): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_5_3_PART_JSON, RAILS_DOWN1_PALETTE_JSON, &variants)
+                .expect_err("the rails_down1 palette alone lacks the #/a/F/T chars");
+        assert!(
+            err.contains("'#'") && err.contains("(0,0,0)"),
+            "the first missing char is # at (0,0,0): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_5_3_PART_JSON, BUILDING_5_1_PALETTE_JSON, &variants)
+                .expect("the carried palette decodes the part");
+        assert_eq!(merged.len(), 900, "the carried palette resolves every cell");
+
+        let palette = parse_json(BUILDING_5_1_PALETTE_JSON).expect("the carried palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the carried palette has a palette array");
+        assert_eq!(
+            entries.len(),
+            12,
+            "the carried palette keeps its twelve entries"
+        );
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        for ch in ['#', 'a', '=', '_', 'l', 'F', 'T', '-', '.'] {
+            let named = ch.to_string();
+            assert!(
+                chars.contains(&named.as_str()),
+                "{ch} is declared by the carried palette"
+            );
+        }
+    }
+}
+
+/// The forty-eighth decoded part, `parts/building5_4.json` from the cached jar
+/// (2,618 B, sha256 `c740e5cf…`), embedded byte-identically in
+/// `BUILDING_5_4_PART_JSON`. All six of its chars (`#` `a` `=` `_` `l` `T`) are
+/// already declared verbatim by `BUILDING_5_1_PALETTE_JSON`, so this slice
+/// introduces no palette entry: the part decodes against that carried merged
+/// palette and every shared palette is untouched.
+#[cfg(test)]
+mod building5_4_tests {
+    use super::*;
+
+    /// The jar's `parts/building5_4.json` is 16x16 with six slices, every
+    /// slice sixteen rows of sixteen chars. Census re-derived from the cached
+    /// jar (sha `c740e5cf…`) in `building54/gate.log`.
+    #[test]
+    fn embedded_building5_4_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(BUILDING_5_4_PART_JSON).expect("jar building5_4 part parses"),
+        )
+        .expect("jar building5_4 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 844, "the part has 844 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('#'), 714, "714 stonebrick-variant cells");
+        assert_eq!(census('a'), 72, "72 glass cells");
+        assert_eq!(census('='), 24, "24 bottom-slab cells");
+        assert_eq!(census('_'), 24, "24 bottom-slab cells");
+        assert_eq!(census('l'), 6, "6 ladder cells");
+        assert_eq!(census('T'), 4, "4 wall-torch cells");
+        assert_eq!(census(' '), 692, "692 space cells");
+    }
+
+    /// The six `l` cells are the column (7, dy 0..5, 9) with no local x=0 or
+    /// z=0 cell. The inclusive 17x17 fill window therefore counts exactly 6,
+    /// and (7,6,9)/(7,11,9) read back as the north-facing ladder.
+    #[test]
+    fn building5_4_chars_resolve_to_the_jar_ladders() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(BUILDING_5_4_PART_JSON, BUILDING_5_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar building5_4 part and carried palette decode");
+        assert_eq!(placements.len(), 844, "every non-space cell is a placement");
+
+        let ladders: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:ladder")
+            .collect();
+        assert_eq!(ladders.len(), 6, "the six l cells resolve to ladders");
+        let mut cells: Vec<(usize, usize, usize)> =
+            ladders.iter().map(|p| (p.dx, p.dy, p.dz)).collect();
+        cells.sort();
+        assert_eq!(
+            cells,
+            vec![
+                (7, 0, 9),
+                (7, 1, 9),
+                (7, 2, 9),
+                (7, 3, 9),
+                (7, 4, 9),
+                (7, 5, 9)
+            ],
+            "the six ladders are the column (7, dy 0..5, 9)"
+        );
+        assert!(
+            ladders
+                .iter()
+                .all(|p| p.properties == vec![("facing".to_string(), "north".to_string())]),
+            "every l entry keeps the jar facing=north property"
+        );
+
+        let rim_x = cells.iter().filter(|c| c.0 == 0).count();
+        let rim_z = cells.iter().filter(|c| c.2 == 0).count();
+        assert_eq!((rim_x, rim_z), (0, 0), "no ladder cell sits on the rim");
+        assert_eq!(
+            6 + rim_x + rim_z,
+            6,
+            "the inclusive 17x17 fill window counts exactly 6"
+        );
+        assert!(
+            cells.contains(&(7, 0, 9)),
+            "(7,0,9) is a ladder cell, so the read-back at (7,6,9) hits it"
+        );
+        assert!(
+            cells.contains(&(7, 5, 9)),
+            "(7,5,9) is a ladder cell, so the read-back at (7,11,9) hits it"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(
+            count("minecraft:smooth_stone_slab"),
+            48,
+            "the 24 = + 24 _ cells are bottom smooth-stone slabs"
+        );
+        assert_eq!(count("minecraft:glass"), 72, "72 a glass cells");
+        assert_eq!(count("minecraft:wall_torch"), 4, "4 T torch cells");
+    }
+
+    /// `BUILDING_5_1_PALETTE_JSON` declares all six chars, so no palette
+    /// entry is introduced; a palette that lacks one refuses the part at the
+    /// decoder's scan-order first cell. This part is multi-sided too: the
+    /// second family's palette alone and building1_5's alone both fail on `_`
+    /// at (2,1,0), and the rails_down1 palette alone (which declares `_`)
+    /// fails on `#` at (0,0,0).
+    #[test]
+    fn building5_4_reuses_the_carried_fifth_family_palette() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(BUILDING_5_4_PART_JSON, BUILDING_2_1_PALETTE_JSON, &variants)
+                .expect_err("building2_1's palette alone lacks the _/T/= chars");
+        assert!(
+            err.contains("'_'") && err.contains("(2,1,0)"),
+            "the first missing char is _ at (2,1,0): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_5_4_PART_JSON, BUILDING_1_5_PALETTE_JSON, &variants)
+                .expect_err("building1_5's palette alone lacks the _/= chars");
+        assert!(
+            err.contains("'_'") && err.contains("(2,1,0)"),
+            "the first missing char is _ at (2,1,0): {err}"
+        );
+        let err =
+            decode_city_with_variants(BUILDING_5_4_PART_JSON, RAILS_DOWN1_PALETTE_JSON, &variants)
+                .expect_err("the rails_down1 palette alone lacks the #/a/T chars");
+        assert!(
+            err.contains("'#'") && err.contains("(0,0,0)"),
+            "the first missing char is # at (0,0,0): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(BUILDING_5_4_PART_JSON, BUILDING_5_1_PALETTE_JSON, &variants)
+                .expect("the carried palette decodes the part");
+        assert_eq!(merged.len(), 844, "the carried palette resolves every cell");
+
+        let palette = parse_json(BUILDING_5_1_PALETTE_JSON).expect("the carried palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the carried palette has a palette array");
+        assert_eq!(
+            entries.len(),
+            12,
+            "the carried palette keeps its twelve entries"
+        );
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        for ch in ['#', 'a', '=', '_', 'l', 'T'] {
+            let named = ch.to_string();
+            assert!(
+                chars.contains(&named.as_str()),
+                "{ch} is declared by the carried palette"
+            );
+        }
+    }
+}
+
+/// Slice 52: the forty-ninth part, the third and last city-centre variant.
+/// These tests are written before the part data exists so the gap is proved red
+/// first: `CENTER00_3_PART_JSON` and `CENTER00_3_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Its `)` char resolves to the verbatim
+/// `palettes/default.json` entry
+/// `minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]`; the two
+/// earlier centre siblings also write twelve quartz stairs each (at the same
+/// cell coordinates), so the in-game differential is the disjoint height band
+/// (12..17 here, 128..133 and 188..193 there). No other decoded part writes a
+/// quartz stair.
+#[cfg(test)]
+mod center00_3_tests {
+    use super::*;
+
+    /// The jar's `parts/center00_3.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars - the same footprint as its two siblings.
+    #[test]
+    fn embedded_center003_part_has_six_16x16_layers() {
+        let part =
+            Part::from_json(&parse_json(CENTER00_3_PART_JSON).expect("jar center00_3 part parses"))
+                .expect("jar center00_3 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The `)` char resolves to the verbatim `palettes/default.json` entry
+    /// `minecraft:quartz_stairs[facing=south,half=bottom,shape=straight]`; the
+    /// counts are the artefact's per-part census (771 non-space cells),
+    /// measured from the jar bytes.
+    #[test]
+    fn center003_chars_resolve_to_the_jar_quartz_stairs() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(CENTER00_3_PART_JSON, CENTER00_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar center00_3 part and merged palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a center00_3 cell at the expected coordinate")
+        };
+        for (dx, dy, dz) in [(13, 0, 14), (14, 5, 13)] {
+            let stairs = cell(dx, dy, dz);
+            assert_eq!(
+                stairs.block, "minecraft:quartz_stairs",
+                "the ) char at ({dx},{dy},{dz}) is quartz stairs"
+            );
+            assert_eq!(
+                stairs.properties,
+                vec![
+                    ("facing".to_string(), "south".to_string()),
+                    ("half".to_string(), "bottom".to_string()),
+                    ("shape".to_string(), "straight".to_string()),
+                ],
+                "the ) char carries palettes/default.json's exact south/bottom/straight state"
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:quartz_stairs"), 12, "twelve ) cells");
+        assert_eq!(count("minecraft:quartz_block"), 107, "107 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 97, "97 S cells");
+        assert_eq!(count("minecraft:glass"), 126, "126 a cells");
+        assert_eq!(
+            placements.len(),
+            771,
+            "426 # + 126 a + 107 Q + 97 S + 12 ) + 2 F + 1 T"
+        );
+
+        // Differential: the two earlier centre siblings also write twelve
+        // quartz stairs each (their ) cells share this part's coordinates), so
+        // the in-game assertion is the disjoint height band, not a new id.
+        // Every non-centre part decoded here writes none.
+        let center001 =
+            decode_city_with_variants(CENTER00_1_PART_JSON, CENTER00_1_PALETTE_JSON, &variants)
+                .expect("the embedded first city-centre part decodes");
+        let center002 =
+            decode_city_with_variants(CENTER00_2_PART_JSON, CENTER00_2_PALETTE_JSON, &variants)
+                .expect("the embedded second city-centre part decodes");
+        let street = decode_city(STREET_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded street part decodes");
+        let horizontal = decode_city_with_variants(RAILS_PART_JSON, RAILS_PALETTE_JSON, &variants)
+            .expect("the embedded horizontal rail part decodes");
+        let building =
+            decode_city_with_variants(BUILDING_PART_JSON, BUILDING_PALETTE_JSON, &variants)
+                .expect("the embedded first building part decodes");
+        for (name, ps, expected) in [
+            ("first city centre", &center001, 12),
+            ("second city centre", &center002, 12),
+            ("street", &street, 0),
+            ("horizontal line", &horizontal, 0),
+            ("first building", &building, 0),
+        ] {
+            let stairs = ps
+                .iter()
+                .filter(|p| p.block == "minecraft:quartz_stairs")
+                .count();
+            assert_eq!(
+                stairs, expected,
+                "the {name} writes {expected} quartz stairs"
+            );
+        }
+    }
+
+    /// `CENTER00_3_PALETTE_JSON` introduces no entry: every char of the part is
+    /// already declared by `CENTER00_2_PALETTE_JSON`, so it is that document
+    /// verbatim and no shared palette changes.
+    #[test]
+    fn center003_palette_is_the_carried_second_centre_palette() {
+        assert_eq!(
+            CENTER00_3_PALETTE_JSON, CENTER00_2_PALETTE_JSON,
+            "the third centre reuses the second centre's palette verbatim"
+        );
+    }
+}
+
+/// Slice 53: the fiftieth part, the first of the second centre family.
+/// These tests are written before the part data exists so the gap is proved red
+/// first: `CENTER01_1_PART_JSON` and `CENTER01_1_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Every char is declared verbatim by the
+/// carried first-centre palette; its `a` glass spans all six layers, so the
+/// in-game assertion is the exact glass count in its disjoint height band.
+#[cfg(test)]
+mod center01_1_tests {
+    use super::*;
+
+    /// The jar's `parts/center01_1.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_center011_part_has_six_16x16_layers() {
+        let part =
+            Part::from_json(&parse_json(CENTER01_1_PART_JSON).expect("jar center01_1 part parses"))
+                .expect("jar center01_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The part's census measured from the jar bytes (649 non-space cells):
+    /// `#` 348, `a` 96, `Q` 102, `S` 102, `T` 1. The `a` glass spans all six
+    /// layers; the `S` double slab and the `T` north wall torch pin their exact
+    /// states.
+    #[test]
+    fn center011_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(CENTER01_1_PART_JSON, CENTER01_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar center01_1 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a center01_1 cell at the expected coordinate")
+        };
+        for (dx, dy, dz) in [(6, 0, 15), (8, 5, 15)] {
+            assert_eq!(
+                cell(dx, dy, dz).block,
+                "minecraft:glass",
+                "the a char at ({dx},{dy},{dz}) is glass"
+            );
+        }
+        let torch = cell(8, 1, 7);
+        assert_eq!(torch.block, "minecraft:wall_torch", "the T char is a torch");
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the T char carries the carried palette's exact north-facing state"
+        );
+        let slab = cell(2, 0, 0);
+        assert_eq!(slab.block, "minecraft:smooth_stone_slab");
+        assert_eq!(
+            slab.properties,
+            vec![("type".to_string(), "double".to_string())],
+            "the S char is a double slab"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 96, "96 a cells");
+        assert_eq!(count("minecraft:quartz_block"), 102, "102 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 102, "102 S cells");
+        assert_eq!(count("minecraft:wall_torch"), 1, "one T cell");
+        assert_eq!(placements.len(), 649, "348 # + 96 a + 102 Q + 102 S + 1 T");
+
+        // Differential: the two water-filled rail parts also write glass, so
+        // the in-game assertion is the disjoint height band, not a new id.
+        let horizontal_water = decode_city_with_variants(
+            RAILS_HORIZONTAL_WATER_PART_JSON,
+            RAILS_HORIZONTAL_WATER_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded water-filled horizontal rail part decodes");
+        let vertical_water = decode_city_with_variants(
+            RAILS_VERTICAL_WATER_PART_JSON,
+            RAILS_VERTICAL_WATER_PALETTE_JSON,
+            &variants,
+        )
+        .expect("the embedded water-filled vertical rail part decodes");
+        for (name, ps, expected) in [
+            ("water-filled horizontal rail", &horizontal_water, 144),
+            ("water-filled vertical rail", &vertical_water, 80),
+        ] {
+            let glass = ps.iter().filter(|p| p.block == "minecraft:glass").count();
+            assert_eq!(glass, expected, "the {name} also writes {expected} glass");
+        }
+    }
+
+    /// `CENTER01_1_PALETTE_JSON` introduces no entry: every char of the part is
+    /// already declared by `CENTER00_1_PALETTE_JSON`, so it is that document
+    /// verbatim and no shared palette changes.
+    #[test]
+    fn center011_palette_is_the_carried_first_centre_palette() {
+        assert_eq!(
+            CENTER01_1_PALETTE_JSON, CENTER00_1_PALETTE_JSON,
+            "the second centre family's first part reuses the first centre's palette verbatim"
+        );
+    }
+}
+
+/// Slice 54: the fifty-first part, the second of the second centre family.
+/// These tests are written before the part data exists so the gap is proved red
+/// first: `CENTER01_2_PART_JSON` and `CENTER01_2_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Its `+` (glass) and `:` (iron bars) chars
+/// are not declared by any centre palette, so the merged palette appends those
+/// two entries verbatim from `palettes/glass_full.json` and
+/// `palettes/default.json` while every shared palette stays untouched.
+#[cfg(test)]
+mod center01_2_tests {
+    use super::*;
+
+    /// The jar's `parts/center01_2.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_center012_part_has_six_16x16_layers() {
+        let part =
+            Part::from_json(&parse_json(CENTER01_2_PART_JSON).expect("jar center01_2 part parses"))
+                .expect("jar center01_2 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The part's census measured from the jar bytes (975 non-space cells):
+    /// `#` 504 (stonebrick variants), `+` 96 and `a` 96 glass, `:` 72 iron bars,
+    /// `Q` 102 quartz blocks, `S` 102 double slabs, `T` 3 north wall torches.
+    /// The `a` glass spans all six layers; the `+`/`:` cells sit in slices 1..4.
+    #[test]
+    fn center012_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(CENTER01_2_PART_JSON, CENTER01_2_PALETTE_JSON, &variants)
+                .expect("the embedded jar center01_2 part and merged palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a center01_2 cell at the expected coordinate")
+        };
+        for (dx, dy, dz) in [(8, 1, 1), (12, 4, 11)] {
+            assert_eq!(
+                cell(dx, dy, dz).block,
+                "minecraft:iron_bars",
+                "the : char at ({dx},{dy},{dz}) is iron bars"
+            );
+        }
+        assert_eq!(
+            cell(7, 1, 1).block,
+            "minecraft:glass",
+            "the + char is glass"
+        );
+        assert_eq!(
+            cell(0, 0, 6).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        let slab = cell(2, 0, 0);
+        assert_eq!(slab.block, "minecraft:smooth_stone_slab");
+        assert_eq!(
+            slab.properties,
+            vec![("type".to_string(), "double".to_string())],
+            "the S char is a double slab"
+        );
+        let torch = cell(5, 2, 2);
+        assert_eq!(torch.block, "minecraft:wall_torch", "the T char is a torch");
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the T char carries the carried palette's exact north-facing state"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 192, "96 a + 96 + glass cells");
+        assert_eq!(count("minecraft:iron_bars"), 72, "72 : cells");
+        assert_eq!(count("minecraft:quartz_block"), 102, "102 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 102, "102 S cells");
+        assert_eq!(count("minecraft:wall_torch"), 3, "3 T cells");
+        assert_eq!(
+            placements.len(),
+            975,
+            "504 # + 192 glass + 72 iron bars + 102 Q + 102 S + 3 T"
+        );
+
+        // Differential: iron bars are also written by the first rail descent
+        // (30) and the eighth building (15) in other height bands, so the
+        // in-game assertion is the disjoint band's exact count; the sibling
+        // first centre part writes none.
+        let center011 =
+            decode_city_with_variants(CENTER01_1_PART_JSON, CENTER01_1_PALETTE_JSON, &variants)
+                .expect("the embedded second centre family's first part decodes");
+        let iron = |ps: &[Placement]| {
+            ps.iter()
+                .filter(|p| p.block == "minecraft:iron_bars")
+                .count()
+        };
+        assert_eq!(
+            iron(&center011),
+            0,
+            "the second centre family's first part writes no iron bars"
+        );
+        let down1 =
+            decode_city_with_variants(RAILS_DOWN1_PART_JSON, RAILS_DOWN1_PALETTE_JSON, &variants)
+                .expect("the embedded first rail descent decodes");
+        assert_eq!(
+            iron(&down1),
+            30,
+            "the first rail descent also writes 30 iron bars, in its own band"
+        );
+    }
+
+    /// The merged palette is the carried first-centre palette plus exactly the
+    /// two entries it lacks: `+` glass (verbatim from `glass_full.json` as the
+    /// rail-water palette carries it) and `:` iron bars (verbatim from
+    /// `default.json` as the second building's palette carries it). The shared
+    /// centre palette is untouched, so it refuses the part at the first
+    /// missing char.
+    #[test]
+    fn center012_palette_adds_only_the_plus_and_colon_entries() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(CENTER01_2_PART_JSON, CENTER01_1_PALETTE_JSON, &variants)
+                .expect_err("the shared first-centre palette lacks the + and : chars");
+        assert!(
+            err.contains("'+'") && err.contains("(7,1,1)"),
+            "the first missing char is + at (7,1,1): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(CENTER01_2_PART_JSON, CENTER01_2_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(merged.len(), 975, "the merged palette resolves every cell");
+
+        let chars = |text: &str| -> Vec<String> {
+            let palette = parse_json(text).expect("the palette parses");
+            palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array")
+                .iter()
+                .filter_map(|e| e.get("char").and_then(Json::as_str).map(str::to_string))
+                .collect()
+        };
+        let base = chars(CENTER01_1_PALETTE_JSON);
+        let with_new = chars(CENTER01_2_PALETTE_JSON);
+        assert_eq!(
+            base.len(),
+            14,
+            "the first-centre palette keeps its fourteen entries"
+        );
+        assert_eq!(
+            with_new.len(),
+            base.len() + 2,
+            "the merged palette is the carried palette plus the two new entries"
+        );
+        assert!(
+            !base.contains(&"+".to_string()) && !base.contains(&":".to_string()),
+            "the shared palette declares neither + nor :"
+        );
+        assert!(
+            with_new.contains(&"+".to_string()) && with_new.contains(&":".to_string()),
+            "the merged palette declares both new chars"
+        );
+        for ch in &base {
+            assert!(
+                with_new.contains(ch),
+                "the merged palette keeps {ch} verbatim"
+            );
+        }
+    }
+}
+
+/// Slice 55: the fifty-second part, the first of the third centre family.
+/// These tests are written before the part data exists so the gap is proved red
+/// first: `CENTER10_1_PART_JSON` and `CENTER10_1_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Its four chars (`#` `a` `Q` `S`) are all
+/// declared by the carried first-centre palette, so the palette is reused as an
+/// alias and no shared palette changes.
+#[cfg(test)]
+mod center10_1_tests {
+    use super::*;
+
+    /// The jar's `parts/center10_1.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_center101_part_has_six_16x16_layers() {
+        let part =
+            Part::from_json(&parse_json(CENTER10_1_PART_JSON).expect("jar center10_1 part parses"))
+                .expect("jar center10_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The part's census measured from the jar bytes (648 non-space cells):
+    /// `#` 348 (stonebrick variants), `a` 96 glass, `Q` 102 quartz blocks,
+    /// `S` 102 double slabs. The `a` glass spans all six layers
+    /// (8/20/20/20/20/8); every `S` cell sits in slice 0 and is `type=double`.
+    #[test]
+    fn center101_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(CENTER10_1_PART_JSON, CENTER10_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar center10_1 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a center10_1 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(6, 0, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(6, 5, 0).block,
+            "minecraft:glass",
+            "the a char spans the top slice too"
+        );
+        assert_eq!(
+            cell(6, 0, 1).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        let slab = cell(7, 0, 1);
+        assert_eq!(slab.block, "minecraft:smooth_stone_slab");
+        assert_eq!(
+            slab.properties,
+            vec![("type".to_string(), "double".to_string())],
+            "the S char is a double slab"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 96, "96 a glass cells");
+        assert_eq!(count("minecraft:quartz_block"), 102, "102 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 102, "102 S cells");
+        assert_eq!(placements.len(), 648, "348 # + 96 glass + 102 Q + 102 S");
+        assert!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every S cell is a double slab"
+        );
+    }
+
+    /// Every char of the part is declared verbatim by
+    /// `CENTER00_1_PALETTE_JSON`, so it is that document verbatim and no shared
+    /// palette changes.
+    #[test]
+    fn center101_palette_is_the_carried_first_centre_palette() {
+        assert_eq!(
+            CENTER10_1_PALETTE_JSON, CENTER00_1_PALETTE_JSON,
+            "the third centre family's first part reuses the first centre's palette verbatim"
+        );
+    }
+}
+
+/// The third centre family's second part (`parts/center10_2.json`) is added
+/// first: `CENTER10_2_PART_JSON` and `CENTER10_2_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Its six chars (`#` `a` `+` `1` `Q` `S`) are
+/// all declared by the carried second-centre palette, so the palette is reused
+/// as an alias and no shared palette changes.
+#[cfg(test)]
+mod center10_2_tests {
+    use super::*;
+
+    /// The jar's `parts/center10_2.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_center102_part_has_six_16x16_layers() {
+        let part =
+            Part::from_json(&parse_json(CENTER10_2_PART_JSON).expect("jar center10_2 part parses"))
+                .expect("jar center10_2 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The part's census measured from the jar bytes (816 non-space cells):
+    /// `#` 348 (stonebrick variants), `a` 96 glass, `+` 88 glass, `1` 2
+    /// spawners, `Q` 180 quartz blocks, `S` 102 double slabs. The `+` glass
+    /// forms an inner box in slices 1..4 around the `Q` quartz, the two `1`
+    /// spawners sit inside it in slice 1, and every `S` cell is `type=double`.
+    #[test]
+    fn center102_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(CENTER10_2_PART_JSON, CENTER10_2_PALETTE_JSON, &variants)
+                .expect("the embedded jar center10_2 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a center10_2 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(6, 0, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(3, 1, 5).block,
+            "minecraft:glass",
+            "the + char is glass too"
+        );
+        assert_eq!(
+            cell(5, 1, 7).block,
+            "minecraft:spawner",
+            "the 1 char is a spawner"
+        );
+        assert_eq!(
+            cell(6, 0, 1).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        let slab = cell(7, 0, 1);
+        assert_eq!(slab.block, "minecraft:smooth_stone_slab");
+        assert_eq!(
+            slab.properties,
+            vec![("type".to_string(), "double".to_string())],
+            "the S char is a double slab"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 184, "96 a + 88 + glass cells");
+        assert_eq!(count("minecraft:spawner"), 2, "2 1 cells");
+        assert_eq!(count("minecraft:quartz_block"), 180, "180 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 102, "102 S cells");
+        assert_eq!(
+            placements.len(),
+            816,
+            "348 # + 96 a + 88 + + 2 1 + 180 Q + 102 S"
+        );
+        assert!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every S cell is a double slab"
+        );
+    }
+
+    /// Every char of the part is declared verbatim by
+    /// `CENTER01_2_PALETTE_JSON`, so it is that document verbatim and no shared
+    /// palette changes.
+    #[test]
+    fn center102_palette_is_the_carried_second_centre_palette() {
+        assert_eq!(
+            CENTER10_2_PALETTE_JSON, CENTER01_2_PALETTE_JSON,
+            "the third centre family's second part reuses the second centre's merged palette verbatim"
+        );
+    }
+}
+
+/// The third centre family's third part (`parts/center10_3.json`) is added
+/// next: `CENTER10_3_PART_JSON` and `CENTER10_3_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Its seven chars (`#` `a` `+` `:` `Q` `S`
+/// `T`) are all declared by the carried second-centre palette, so the palette
+/// is reused as an alias and no shared palette changes.
+#[cfg(test)]
+mod center10_3_tests {
+    use super::*;
+
+    /// The jar's `parts/center10_3.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_center103_part_has_six_16x16_layers() {
+        let part =
+            Part::from_json(&parse_json(CENTER10_3_PART_JSON).expect("jar center10_3 part parses"))
+                .expect("jar center10_3 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The part's census measured from the jar bytes (914 non-space cells):
+    /// `#` 468 (stonebrick variants), `a` 96 glass, `+` 80 glass, `:` 64 iron
+    /// bars, `Q` 102 quartz blocks, `S` 102 double slabs, `T` 2 wall torches.
+    /// Every `S` cell is `type=double`; the `T` cells are north-facing wall
+    /// torches with an exact `facing=north` property.
+    #[test]
+    fn center103_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(CENTER10_3_PART_JSON, CENTER10_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar center10_3 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a center10_3 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(6, 0, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(2, 1, 6).block,
+            "minecraft:glass",
+            "the + char is glass too"
+        );
+        assert_eq!(
+            cell(2, 1, 7).block,
+            "minecraft:iron_bars",
+            "the : char is iron bars"
+        );
+        let torch = cell(3, 2, 4);
+        assert_eq!(torch.block, "minecraft:wall_torch");
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the T char is a north-facing wall torch"
+        );
+        assert_eq!(
+            cell(6, 0, 1).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        let slab = cell(7, 0, 1);
+        assert_eq!(slab.block, "minecraft:smooth_stone_slab");
+        assert_eq!(
+            slab.properties,
+            vec![("type".to_string(), "double".to_string())],
+            "the S char is a double slab"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 176, "96 a + 80 + glass cells");
+        assert_eq!(count("minecraft:iron_bars"), 64, "64 : cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "2 T cells");
+        assert_eq!(count("minecraft:quartz_block"), 102, "102 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 102, "102 S cells");
+        assert_eq!(
+            placements.len(),
+            914,
+            "468 # + 96 a + 80 + + 64 : + 102 Q + 102 S + 2 T"
+        );
+        assert!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every S cell is a double slab"
+        );
+    }
+
+    /// Every char of the part is declared verbatim by
+    /// `CENTER01_2_PALETTE_JSON`, so it is that document verbatim and no shared
+    /// palette changes.
+    #[test]
+    fn center103_palette_is_the_carried_second_centre_palette() {
+        assert_eq!(
+            CENTER10_3_PALETTE_JSON, CENTER01_2_PALETTE_JSON,
+            "the third centre family's third part reuses the second centre's merged palette verbatim"
+        );
+    }
+}
+
+/// The third centre family's fourth part (`parts/center10_4.json`) is added
+/// next: `CENTER10_4_PART_JSON` and `CENTER10_4_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Its eight chars (`#` `a` `+` `4` `C` `Q`
+/// `S` `T`) are declared by the carried second-centre palette except `4`
+/// (spawner) and `C` (chest), which are copied verbatim from the second city
+/// centre's palette.
+#[cfg(test)]
+mod center10_4_tests {
+    use super::*;
+
+    /// The jar's `parts/center10_4.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_center104_part_has_six_16x16_layers() {
+        let part =
+            Part::from_json(&parse_json(CENTER10_4_PART_JSON).expect("jar center10_4 part parses"))
+                .expect("jar center10_4 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The part's census measured from the jar bytes (786 non-space cells):
+    /// `#` 428 (stonebrick variants), `a` 96 glass, `+` 50 glass, `4` 2
+    /// spawners, `C` 4 north-facing chests, `Q` 102 quartz blocks, `S` 102
+    /// double slabs, `T` 2 wall torches. every `S` cell is `type=double` and
+    /// both `T` cells are north-facing wall torches.
+    #[test]
+    fn center104_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(CENTER10_4_PART_JSON, CENTER10_4_PALETTE_JSON, &variants)
+                .expect("the embedded jar center10_4 part and merged palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a center10_4 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(6, 0, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(3, 1, 6).block,
+            "minecraft:glass",
+            "the + char is glass too"
+        );
+        assert_eq!(
+            cell(7, 1, 6).block,
+            "minecraft:spawner",
+            "the 4 char is a spawner"
+        );
+        let chest = cell(8, 1, 6);
+        assert_eq!(chest.block, "minecraft:chest");
+        assert_eq!(
+            chest.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the C char is a north-facing chest"
+        );
+        let torch = cell(7, 2, 4);
+        assert_eq!(torch.block, "minecraft:wall_torch");
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the T char is a north-facing wall torch"
+        );
+        assert_eq!(
+            cell(6, 0, 1).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        let slab = cell(7, 0, 1);
+        assert_eq!(slab.block, "minecraft:smooth_stone_slab");
+        assert_eq!(
+            slab.properties,
+            vec![("type".to_string(), "double".to_string())],
+            "the S char is a double slab"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 146, "96 a + 50 + glass cells");
+        assert_eq!(count("minecraft:spawner"), 2, "2 4 cells");
+        assert_eq!(count("minecraft:chest"), 4, "4 C cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "2 T cells");
+        assert_eq!(count("minecraft:quartz_block"), 102, "102 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 102, "102 S cells");
+        assert_eq!(
+            placements.len(),
+            786,
+            "428 # + 96 a + 50 + + 2 4 + 4 C + 102 Q + 102 S + 2 T"
+        );
+    }
+
+    /// `CENTER01_2_PALETTE_JSON` declares every char but `4`/`C`, and
+    /// `CENTER00_2_PALETTE_JSON` declares every char but `+`, so the part has a
+    /// **two-sided** differential: the second-centre palette alone fails on `4`
+    /// at (7,1,6), the second city centre's palette alone fails on `+` at
+    /// (3,1,6) - neither single palette can decode it. The merged literal keeps
+    /// every second-centre declaration byte-identical and appends the two
+    /// entries verbatim from the second city centre's palette.
+    #[test]
+    fn center104_palette_merges_the_two_carried_centre_palettes() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let err =
+            decode_city_with_variants(CENTER10_4_PART_JSON, CENTER01_2_PALETTE_JSON, &variants)
+                .expect_err("the second-centre palette alone lacks the 4/C chars");
+        assert!(
+            err.contains("'4'") && err.contains("(7,1,6)"),
+            "the first missing char is 4 at (7,1,6): {err}"
+        );
+        let err =
+            decode_city_with_variants(CENTER10_4_PART_JSON, CENTER00_2_PALETTE_JSON, &variants)
+                .expect_err("the second city centre's palette alone lacks the + char");
+        assert!(
+            err.contains("'+'") && err.contains("(3,1,6)"),
+            "the first missing char is + at (3,1,6): {err}"
+        );
+
+        let merged =
+            decode_city_with_variants(CENTER10_4_PART_JSON, CENTER10_4_PALETTE_JSON, &variants)
+                .expect("the merged palette decodes the part");
+        assert_eq!(merged.len(), 786, "the merged palette resolves every cell");
+
+        let palette = parse_json(CENTER10_4_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(
+            entries.len(),
+            18,
+            "one entry per second-centre entry plus 4 and C"
+        );
+        let chars: Vec<&str> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .collect();
+        let mut unique = chars.clone();
+        unique.sort_unstable();
+        unique.dedup();
+        assert_eq!(unique.len(), chars.len(), "no char is declared twice");
+
+        let base = CENTER01_2_PALETTE_JSON
+            .strip_suffix("]}")
+            .expect("the second-centre literal ends its palette array");
+        assert!(
+            CENTER10_4_PALETTE_JSON.starts_with(base),
+            "every second-centre declaration is kept byte-identically"
+        );
+        assert!(
+            CENTER10_4_PALETTE_JSON.ends_with(
+                "{\"char\": \"4\", \"block\": \"minecraft:spawner\", \"mob\": \"hardmobs\"}, {\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}]}"
+            ),
+            "the 4 / C entries are appended verbatim from CENTER00_2_PALETTE_JSON"
+        );
+        assert!(
+            CENTER00_2_PALETTE_JSON.contains(
+                "{\"char\": \"4\", \"block\": \"minecraft:spawner\", \"mob\": \"hardmobs\"}"
+            ) && CENTER00_2_PALETTE_JSON.contains(
+                "{\"char\": \"C\", \"block\": \"minecraft:chest[facing=north]\", \"loot\": \"chestloot\"}"
+            ),
+            "the appended entries are CENTER00_2_PALETTE_JSON's own text"
+        );
+    }
+}
+
+/// The fourth centre family's first part (`parts/center11_1.json`) is added
+/// next: `CENTER11_1_PART_JSON` and `CENTER11_1_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Its five chars (`#` `:` `Q` `S` `a`) are all
+/// declared verbatim by the carried second-centre palette, so that document is
+/// reused as an alias and no shared palette changes.
+#[cfg(test)]
+mod center11_1_tests {
+    use super::*;
+
+    /// The jar's `parts/center11_1.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_center111_part_has_six_16x16_layers() {
+        let part =
+            Part::from_json(&parse_json(CENTER11_1_PART_JSON).expect("jar center11_1 part parses"))
+                .expect("jar center11_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The part's census measured from the jar bytes (492 non-space cells):
+    /// `#` 248 (stonebrick variants), `:` 44 iron bars, `Q` 52 quartz blocks,
+    /// `S` 52 double slabs, `a` 96 glass. Every `S` cell is `type=double`.
+    #[test]
+    fn center111_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(CENTER11_1_PART_JSON, CENTER11_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar center11_1 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a center11_1 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(1, 0, 0).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        assert_eq!(
+            cell(0, 1, 0).block,
+            "minecraft:iron_bars",
+            "the : char is iron bars"
+        );
+        let slab = cell(0, 0, 0);
+        assert_eq!(slab.block, "minecraft:smooth_stone_slab");
+        assert_eq!(
+            slab.properties,
+            vec![("type".to_string(), "double".to_string())],
+            "the S char is a double slab"
+        );
+        assert_eq!(
+            cell(15, 0, 6).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:glass"), 96, "96 a glass cells");
+        assert_eq!(count("minecraft:iron_bars"), 44, "44 : iron-bars cells");
+        assert_eq!(count("minecraft:quartz_block"), 52, "52 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 52, "52 S cells");
+        assert_eq!(placements.len(), 492, "248 # + 44 : + 52 Q + 52 S + 96 a");
+        assert!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every S cell is a double slab"
+        );
+    }
+
+    /// Every char of the part is declared verbatim by
+    /// `CENTER01_2_PALETTE_JSON`, so it is that document verbatim and no shared
+    /// palette changes.
+    #[test]
+    fn center111_palette_is_the_carried_second_centre_palette() {
+        assert_eq!(
+            CENTER11_1_PALETTE_JSON, CENTER01_2_PALETTE_JSON,
+            "the fourth centre family's first part reuses the second centre's merged palette verbatim"
+        );
+    }
+}
+
+/// The second library part (`parts/library10_3.json`) is added next:
+/// `LIBRARY_10_3_PART_JSON` and `LIBRARY_10_3_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. The `%` char is the jar's weighted
+/// cobweb/air entry; the decoder's deterministic pick resolves all four cells
+/// to air. Every other char is declared verbatim by `CENTER00_2_PALETTE_JSON`,
+/// so the merged palette is that document plus the one `%` entry and no
+/// shared palette changes.
+#[cfg(test)]
+mod library10_3_tests {
+    use super::*;
+
+    /// The jar's `parts/library10_3.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library1003_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_10_3_PART_JSON).expect("jar library10_3 part parses"),
+        )
+        .expect("jar library10_3 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (727 non-space cells): `#` 361
+    /// stonebrick variants, `%` 4 weighted cobweb/air, `C` 1 chest, `L` 84
+    /// bookshelves, `Q` 144 quartz blocks, `S` 56 double slabs, `T` 2 wall
+    /// torches, `a` 75 glass. All four `%` cells resolve to air under the
+    /// decoder's deterministic pick (each salt lands in the 1000-weight air
+    /// bucket of the 40/1000 list).
+    #[test]
+    fn library1003_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_10_3_PART_JSON, LIBRARY_10_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar library10_3 part and merged palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a library10_3 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(5, 1, 4).block,
+            "minecraft:bookshelf",
+            "the L char is a bookshelf"
+        );
+        let chest = cell(11, 1, 8);
+        assert_eq!(chest.block, "minecraft:chest", "the C char is a chest");
+        assert_eq!(
+            chest.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the chest is the verbatim north-facing entry"
+        );
+        assert_eq!(
+            cell(0, 0, 1).block,
+            "minecraft:smooth_stone_slab",
+            "the S char is a double slab"
+        );
+        assert_eq!(
+            cell(0, 0, 4).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        assert_eq!(
+            cell(0, 1, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(4, 2, 4).block,
+            "minecraft:wall_torch",
+            "the T char is a wall torch"
+        );
+        for (x, y, z) in [(11, 1, 6), (4, 1, 10), (5, 4, 4), (8, 4, 6)] {
+            assert_eq!(
+                cell(x, y, z).block,
+                "minecraft:air",
+                "the weighted % pick at ({x},{y},{z}) is air"
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:bookshelf"), 84, "84 L cells");
+        assert_eq!(count("minecraft:chest"), 1, "one C cell");
+        assert_eq!(count("minecraft:quartz_block"), 144, "144 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "two T cells");
+        assert_eq!(count("minecraft:air"), 4, "the four % cells all pick air");
+        assert_eq!(
+            placements.len(),
+            727,
+            "361 # + 4 % + 1 C + 84 L + 144 Q + 56 S + 2 T + 75 a"
+        );
+    }
+
+    /// `LIBRARY_10_3_PALETTE_JSON` is `CENTER00_2_PALETTE_JSON` verbatim plus the
+    /// one `%` weighted entry from the jar's `palettes/common.json` (carried
+    /// verbatim by `BUILDING_3_4_PALETTE_JSON`); no shared palette changes.
+    #[test]
+    fn library1003_palette_is_the_second_centre_palette_plus_the_weighted_percent() {
+        let palette = parse_json(LIBRARY_10_3_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(
+            entries.len(),
+            17,
+            "one entry per second-centre entry (16) plus %"
+        );
+        let base = CENTER00_2_PALETTE_JSON
+            .strip_suffix("]}")
+            .expect("the second-centre literal ends its palette array");
+        assert!(
+            LIBRARY_10_3_PALETTE_JSON.starts_with(base),
+            "every second-centre declaration is kept byte-identically"
+        );
+        assert!(
+            LIBRARY_10_3_PALETTE_JSON.ends_with(
+                "{\"char\": \"%\", \"blocks\": [{\"random\": 40, \"block\": \"minecraft:cobweb\"}, {\"random\": 1000, \"block\": \"minecraft:air\"}]}]}"
+            ),
+            "the % entry is appended verbatim from the jar's common.json"
+        );
+        assert!(
+            BUILDING_3_4_PALETTE_JSON.contains(
+                "{\"char\": \"%\", \"blocks\": [{\"random\": 40, \"block\": \"minecraft:cobweb\"}, {\"random\": 1000, \"block\": \"minecraft:air\"}]}"
+            ),
+            "the appended entry is the carried palette's own text"
+        );
+    }
+}
+
+/// The third library part (`parts/library10_4.json`) is added next:
+/// `LIBRARY_10_4_PART_JSON` and `LIBRARY_10_4_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. The measured bytes are byte-identical to
+/// `library10_3` (2,618 B, sha256 `ed29c078…`), so the carried
+/// second-centre palette plus the one `%` entry declares every char and no
+/// shared palette changes.
+#[cfg(test)]
+mod library10_4_tests {
+    use super::*;
+
+    /// The jar's `parts/library10_4.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library1004_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_10_4_PART_JSON).expect("jar library10_4 part parses"),
+        )
+        .expect("jar library10_4 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (727 non-space cells): `#` 361
+    /// stonebrick variants, `%` 4 weighted cobweb/air, `C` 1 chest, `L` 84
+    /// bookshelves, `Q` 144 quartz blocks, `S` 56 double slabs, `T` 2 wall
+    /// torches, `a` 75 glass. All four `%` cells resolve to air under the
+    /// decoder's deterministic pick (each salt lands in the 1000-weight air
+    /// bucket of the 40/1000 list).
+    #[test]
+    fn library1004_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_10_4_PART_JSON, LIBRARY_10_4_PALETTE_JSON, &variants)
+                .expect("the embedded jar library10_4 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a library10_4 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(5, 1, 4).block,
+            "minecraft:bookshelf",
+            "the L char is a bookshelf"
+        );
+        let chest = cell(11, 1, 8);
+        assert_eq!(chest.block, "minecraft:chest", "the C char is a chest");
+        assert_eq!(
+            chest.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the chest is the verbatim north-facing entry"
+        );
+        assert_eq!(
+            cell(0, 0, 1).block,
+            "minecraft:smooth_stone_slab",
+            "the S char is a double slab"
+        );
+        assert_eq!(
+            cell(0, 0, 4).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        assert_eq!(
+            cell(0, 1, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(4, 2, 4).block,
+            "minecraft:wall_torch",
+            "the T char is a wall torch"
+        );
+        for (x, y, z) in [(11, 1, 6), (4, 1, 10), (5, 4, 4), (8, 4, 6)] {
+            assert_eq!(
+                cell(x, y, z).block,
+                "minecraft:air",
+                "the weighted % pick at ({x},{y},{z}) is air"
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:bookshelf"), 84, "84 L cells");
+        assert_eq!(count("minecraft:chest"), 1, "one C cell");
+        assert_eq!(count("minecraft:quartz_block"), 144, "144 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "two T cells");
+        assert_eq!(count("minecraft:air"), 4, "the four % cells all pick air");
+        assert_eq!(
+            placements.len(),
+            727,
+            "361 # + 4 % + 1 C + 84 L + 144 Q + 56 S + 2 T + 75 a"
+        );
+    }
+
+    /// The gate measured both cached jars: `library10_4.json` is byte-identical
+    /// to `library10_3.json` (2,618 B, sha256 `ed29c078…`), so the identical
+    /// part reuses the carried palette verbatim and introduces no entry; no
+    /// shared palette changes.
+    #[test]
+    fn library1004_is_byte_identical_to_library1003() {
+        assert_eq!(
+            LIBRARY_10_4_PART_JSON, LIBRARY_10_3_PART_JSON,
+            "the jar's library10_4 part is byte-identical to library10_3"
+        );
+        assert_eq!(
+            LIBRARY_10_4_PALETTE_JSON, LIBRARY_10_3_PALETTE_JSON,
+            "the identical part reuses the carried second-centre palette plus %"
+        );
+    }
+}
+
+/// The fourth library part (`parts/library10_5.json`) is added next:
+/// `LIBRARY_10_5_PART_JSON` and `LIBRARY_10_5_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. It is not a twin of the earlier library
+/// parts (its census differs: 1,038 non-space cells with a room inside), so
+/// every expected value below was re-measured from the jar at the gate.
+#[cfg(test)]
+mod library10_5_tests {
+    use super::*;
+
+    /// The jar's `parts/library10_5.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library1005_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_10_5_PART_JSON).expect("jar library10_5 part parses"),
+        )
+        .expect("jar library10_5 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (1,038 non-space cells): `#` 711
+    /// stonebrick variants, `a` 75 glass, `S` 56 double slabs, `Q` 144 quartz
+    /// blocks, `L` 33 bookshelves, `F` 6 weighted furniture cells, `1` 3 easy
+    /// spawners, `4` 1 hard spawner, `C` 4 north-facing chests, `T` 1 wall
+    /// torch and `%` 4 weighted cobweb/air cells. All four `%` cells resolve to
+    /// air under the decoder's deterministic pick (each salt lands in the
+    /// 1000-weight air bucket of the 40/1000 list), and the weighted `F` picks
+    /// are five cobwebs and one crafting table.
+    #[test]
+    fn library1005_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_10_5_PART_JSON, LIBRARY_10_5_PALETTE_JSON, &variants)
+                .expect("the embedded jar library10_5 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a library10_5 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(5, 1, 3).block,
+            "minecraft:bookshelf",
+            "the L char is a bookshelf"
+        );
+        let chest = cell(5, 1, 7);
+        assert_eq!(chest.block, "minecraft:chest", "the C char is a chest");
+        assert_eq!(
+            chest.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the chest is the verbatim north-facing entry"
+        );
+        let torch = cell(3, 2, 3);
+        assert_eq!(
+            torch.block, "minecraft:wall_torch",
+            "the T char is a wall torch"
+        );
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the wall torch keeps the jar's north facing"
+        );
+        assert_eq!(
+            cell(0, 0, 1).block,
+            "minecraft:smooth_stone_slab",
+            "the S char is a double slab"
+        );
+        assert_eq!(
+            cell(0, 0, 4).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        assert_eq!(
+            cell(0, 1, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(4, 1, 15).block,
+            "minecraft:crafting_table",
+            "the weighted F pick at (4,1,15) is a crafting table"
+        );
+        for (x, y, z) in [(5, 4, 7), (8, 4, 7), (5, 4, 11), (8, 4, 11)] {
+            assert_eq!(
+                cell(x, y, z).block,
+                "minecraft:air",
+                "the weighted % pick at ({x},{y},{z}) is air"
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:bookshelf"), 33, "33 L cells");
+        assert_eq!(count("minecraft:chest"), 4, "four C cells");
+        assert_eq!(count("minecraft:quartz_block"), 144, "144 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:wall_torch"), 1, "one T cell");
+        assert_eq!(count("minecraft:spawner"), 4, "three 1 and one 4 spawners");
+        assert_eq!(count("minecraft:air"), 4, "the four % cells all pick air");
+        assert_eq!(
+            placements.len(),
+            1038,
+            "711 # + 75 a + 56 S + 144 Q + 33 L + 6 F + 4 spawners + 4 C + 1 T + 4 %"
+        );
+    }
+
+    /// Every char of `library10_5` is declared by the merged library palette
+    /// (`CENTER00_2_PALETTE_JSON` plus the one `%` entry), the same document
+    /// the earlier library slices carry, so it reuses it verbatim and no
+    /// shared palette changes.
+    #[test]
+    fn library1005_palette_is_the_carried_library_palette() {
+        assert_eq!(
+            LIBRARY_10_5_PALETTE_JSON, LIBRARY_10_3_PALETTE_JSON,
+            "the part's chars are all declared by the carried merged library palette"
+        );
+        let palette = parse_json(LIBRARY_10_5_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        let declared: Vec<char> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .filter_map(|s| s.chars().next())
+            .collect();
+        let part = Part::from_json(&parse_json(LIBRARY_10_5_PART_JSON).expect("part parses"))
+            .expect("part decodes");
+        for layer in &part.slices {
+            for row in layer {
+                for ch in row.chars().filter(|c| *c != ' ') {
+                    assert!(
+                        declared.contains(&ch),
+                        "the part's char {ch:?} is not declared by the merged palette"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// The fifth library part (`parts/library10_1.json`) is added next:
+/// `LIBRARY_10_1_PART_JSON` and `LIBRARY_10_1_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. It is not a twin of the earlier library
+/// parts (676 non-space cells, 36 bookshelves, two wall torches, two weighted
+/// `%` cells), so every expected value below was re-measured from the jar at
+/// the gate.
+#[cfg(test)]
+mod library10_1_tests {
+    use super::*;
+
+    /// The jar's `parts/library10_1.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library1001_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_10_1_PART_JSON).expect("jar library10_1 part parses"),
+        )
+        .expect("jar library10_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (676 non-space cells): `#` 361
+    /// stonebrick variants, `Q` 144 quartz blocks, `a` 75 glass, `S` 56 double
+    /// slabs, `L` 36 bookshelves, `%` 2 weighted cobweb/air cells and `T` 2 wall
+    /// torches. Both `%` cells resolve to air under the decoder's deterministic
+    /// pick (each salt lands in the 1000-weight air bucket of the 40/1000 list).
+    #[test]
+    fn library1001_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_10_1_PART_JSON, LIBRARY_10_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar library10_1 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a library10_1 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(0, 0, 1).block,
+            "minecraft:smooth_stone_slab",
+            "the S char is a double slab"
+        );
+        assert_eq!(
+            cell(0, 0, 4).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        assert_eq!(
+            cell(0, 1, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(5, 1, 4).block,
+            "minecraft:bookshelf",
+            "the L char is a bookshelf"
+        );
+        let torch = cell(4, 2, 4);
+        assert_eq!(
+            torch.block, "minecraft:wall_torch",
+            "the T char is a wall torch"
+        );
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the wall torch keeps the jar's north facing"
+        );
+        for (x, y, z) in [(7, 4, 8), (8, 4, 8)] {
+            assert_eq!(
+                cell(x, y, z).block,
+                "minecraft:air",
+                "the weighted % pick at ({x},{y},{z}) is air"
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:bookshelf"), 36, "36 L cells");
+        assert_eq!(count("minecraft:quartz_block"), 144, "144 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "two T cells");
+        assert_eq!(count("minecraft:air"), 2, "the two % cells both pick air");
+        assert_eq!(count("minecraft:cobweb"), 0, "no % cell picks cobweb");
+        assert_eq!(count("minecraft:stone_bricks"), 355, "355 # cells");
+        assert_eq!(
+            count("minecraft:cracked_stone_bricks"),
+            3,
+            "three # cells pick cracked stone bricks"
+        );
+        assert_eq!(
+            count("minecraft:mossy_stone_bricks"),
+            3,
+            "three # cells pick mossy stone bricks"
+        );
+        assert_eq!(
+            placements.len(),
+            676,
+            "361 # + 144 Q + 75 a + 56 S + 36 L + 2 T + 2 %"
+        );
+    }
+
+    /// Every char of `library10_1` is declared by the merged library palette
+    /// (`CENTER00_2_PALETTE_JSON` plus the one `%` entry), the same document
+    /// the earlier library slices carry, so it reuses it verbatim and no
+    /// shared palette changes.
+    #[test]
+    fn library1001_palette_is_the_carried_library_palette() {
+        assert_eq!(
+            LIBRARY_10_1_PALETTE_JSON, LIBRARY_10_3_PALETTE_JSON,
+            "the part's chars are all declared by the carried merged library palette"
+        );
+        let palette = parse_json(LIBRARY_10_1_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        let declared: Vec<char> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .filter_map(|s| s.chars().next())
+            .collect();
+        let part = Part::from_json(&parse_json(LIBRARY_10_1_PART_JSON).expect("part parses"))
+            .expect("part decodes");
+        for layer in &part.slices {
+            for row in layer {
+                for ch in row.chars().filter(|c| *c != ' ') {
+                    assert!(
+                        declared.contains(&ch),
+                        "the part's char {ch:?} is not declared by the merged palette"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// `LIBRARY_11_1_PART_JSON` and `LIBRARY_11_1_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. It is not a twin of the earlier library
+/// parts (688 non-space cells, 48 bookshelves, two wall torches, two weighted
+/// `%` cells), so every expected value below was re-measured from the jar at
+/// the gate.
+#[cfg(test)]
+mod library11_1_tests {
+    use super::*;
+
+    /// The jar's `parts/library11_1.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library1101_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_11_1_PART_JSON).expect("jar library11_1 part parses"),
+        )
+        .expect("jar library11_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (688 non-space cells): `#` 361
+    /// stonebrick variants, `Q` 144 quartz blocks, `a` 75 glass, `S` 56 double
+    /// slabs, `L` 48 bookshelves, `%` 2 weighted cobweb/air cells and `T` 2 wall
+    /// torches. Both `%` cells resolve to air under the decoder's deterministic
+    /// pick (each salt lands in the 1000-weight air bucket of the 40/1000 list).
+    #[test]
+    fn library1101_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_11_1_PART_JSON, LIBRARY_11_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar library11_1 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a library11_1 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(13, 0, 1).block,
+            "minecraft:smooth_stone_slab",
+            "the S char is a double slab"
+        );
+        assert_eq!(
+            cell(0, 0, 1).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        assert_eq!(
+            cell(15, 1, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(6, 1, 4).block,
+            "minecraft:bookshelf",
+            "the L char is a bookshelf"
+        );
+        let torch = cell(5, 2, 4);
+        assert_eq!(
+            torch.block, "minecraft:wall_torch",
+            "the T char is a wall torch"
+        );
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the wall torch keeps the jar's north facing"
+        );
+        for (x, y, z) in [(6, 4, 5), (7, 4, 7)] {
+            assert_eq!(
+                cell(x, y, z).block,
+                "minecraft:air",
+                "the weighted % pick at ({x},{y},{z}) is air"
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:bookshelf"), 48, "48 L cells");
+        assert_eq!(count("minecraft:quartz_block"), 144, "144 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "two T cells");
+        assert_eq!(count("minecraft:air"), 2, "the two % cells both pick air");
+        assert_eq!(count("minecraft:cobweb"), 0, "no % cell picks cobweb");
+        assert_eq!(count("minecraft:stone_bricks"), 356, "356 # cells");
+        assert_eq!(
+            count("minecraft:cracked_stone_bricks"),
+            3,
+            "three # cells pick cracked stone bricks"
+        );
+        assert_eq!(
+            count("minecraft:mossy_stone_bricks"),
+            2,
+            "two # cells pick mossy stone bricks"
+        );
+        assert_eq!(
+            placements.len(),
+            688,
+            "361 # + 144 Q + 75 a + 56 S + 48 L + 2 T + 2 %"
+        );
+    }
+
+    /// Every char of `library11_1` is declared by the merged library palette
+    /// (`CENTER00_2_PALETTE_JSON` plus the one `%` entry), the same document
+    /// the earlier library slices carry, so it reuses it verbatim and no
+    /// shared palette changes.
+    #[test]
+    fn library1101_palette_is_the_carried_library_palette() {
+        assert_eq!(
+            LIBRARY_11_1_PALETTE_JSON, LIBRARY_10_3_PALETTE_JSON,
+            "the part's chars are all declared by the carried merged library palette"
+        );
+        let palette = parse_json(LIBRARY_11_1_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        let declared: Vec<char> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .filter_map(|s| s.chars().next())
+            .collect();
+        let part = Part::from_json(&parse_json(LIBRARY_11_1_PART_JSON).expect("part parses"))
+            .expect("part decodes");
+        for layer in &part.slices {
+            for row in layer {
+                for ch in row.chars().filter(|c| *c != ' ') {
+                    assert!(
+                        declared.contains(&ch),
+                        "the part's char {ch:?} is not declared by the merged palette"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// The seventh library part is not a twin of the earlier library parts (708
+/// non-space cells, 32 bookshelves, two wall torches, six weighted `%` cells
+/// of which one picks cobweb), so every expected value below was re-measured
+/// from the jar at the gate.
+#[cfg(test)]
+mod library11_2_tests {
+    use super::*;
+
+    /// The jar's `parts/library11_2.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library1102_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_11_2_PART_JSON).expect("jar library11_2 part parses"),
+        )
+        .expect("jar library11_2 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (708 non-space cells): `#` 361
+    /// stonebrick variants, `Q` 176 quartz blocks, `a` 75 glass, `S` 56 double
+    /// slabs, `L` 32 bookshelves, `%` 6 weighted cobweb/air cells and `T` 2 wall
+    /// torches. The six `%` cells resolve under the decoder's deterministic
+    /// pick: (7,4,6) lands in the 40-weight cobweb bucket, the other five in
+    /// the 1000-weight air bucket.
+    #[test]
+    fn library1102_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_11_2_PART_JSON, LIBRARY_11_2_PALETTE_JSON, &variants)
+                .expect("the embedded jar library11_2 part and carried palette decode");
+
+        let cell = |dx, dy, dz| {
+            placements
+                .iter()
+                .find(|p| p.dx == dx && p.dy == dy && p.dz == dz)
+                .expect("a library11_2 cell at the expected coordinate")
+        };
+        assert_eq!(
+            cell(13, 0, 0).block,
+            "minecraft:smooth_stone_slab",
+            "the S char is a double slab"
+        );
+        assert_eq!(
+            cell(0, 0, 0).block,
+            "minecraft:quartz_block",
+            "the Q char is a quartz block"
+        );
+        assert_eq!(
+            cell(15, 1, 0).block,
+            "minecraft:glass",
+            "the a char is glass"
+        );
+        assert_eq!(
+            cell(6, 1, 4).block,
+            "minecraft:bookshelf",
+            "the L char is a bookshelf"
+        );
+        let torch = cell(5, 2, 4);
+        assert_eq!(
+            torch.block, "minecraft:wall_torch",
+            "the T char is a wall torch"
+        );
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the wall torch keeps the jar's north facing"
+        );
+        assert_eq!(
+            cell(7, 4, 6).block,
+            "minecraft:cobweb",
+            "the weighted % pick at (7,4,6) is cobweb"
+        );
+        for (x, y, z) in [(9, 4, 4), (8, 4, 6), (10, 4, 9), (6, 4, 10), (3, 4, 14)] {
+            assert_eq!(
+                cell(x, y, z).block,
+                "minecraft:air",
+                "the weighted % pick at ({x},{y},{z}) is air"
+            );
+        }
+
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:bookshelf"), 32, "32 L cells");
+        assert_eq!(count("minecraft:quartz_block"), 176, "176 Q cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:wall_torch"), 2, "two T cells");
+        assert_eq!(count("minecraft:air"), 5, "five % cells pick air");
+        assert_eq!(count("minecraft:cobweb"), 1, "one % cell picks cobweb");
+        assert_eq!(count("minecraft:stone_bricks"), 356, "356 # cells");
+        assert_eq!(
+            count("minecraft:cracked_stone_bricks"),
+            3,
+            "three # cells pick cracked stone bricks"
+        );
+        assert_eq!(
+            count("minecraft:mossy_stone_bricks"),
+            2,
+            "two # cells pick mossy stone bricks"
+        );
+        assert_eq!(
+            placements.len(),
+            708,
+            "361 # + 176 Q + 75 a + 56 S + 32 L + 2 T + 6 %"
+        );
+    }
+
+    /// Every char of `library11_2` (`#` `%` `L` `Q` `S` `T` `a`) is declared by
+    /// the merged library palette (`CENTER00_2_PALETTE_JSON` plus the one `%`
+    /// entry), the same document the earlier library slices carry, so it reuses
+    /// it verbatim and no shared palette changes.
+    #[test]
+    fn library1102_palette_is_the_carried_library_palette() {
+        assert_eq!(
+            LIBRARY_11_2_PALETTE_JSON, LIBRARY_10_3_PALETTE_JSON,
+            "the part's chars are all declared by the carried merged library palette"
+        );
+        let palette = parse_json(LIBRARY_11_2_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        let declared: Vec<char> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .filter_map(|s| s.chars().next())
+            .collect();
+        let part = Part::from_json(&parse_json(LIBRARY_11_2_PART_JSON).expect("part parses"))
+            .expect("part decodes");
+        for layer in &part.slices {
+            for row in layer {
+                for ch in row.chars().filter(|c| *c != ' ') {
+                    assert!(
+                        declared.contains(&ch),
+                        "the part's char {ch:?} is not declared by the merged palette"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// The eighth library part (`parts/library00_1.json`) is added next:
+/// `LIBRARY_00_1_PART_JSON` and `LIBRARY_00_1_PALETTE_JSON` are unresolved until
+/// the jar bytes are carried. Measured at the gate: 2,618 B, sha256
+/// `68c356bb…`, 16x16, six slices, 697 non-space cells; it is not a twin of any
+/// earlier library part. Its `w` and `:` chars are not declared by the carried
+/// merged library palette, so the part's palette is that document plus those
+/// two entries from the jar's `palettes/default.json`; no shared palette
+/// changes.
+#[cfg(test)]
+mod library00_1_tests {
+    use super::*;
+
+    /// The jar's `parts/library00_1.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library0001_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_00_1_PART_JSON).expect("jar library00_1 part parses"),
+        )
+        .expect("jar library00_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (697 non-space cells): `#` 351
+    /// stonebrick variants (342 stone bricks, 5 cracked, 4 mossy), `Q` 134
+    /// quartz blocks, `a` 75 glass, `S` 56 double slabs, `:` 30 iron bars,
+    /// `L` 24 bookshelves, `)` 12 quartz stairs, `w` 10 cobblestone walls,
+    /// `%` 3 weighted cells (all air) and `T` 2 wall torches.
+    #[test]
+    fn library0001_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_00_1_PART_JSON, LIBRARY_00_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar library00_1 part and merged palette decode");
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:stone_bricks"), 342, "342 # cells");
+        assert_eq!(
+            count("minecraft:cracked_stone_bricks"),
+            5,
+            "five # cells pick cracked stone bricks"
+        );
+        assert_eq!(
+            count("minecraft:mossy_stone_bricks"),
+            4,
+            "four # cells pick mossy stone bricks"
+        );
+        assert_eq!(count("minecraft:quartz_block"), 134, "134 Q cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:iron_bars"), 30, "30 : cells");
+        assert_eq!(count("minecraft:bookshelf"), 24, "24 L cells");
+        assert_eq!(count("minecraft:quartz_stairs"), 12, "12 ) cells");
+        assert_eq!(count("minecraft:cobblestone_wall"), 10, "10 w cells");
+        assert_eq!(count("minecraft:air"), 3, "the three % cells all pick air");
+        assert_eq!(count("minecraft:wall_torch"), 2, "two T cells");
+        assert_eq!(
+            placements.len(),
+            697,
+            "351 # + 134 Q + 75 a + 56 S + 30 : + 24 L + 12 ) + 10 w + 3 % + 2 T"
+        );
+    }
+
+    /// Every char of `library00_1` (`#` `%` `)` `:` `L` `Q` `S` `T` `a` `w`) is
+    /// declared by the merged palette: `LIBRARY_10_3_PALETTE_JSON` verbatim plus
+    /// the `w` and `:` entries from the jar's `default.json`; no shared palette
+    /// changes.
+    #[test]
+    fn library0001_palette_is_the_carried_library_palette_plus_w_and_colon() {
+        let base = LIBRARY_10_3_PALETTE_JSON
+            .strip_suffix("]}")
+            .expect("the merged library literal ends its palette array");
+        assert!(
+            LIBRARY_00_1_PALETTE_JSON.starts_with(base),
+            "every merged library declaration is kept byte-identically"
+        );
+        assert!(
+            LIBRARY_00_1_PALETTE_JSON.ends_with(
+                "{\"char\": \"w\", \"block\": \"minecraft:cobblestone_wall\"}, {\"char\": \":\", \"block\": \"minecraft:iron_bars\"}]}"
+            ),
+            "the w and : entries are appended verbatim from the jar's default.json"
+        );
+        let palette = parse_json(LIBRARY_00_1_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(entries.len(), 19, "17 merged library entries plus w and :");
+        let declared: Vec<char> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .filter_map(|s| s.chars().next())
+            .collect();
+        let part = Part::from_json(&parse_json(LIBRARY_00_1_PART_JSON).expect("part parses"))
+            .expect("part decodes");
+        for layer in &part.slices {
+            for row in layer {
+                for ch in row.chars().filter(|c| *c != ' ') {
+                    assert!(
+                        declared.contains(&ch),
+                        "the part's char {ch:?} is not declared by the merged palette"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// The ninth library part (`parts/library01_1.json`) is added next:
+/// `LIBRARY_01_1_PART_JSON` and `LIBRARY_01_1_PALETTE_JSON` are unresolved until
+/// the jar bytes are carried. Measured at the gate: 2,618 B, sha256
+/// `383e176e…`, 16x16, six slices, 691 non-space cells; it is not a twin of any
+/// earlier library part. Every one of its chars (`#` `%` `L` `Q` `S` `T` `a`) is
+/// declared by the carried merged library palette, so its palette is that
+/// document verbatim; no shared palette changes.
+#[cfg(test)]
+mod library01_1_tests {
+    use super::*;
+
+    /// The jar's `parts/library01_1.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library0101_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_01_1_PART_JSON).expect("jar library01_1 part parses"),
+        )
+        .expect("jar library01_1 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (691 non-space cells): `#` 361
+    /// stonebrick variants (356 stone bricks, 3 cracked, 2 mossy), `Q` 144
+    /// quartz blocks, `a` 75 glass, `S` 56 double slabs, `L` 48 bookshelves,
+    /// `%` 5 weighted cells (all air) and `T` 2 wall torches.
+    #[test]
+    fn library0101_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_01_1_PART_JSON, LIBRARY_01_1_PALETTE_JSON, &variants)
+                .expect("the embedded jar library01_1 part and merged palette decode");
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        let bricks = count("minecraft:stone_bricks");
+        let cracked = count("minecraft:cracked_stone_bricks");
+        let mossy = count("minecraft:mossy_stone_bricks");
+        assert_eq!(bricks, 356, "356 # cells");
+        assert_eq!(cracked, 3, "three # cells pick cracked stone bricks");
+        assert_eq!(mossy, 2, "two # cells pick mossy stone bricks");
+        assert_eq!(count("minecraft:quartz_block"), 144, "144 Q cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:bookshelf"), 48, "48 L cells");
+        assert_eq!(count("minecraft:air"), 5, "the five % cells all pick air");
+        assert_eq!(count("minecraft:wall_torch"), 2, "two T cells");
+        let total = placements.len();
+        assert_eq!(total, 691, "361 # + 144 Q + 75 a + 56 S + 48 L + 5 % + 2 T");
+    }
+
+    /// Every char of `library01_1` (`#` `%` `L` `Q` `S` `T` `a`) is declared by
+    /// the carried merged library palette, so `LIBRARY_01_1_PALETTE_JSON` is
+    /// `LIBRARY_10_3_PALETTE_JSON` verbatim; no shared palette changes.
+    #[test]
+    fn library0101_palette_is_the_carried_library_palette_verbatim() {
+        assert_eq!(LIBRARY_01_1_PALETTE_JSON, LIBRARY_10_3_PALETTE_JSON);
+        let palette = parse_json(LIBRARY_01_1_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(entries.len(), 17, "the merged library palette's entries");
+        let declared: Vec<char> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .filter_map(|s| s.chars().next())
+            .collect();
+        let part = Part::from_json(&parse_json(LIBRARY_01_1_PART_JSON).expect("part parses"))
+            .expect("part decodes");
+        for layer in &part.slices {
+            for row in layer {
+                for ch in row.chars().filter(|c| *c != ' ') {
+                    assert!(
+                        declared.contains(&ch),
+                        "the part's char {ch:?} is not declared by the merged palette"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// The tenth library part (`parts/library01_2.json`) is added next:
+/// `LIBRARY_01_2_PART_JSON` and `LIBRARY_01_2_PALETTE_JSON` are unresolved until
+/// the jar bytes are carried. Measured at the gate: 2,618 B, sha256
+/// `33392272…`, 16x16, six slices, 676 non-space cells; it is not a twin of any
+/// earlier library part. Every one of its chars (`#` `*` `L` `Q` `S` `a`) is
+/// declared by the carried merged library palette, so its palette is that
+/// document verbatim; no shared palette changes.
+#[cfg(test)]
+mod library01_2_tests {
+    use super::*;
+
+    /// The jar's `parts/library01_2.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library0102_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_01_2_PART_JSON).expect("jar library01_2 part parses"),
+        )
+        .expect("jar library01_2 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (676 non-space cells): `#` 361
+    /// stonebrick variants (356 stone bricks, 3 cracked, 2 mossy), `Q` 164
+    /// quartz blocks, `a` 75 glass, `S` 56 double slabs, `L` 16 bookshelves and
+    /// `*` 4 potted cacti.
+    #[test]
+    fn library0102_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_01_2_PART_JSON, LIBRARY_01_2_PALETTE_JSON, &variants)
+                .expect("the embedded jar library01_2 part and merged palette decode");
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        let bricks = count("minecraft:stone_bricks");
+        let cracked = count("minecraft:cracked_stone_bricks");
+        let mossy = count("minecraft:mossy_stone_bricks");
+        assert_eq!(bricks, 356, "356 # cells");
+        assert_eq!(cracked, 3, "three # cells pick cracked stone bricks");
+        assert_eq!(mossy, 2, "two # cells pick mossy stone bricks");
+        assert_eq!(count("minecraft:quartz_block"), 164, "164 Q cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:bookshelf"), 16, "16 L cells");
+        assert_eq!(count("minecraft:potted_cactus"), 4, "four * cells");
+        let total = placements.len();
+        assert_eq!(total, 676, "361 # + 164 Q + 75 a + 56 S + 16 L + 4 *");
+    }
+
+    /// Every char of `library01_2` (`#` `*` `L` `Q` `S` `a`) is declared by
+    /// the carried merged library palette, so `LIBRARY_01_2_PALETTE_JSON` is
+    /// `LIBRARY_10_3_PALETTE_JSON` verbatim; no shared palette changes.
+    #[test]
+    fn library0102_palette_is_the_carried_library_palette_verbatim() {
+        assert_eq!(LIBRARY_01_2_PALETTE_JSON, LIBRARY_10_3_PALETTE_JSON);
+        let palette = parse_json(LIBRARY_01_2_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(entries.len(), 17, "the merged library palette's entries");
+        let declared: Vec<char> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .filter_map(|s| s.chars().next())
+            .collect();
+        let part = Part::from_json(&parse_json(LIBRARY_01_2_PART_JSON).expect("part parses"))
+            .expect("part decodes");
+        for layer in &part.slices {
+            for row in layer {
+                for ch in row.chars().filter(|c| *c != ' ') {
+                    assert!(
+                        declared.contains(&ch),
+                        "the part's char {ch:?} is not declared by the merged palette"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// `LIBRARY_01_3_PART_JSON` and `LIBRARY_01_3_PALETTE_JSON` are unresolved
+/// until the jar bytes are carried. Measured at the gate: 2,618 B, sha256
+/// `202b32ed…`, 16x16, six slices, 726 non-space cells; it is not a twin of any
+/// earlier library part (a sha diff against all 207 part files finds only
+/// itself). Its `:` char is the one char the carried merged library palette
+/// does not declare, so its palette is that document plus the jar
+/// `default.json` entry; no shared palette changes.
+#[cfg(test)]
+mod library01_3_tests {
+    use super::*;
+
+    /// The jar's `parts/library01_3.json` is 16x16 with six slices, every slice
+    /// sixteen rows of sixteen chars.
+    #[test]
+    fn embedded_library0103_part_has_six_16x16_layers() {
+        let part = Part::from_json(
+            &parse_json(LIBRARY_01_3_PART_JSON).expect("jar library01_3 part parses"),
+        )
+        .expect("jar library01_3 part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 6, "the part has six slices");
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+            }
+        }
+    }
+
+    /// The census measured from the jar bytes (726 non-space cells): `#` 395
+    /// stonebrick variants (388 stone bricks, 4 cracked, 3 mossy), `Q` 144
+    /// quartz blocks, `a` 75 glass, `S` 56 double slabs, `:` 36 iron bars,
+    /// `L` 18 bookshelves, `F` 1 weighted furniture cell (cobweb at (2,1,14))
+    /// and `T` 1 north-facing wall torch at (7,2,12).
+    #[test]
+    fn library0103_chars_resolve_to_the_jar_blocks() {
+        let variants = VariantTable::from_files(&[("stonebrick", STONEBRICK_VARIANT_JSON)])
+            .expect("the jar's stonebrick variant decodes");
+        let placements =
+            decode_city_with_variants(LIBRARY_01_3_PART_JSON, LIBRARY_01_3_PALETTE_JSON, &variants)
+                .expect("the embedded jar library01_3 part and merged palette decode");
+        let count = |id: &str| placements.iter().filter(|p| p.block == id).count();
+        assert_eq!(count("minecraft:stone_bricks"), 388, "388 # cells");
+        assert_eq!(
+            count("minecraft:cracked_stone_bricks"),
+            4,
+            "four # cells pick cracked"
+        );
+        assert_eq!(
+            count("minecraft:mossy_stone_bricks"),
+            3,
+            "three # cells pick mossy"
+        );
+        assert_eq!(count("minecraft:quartz_block"), 144, "144 Q cells");
+        assert_eq!(count("minecraft:glass"), 75, "75 a cells");
+        assert_eq!(count("minecraft:smooth_stone_slab"), 56, "56 S cells");
+        assert_eq!(count("minecraft:iron_bars"), 36, "36 : cells");
+        assert_eq!(count("minecraft:bookshelf"), 18, "18 L cells");
+        assert_eq!(count("minecraft:cobweb"), 1, "the one F cell picks cobweb");
+        assert_eq!(count("minecraft:wall_torch"), 1, "the one T cell");
+        let torch = placements
+            .iter()
+            .find(|p| p.block == "minecraft:wall_torch")
+            .expect("the T cell resolves to a wall torch");
+        assert_eq!(
+            (torch.dx, torch.dy, torch.dz),
+            (7, 2, 12),
+            "the T cell is at (7,2,12)"
+        );
+        assert_eq!(
+            torch.properties,
+            vec![("facing".to_string(), "north".to_string())],
+            "the wall torch faces north"
+        );
+        assert_eq!(
+            placements.len(),
+            726,
+            "388+4+3 # + 144 Q + 75 a + 56 S + 36 : + 18 L + 1 F + 1 T"
+        );
+    }
+
+    /// The part's `:` char is not declared by the carried merged library
+    /// palette, so `LIBRARY_01_3_PALETTE_JSON` is `LIBRARY_10_3_PALETTE_JSON`
+    /// verbatim plus the one iron-bars entry from the jar's `default.json`; no
+    /// shared palette changes.
+    #[test]
+    fn library0103_palette_is_the_carried_library_palette_plus_the_jar_iron_bars() {
+        let base = LIBRARY_10_3_PALETTE_JSON
+            .strip_suffix("]}")
+            .expect("the merged library literal ends its palette array");
+        assert!(
+            LIBRARY_01_3_PALETTE_JSON.starts_with(base),
+            "every merged library declaration is kept byte-identically"
+        );
+        assert!(
+            LIBRARY_01_3_PALETTE_JSON
+                .ends_with("{\"char\": \":\", \"block\": \"minecraft:iron_bars\"}]}"),
+            "the : entry is appended verbatim from the jar's default.json"
+        );
+        let palette = parse_json(LIBRARY_01_3_PALETTE_JSON).expect("the merged palette parses");
+        let entries = palette
+            .get("palette")
+            .and_then(Json::as_arr)
+            .expect("the merged palette has a palette array");
+        assert_eq!(
+            entries.len(),
+            18,
+            "the merged library palette's 17 entries plus :"
+        );
+        let declared: Vec<char> = entries
+            .iter()
+            .filter_map(|e| e.get("char").and_then(Json::as_str))
+            .filter_map(|s| s.chars().next())
+            .collect();
+        let part = Part::from_json(&parse_json(LIBRARY_01_3_PART_JSON).expect("part parses"))
+            .expect("part decodes");
+        for layer in &part.slices {
+            for row in layer {
+                for ch in row.chars().filter(|c| *c != ' ') {
+                    assert!(
+                        declared.contains(&ch),
+                        "the part's char {ch:?} is not declared by the merged palette"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// The first of the nine large-street family: `parts/street_large_none.json`
+/// (511 B, sha256 `195d9b03…`) is a 16x16 single layer whose border is the
+/// street char `b` and whose interior is the large street `l`, with a 2x2
+/// `q` quartz core. It names `refpalette: "street_large"`, whose two entries
+/// (`l`, `q`) `STREET_PALETTE_JSON` does not declare, so
+/// `STREET_LARGE_NONE_PALETTE_JSON` is that document plus the carried `b`
+/// entry; no shared palette changes.
+#[cfg(test)]
+mod street_large_none_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate
+    /// (`streetlargenone/gate-facts.log`): 16x16, one slice, 256 non-space
+    /// cells (no spaces), census `b` 60, `l` 192 and `q` 4; the jar
+    /// `refpalette` is `street_large` and there is no `meta`.
+    #[test]
+    fn embedded_street_large_none_part_has_one_16x16_layer() {
+        let doc =
+            parse_json(STREET_LARGE_NONE_PART_JSON).expect("jar street_large_none part parses");
+        let part = Part::from_json(&doc).expect("jar street_large_none part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        assert_eq!(
+            doc.get("refpalette").and_then(Json::as_str),
+            Some("street_large"),
+            "the jar part names the large-street palette"
+        );
+        assert_eq!(doc.get("meta"), None, "the part carries no meta");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('b'), 60, "60 border cells");
+        assert_eq!(census('l'), 192, "192 large-street cells");
+        assert_eq!(census('q'), 4, "4 quartz cells");
+        assert_eq!(census(' '), 0, "no spaces");
+
+        // The l cells are the interior only: no l at local x=0 or z=0, so
+        // the inclusive 17x17 fill window adds no rim copy and the in-game
+        // slab count is exactly 192.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'l')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 192, "192 l cells collected");
+        let x0 = slab.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let z0 = slab.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let corner = slab
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(x0, 0, "no l cell at local x=0, so the x=16 rim adds 0");
+        assert_eq!(z0, 0, "no l cell at local z=0, so the z=16 rim adds 0");
+        assert_eq!(corner, 0, "no corner double count");
+        assert_eq!(
+            slab.len() + x0 + z0 + corner,
+            192,
+            "the 17x17 window slab count"
+        );
+        let quartz: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'q')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(
+            quartz,
+            vec![(7, 0, 7), (8, 0, 7), (7, 0, 8), (8, 0, 8)],
+            "the q cells are the 2x2 centre core"
+        );
+    }
+
+    /// Every `l` cell resolves through the merged palette to the double
+    /// smooth-stone slab, every `q` to smooth quartz and every `b` to
+    /// structure_void.
+    #[test]
+    fn street_large_none_chars_resolve_to_192_slabs_and_4_quartz() {
+        let placements = decode_city(STREET_LARGE_NONE_PART_JSON, STREET_LARGE_NONE_PALETTE_JSON)
+            .expect("the embedded jar street_large_none part and merged palette decode");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 192, "the 192 l cells resolve to double slabs");
+        for p in &slabs {
+            assert_eq!(p.dy, 0, "every l cell sits in slice 0");
+            assert_eq!(
+                p.properties,
+                vec![("type".to_string(), "double".to_string())],
+                "the l entry keeps the jar type=double property"
+            );
+        }
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            4,
+            "the 4 q cells resolve to smooth quartz"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            60,
+            "the 60 b cells resolve to structure_void"
+        );
+        // Differential: the plain street part writes 64 slabs and no
+        // quartz; the large street writes 192 slabs around a quartz core.
+        let street_none = decode_city(STREET_NONE_PART_JSON, STREET_PALETTE_JSON)
+            .expect("the embedded jar street_none part decodes");
+        assert_eq!(
+            street_none
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            64,
+            "the plain street part writes 64 double slabs"
+        );
+        assert_eq!(
+            street_none
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            0,
+            "and no quartz"
+        );
+    }
+
+    /// The merged palette keeps the carried street `b` entry verbatim and adds
+    /// exactly the jar `street_large.json` `l` and `q` entries.
+    #[test]
+    fn street_large_none_palette_is_the_street_palette_plus_the_jar_street_large() {
+        let declared = |text: &str, ch: char| -> Option<(Option<String>, Option<String>)> {
+            let palette = parse_json(text).expect("the palette parses");
+            let entries = palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array");
+            entries
+                .iter()
+                .find(|e| {
+                    e.get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        == Some(ch)
+                })
+                .map(|e| {
+                    (
+                        e.get("block").and_then(Json::as_str).map(str::to_string),
+                        e.get("damaged").and_then(Json::as_str).map(str::to_string),
+                    )
+                })
+        };
+        assert_eq!(
+            declared(STREET_LARGE_NONE_PALETTE_JSON, 'b'),
+            declared(STREET_PALETTE_JSON, 'b'),
+            "the merged palette keeps the carried street b entry verbatim"
+        );
+        for ch in ['l', 'q'] {
+            assert_eq!(
+                declared(STREET_PALETTE_JSON, ch),
+                None,
+                "the carried street palette does not declare {ch:?}"
+            );
+        }
+        assert_eq!(
+            declared(STREET_LARGE_NONE_PALETTE_JSON, 'l'),
+            Some((
+                Some("minecraft:smooth_stone_slab[type=double]".to_string()),
+                None
+            )),
+            "the merged palette adds the jar street_large l entry"
+        );
+        assert_eq!(
+            declared(STREET_LARGE_NONE_PALETTE_JSON, 'q'),
+            Some((Some("minecraft:smooth_quartz".to_string()), None)),
+            "the merged palette adds the jar street_large q entry"
+        );
+        assert_eq!(
+            declared(STREET_LARGE_NONE_PALETTE_JSON, 'S'),
+            None,
+            "the large street authors no S slab"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_LARGE_NONE_PALETTE_JSON),
+            3,
+            "the two street_large entries plus the carried b entry"
+        );
+    }
+}
+
+/// The second of the nine large-street family: `parts/street_large_stair.json`
+/// (3,198 B, sha256 `0b6c627a…`) is a 16x16 seven-layer stair whose `l` run
+/// shrinks by two cells per layer with one `_` bottom slab at its end, around a
+/// two-column `q` quartz wall. It names `refpalette: "street_large"`, whose two
+/// entries (`l`, `q`) `STREET_PALETTE_JSON` does not declare and whose `_` is a
+/// jar `default.json` entry, so `STREET_LARGE_STAIR_PALETTE_JSON` is that
+/// document plus the carried `b` entry; no shared palette changes.
+#[cfg(test)]
+mod street_large_stair_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate
+    /// (`streetlargestair/gate-facts.log`): 16x16, seven slices, 1,792
+    /// non-space cells (no spaces), census `_` 84, `b` 812, `l` 768 and `q`
+    /// 128; the jar `refpalette` is `street_large` and the private `meta`
+    /// (`z1` 1 / `z2` 14) is carried byte-identically and ignored by the
+    /// decoder.
+    #[test]
+    fn embedded_street_large_stair_part_has_seven_16x16_layers() {
+        let doc =
+            parse_json(STREET_LARGE_STAIR_PART_JSON).expect("jar street_large_stair part parses");
+        let part = Part::from_json(&doc).expect("jar street_large_stair part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 7, "the part has seven slices");
+        assert_eq!(
+            doc.get("refpalette").and_then(Json::as_str),
+            Some("street_large"),
+            "the jar part names the large-street palette"
+        );
+        let meta = doc
+            .get("meta")
+            .and_then(Json::as_arr)
+            .expect("the part has a meta array");
+        assert_eq!(meta.len(), 2, "two meta entries");
+        assert_eq!(
+            meta[0].get("key").and_then(Json::as_str),
+            Some("z1"),
+            "first meta key"
+        );
+        assert_eq!(meta[0].get("integer").and_then(Json::as_usize), Some(1));
+        assert_eq!(
+            meta[1].get("key").and_then(Json::as_str),
+            Some("z2"),
+            "second meta key"
+        );
+        assert_eq!(meta[1].get("integer").and_then(Json::as_usize), Some(14));
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 1792, "the part has 1792 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('_'), 84, "84 bottom-slab cells");
+        assert_eq!(census('b'), 812, "812 border cells");
+        assert_eq!(census('l'), 768, "768 large-street cells");
+        assert_eq!(census('q'), 128, "128 quartz cells");
+        assert_eq!(census(' '), 0, "no space cells");
+
+        // Rim arithmetic behind the leg's quartz fill: the q wall sits at
+        // local x=0 in 2 rows of each of the 7 slices (14 cells), so the
+        // inclusive 17x7x2 window adds 14 x-rim copies to the 128 q cells.
+        let quartz: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'q')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(quartz.len(), 128, "128 q cells collected");
+        let qx0 = quartz.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let qz0 = quartz.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let qcorner = quartz
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(qx0, 14, "2 rows x 7 slices of q cells at local x=0");
+        assert_eq!(qz0, 0, "no q cell at local z=0");
+        assert_eq!(qcorner, 0, "no q cell at the corner");
+        assert_eq!(
+            quartz.len() + qx0 + qz0 + qcorner,
+            142,
+            "the 17x7x2 window quartz count"
+        );
+
+        // The slab window the street_stair fill overlaps: 768 l + 84 `_`
+        // cells, 84 of them at local x=0, none at z=0 or the corner.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'l' || *ch == '_')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 852, "852 slab cells (768 l + 84 _)");
+        let sx0 = slab.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let sz0 = slab.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let scorner = slab
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(sx0, 84, "the l cells at local x=0");
+        assert_eq!(sz0, 0, "no slab cell at local z=0");
+        assert_eq!(scorner, 0, "no slab cell at the corner");
+        assert_eq!(
+            slab.len() + sx0 + sz0 + scorner,
+            936,
+            "the 17x17x7 window slab count"
+        );
+    }
+
+    /// Every `l` cell resolves through the merged palette to the double
+    /// smooth-stone slab, every `_` to the bottom slab, every `q` to smooth
+    /// quartz and every `b` to structure_void.
+    #[test]
+    fn street_large_stair_chars_resolve_to_852_slabs_and_128_quartz() {
+        let placements = decode_city(
+            STREET_LARGE_STAIR_PART_JSON,
+            STREET_LARGE_STAIR_PALETTE_JSON,
+        )
+        .expect("the embedded jar street_large_stair part and merged palette decode");
+        assert_eq!(
+            placements.len(),
+            1792,
+            "every non-space cell is a placement"
+        );
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 852, "the 768 l + 84 _ cells resolve to slabs");
+        let doubles = slabs
+            .iter()
+            .filter(|p| p.properties == vec![("type".to_string(), "double".to_string())])
+            .count();
+        assert_eq!(doubles, 768, "the 768 l cells are double slabs");
+        let bottoms = slabs
+            .iter()
+            .filter(|p| p.properties == vec![("type".to_string(), "bottom".to_string())])
+            .count();
+        assert_eq!(bottoms, 84, "the 84 _ cells are bottom slabs");
+        for p in &slabs {
+            assert!((0..7).contains(&p.dy), "every slab sits in slices 0..6");
+        }
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            128,
+            "the 128 q cells resolve to smooth quartz"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            812,
+            "the 812 b cells resolve to structure_void"
+        );
+        // Differential: street_large_none is one layer of 192 double slabs and
+        // 4 quartz; this part is seven layers with a bottom-slab variant.
+        let none = decode_city(STREET_LARGE_NONE_PART_JSON, STREET_LARGE_NONE_PALETTE_JSON)
+            .expect("the embedded jar street_large_none part decodes");
+        assert_eq!(
+            none.iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            192,
+            "the first large-street part writes 192 slabs"
+        );
+        assert_eq!(
+            none.iter()
+                .filter(|p| p
+                    .properties
+                    .iter()
+                    .any(|(k, v)| k == "type" && v == "bottom"))
+                .count(),
+            0,
+            "and no bottom slab"
+        );
+    }
+
+    /// The merged palette keeps the carried street `b` entry verbatim and adds
+    /// exactly the jar `street_large.json` `l`/`q` entries and the jar
+    /// `default.json` `_` entry.
+    #[test]
+    fn street_large_stair_palette_is_street_large_plus_border_and_bottom_slab() {
+        let declared = |text: &str, ch: char| -> Option<(Option<String>, Option<String>)> {
+            let palette = parse_json(text).expect("the palette parses");
+            let entries = palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array");
+            entries
+                .iter()
+                .find(|e| {
+                    e.get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        == Some(ch)
+                })
+                .map(|e| {
+                    (
+                        e.get("block").and_then(Json::as_str).map(str::to_string),
+                        e.get("damaged").and_then(Json::as_str).map(str::to_string),
+                    )
+                })
+        };
+        assert_eq!(
+            declared(STREET_LARGE_STAIR_PALETTE_JSON, 'b'),
+            declared(STREET_PALETTE_JSON, 'b'),
+            "the merged palette keeps the carried street b entry verbatim"
+        );
+        for ch in ['l', 'q', '_'] {
+            assert_eq!(
+                declared(STREET_PALETTE_JSON, ch),
+                None,
+                "the carried street palette does not declare {ch:?}"
+            );
+        }
+        assert_eq!(
+            declared(STREET_LARGE_STAIR_PALETTE_JSON, 'l'),
+            Some((
+                Some("minecraft:smooth_stone_slab[type=double]".to_string()),
+                None
+            )),
+            "the merged palette adds the jar street_large l entry"
+        );
+        assert_eq!(
+            declared(STREET_LARGE_STAIR_PALETTE_JSON, 'q'),
+            Some((Some("minecraft:smooth_quartz".to_string()), None)),
+            "the merged palette adds the jar street_large q entry"
+        );
+        assert_eq!(
+            declared(STREET_LARGE_STAIR_PALETTE_JSON, '_'),
+            Some((
+                Some("minecraft:smooth_stone_slab[type=bottom]".to_string()),
+                None
+            )),
+            "the merged palette adds the jar default.json _ entry"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_LARGE_STAIR_PALETTE_JSON),
+            4,
+            "the two street_large entries plus the carried b and _ entries"
+        );
+    }
+}
+
+/// The third of the nine large-street family: `parts/street_large_straight.json`
+/// (511 B, sha256 `913ba927…`) is a 16x16 single layer whose border is the
+/// street char `b`, whose interior is the large-street char `l` and whose two
+/// middle rows are the `q` quartz cross-street. It names
+/// `refpalette: "street_large"` like the other two decoded parts of the family,
+/// so `STREET_LARGE_STRAIGHT_PALETTE_JSON` is that document plus the carried
+/// `b` entry; no shared palette changes.
+#[cfg(test)]
+mod street_large_straight_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate
+    /// (`streetlargestraight/gate-facts.log`): 16x16, one slice, 256
+    /// non-space cells (no spaces), census `b` 32, `l` 192 and `q` 32; the jar
+    /// `refpalette` is `street_large` and the part carries no `meta`.
+    #[test]
+    fn embedded_street_large_straight_part_has_one_16x16_layer() {
+        let doc = parse_json(STREET_LARGE_STRAIGHT_PART_JSON)
+            .expect("jar street_large_straight part parses");
+        let part = Part::from_json(&doc).expect("jar street_large_straight part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        assert_eq!(
+            doc.get("refpalette").and_then(Json::as_str),
+            Some("street_large"),
+            "the jar part names the large-street palette"
+        );
+        assert!(doc.get("meta").is_none(), "the part carries no meta");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('b'), 32, "32 border cells");
+        assert_eq!(census('l'), 192, "192 large-street cells");
+        assert_eq!(census('q'), 32, "32 quartz cells");
+        assert_eq!(census(' '), 0, "no space cells");
+
+        // Rim arithmetic behind the leg's slab fill: the l cells sit at
+        // local x=0 in 12 cells (none at z=0 or the corner), so the
+        // inclusive 17x17 window adds 12 x-rim copies to the 192 l cells.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'l')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 192, "192 l cells");
+        let sx0 = slab.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let sz0 = slab.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let scorner = slab
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(sx0, 12, "12 l cells at local x=0");
+        assert_eq!(sz0, 0, "no l cell at local z=0");
+        assert_eq!(scorner, 0, "no l cell at the corner");
+        assert_eq!(
+            slab.len() + sx0 + sz0 + scorner,
+            204,
+            "the 17x17 window slab count"
+        );
+
+        // The q cross-street: 32 cells, 2 of them at local x=0, none at
+        // z=0 or the corner, so the 17x17 window quartz count is 34.
+        let quartz: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'q')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(quartz.len(), 32, "32 q cells");
+        let qx0 = quartz.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let qz0 = quartz.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let qcorner = quartz
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(qx0, 2, "2 q cells at local x=0");
+        assert_eq!(qz0, 0, "no q cell at local z=0");
+        assert_eq!(qcorner, 0, "no q cell at the corner");
+        assert_eq!(
+            quartz.len() + qx0 + qz0 + qcorner,
+            34,
+            "the 17x17 window quartz count"
+        );
+    }
+
+    /// Every `l` cell resolves through the merged palette to the double
+    /// smooth-stone slab, every `q` to smooth quartz and every `b` to
+    /// structure_void. The differential against `street_large_none` shows the
+    /// same 192 slabs but 32 quartz cells instead of 4.
+    #[test]
+    fn street_large_straight_chars_resolve_to_192_slabs_and_32_quartz() {
+        let placements = decode_city(
+            STREET_LARGE_STRAIGHT_PART_JSON,
+            STREET_LARGE_STRAIGHT_PALETTE_JSON,
+        )
+        .expect("the embedded jar street_large_straight part and merged palette decode");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 192, "the 192 l cells resolve to slabs");
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every slab is a double slab"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            32,
+            "the 32 q cells resolve to smooth quartz"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            32,
+            "the 32 b cells resolve to structure_void"
+        );
+        let none = decode_city(STREET_LARGE_NONE_PART_JSON, STREET_LARGE_NONE_PALETTE_JSON)
+            .expect("the embedded jar street_large_none part decodes");
+        assert_eq!(
+            none.iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            192,
+            "the first large-street part writes the same 192 slabs"
+        );
+        assert_eq!(
+            none.iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            4,
+            "but only 4 quartz cells, against this part's 32"
+        );
+    }
+
+    /// The merged palette keeps the carried street `b` entry verbatim and adds
+    /// exactly the jar `street_large.json` `l`/`q` entries.
+    #[test]
+    fn street_large_straight_palette_is_street_large_plus_border() {
+        let declared = |text: &str, ch: char| -> Option<(Option<String>, Option<String>)> {
+            let palette = parse_json(text).expect("the palette parses");
+            let entries = palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array");
+            entries
+                .iter()
+                .find(|e| {
+                    e.get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        == Some(ch)
+                })
+                .map(|e| {
+                    (
+                        e.get("block").and_then(Json::as_str).map(str::to_string),
+                        e.get("damaged").and_then(Json::as_str).map(str::to_string),
+                    )
+                })
+        };
+        assert_eq!(
+            declared(STREET_LARGE_STRAIGHT_PALETTE_JSON, 'b'),
+            declared(STREET_PALETTE_JSON, 'b'),
+            "the merged palette keeps the carried street b entry verbatim"
+        );
+        for ch in ['l', 'q'] {
+            assert_eq!(
+                declared(STREET_PALETTE_JSON, ch),
+                None,
+                "the carried street palette does not declare {ch:?}"
+            );
+        }
+        assert_eq!(
+            declared(STREET_LARGE_STRAIGHT_PALETTE_JSON, 'l'),
+            Some((
+                Some("minecraft:smooth_stone_slab[type=double]".to_string()),
+                None
+            )),
+            "the merged palette adds the jar street_large l entry"
+        );
+        assert_eq!(
+            declared(STREET_LARGE_STRAIGHT_PALETTE_JSON, 'q'),
+            Some((Some("minecraft:smooth_quartz".to_string()), None)),
+            "the merged palette adds the jar street_large q entry"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_LARGE_STRAIGHT_PALETTE_JSON),
+            3,
+            "the two street_large entries plus the carried b entry"
+        );
+    }
+}
+
+/// The fourth of the nine large-street family: `parts/street_large_full.json`
+/// (511 B, sha256 `bdef92db…`) is a 16x16 single layer of the large-street `l`
+/// interior around a two-row `q` quartz cross-street, with the street border
+/// `b` at the four corners. It names `refpalette: "street_large"` like the
+/// other decoded parts of the family and is byte-identical to
+/// `street_large_all.json` (its only twin among the 207 part files), so
+/// `STREET_LARGE_FULL_PALETTE_JSON` is that document plus the carried `b`
+/// entry; no shared palette changes.
+#[cfg(test)]
+mod street_large_full_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate
+    /// (`streetlargefull/gate-facts.log`): 16x16, one slice, 256 non-space
+    /// cells (no spaces), census `b` 4, `l` 192 and `q` 60; the jar
+    /// `refpalette` is `street_large` and the part carries no `meta`.
+    #[test]
+    fn embedded_street_large_full_part_has_one_16x16_layer() {
+        let doc = parse_json(STREET_LARGE_FULL_PART_JSON).expect("the part parses");
+        let part = Part::from_json(&doc).expect("jar street_large_full part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        assert_eq!(
+            doc.get("refpalette").and_then(Json::as_str),
+            Some("street_large"),
+            "the jar part names the large-street palette"
+        );
+        assert!(doc.get("meta").is_none(), "the part carries no meta");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('b'), 4, "4 border cells");
+        assert_eq!(census('l'), 192, "192 large-street cells");
+        assert_eq!(census('q'), 60, "60 quartz cells");
+        assert_eq!(census(' '), 0, "no space cells");
+
+        // Rim arithmetic behind the leg's quartz fill: 12 l cells sit at
+        // local x=0, 12 at z=0 and none at the corner, so the inclusive
+        // 17x17 window counts 192 + 12 + 12 = 216 slabs.
+        let slab: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'l')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(slab.len(), 192, "192 l cells");
+        let sx0 = slab.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let sz0 = slab.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let scorner = slab
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(sx0, 12, "12 l cells at local x=0");
+        assert_eq!(sz0, 12, "12 l cells at local z=0");
+        assert_eq!(scorner, 0, "no l cell at the corner");
+        assert_eq!(
+            slab.len() + sx0 + sz0 + scorner,
+            216,
+            "the 17x17 window slab count"
+        );
+
+        // The q cross-street: 60 cells, 2 at local x=0, 2 at z=0 and none at
+        // the corner, so the 17x17 window quartz count is 64.
+        let quartz: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'q')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(quartz.len(), 60, "60 q cells");
+        let qx0 = quartz.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let qz0 = quartz.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let qcorner = quartz
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(qx0, 2, "2 q cells at local x=0");
+        assert_eq!(qz0, 2, "2 q cells at local z=0");
+        assert_eq!(qcorner, 0, "no q cell at the corner");
+        assert_eq!(
+            quartz.len() + qx0 + qz0 + qcorner,
+            64,
+            "the 17x17 window quartz count"
+        );
+    }
+
+    /// Every `l` cell resolves through the merged palette to the double
+    /// smooth-stone slab, every `q` to smooth quartz and every `b` to
+    /// structure_void. The differential against `street_large_straight` shows
+    /// the same 192 slabs but 60 quartz cells instead of 32.
+    #[test]
+    fn street_large_full_chars_resolve_to_192_slabs_and_60_quartz() {
+        let part_json = STREET_LARGE_FULL_PART_JSON;
+        let palette_json = STREET_LARGE_FULL_PALETTE_JSON;
+        let placements = decode_city(part_json, palette_json)
+            .expect("the embedded jar street_large_full part and merged palette decode");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 192, "the 192 l cells resolve to slabs");
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every slab is a double slab"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            60,
+            "the 60 q cells resolve to smooth quartz"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            4,
+            "the 4 corner b cells resolve to structure_void"
+        );
+        let straight_part = STREET_LARGE_STRAIGHT_PART_JSON;
+        let straight_palette = STREET_LARGE_STRAIGHT_PALETTE_JSON;
+        let straight = decode_city(straight_part, straight_palette)
+            .expect("the embedded jar street_large_straight part decodes");
+        assert_eq!(
+            straight
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            192,
+            "the third large-street part writes the same 192 slabs"
+        );
+        assert_eq!(
+            straight
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            32,
+            "but only 32 quartz cells, against this part's 60"
+        );
+    }
+
+    /// The merged palette keeps the carried street `b` entry verbatim and adds
+    /// exactly the jar `street_large.json` `l`/`q` entries.
+    #[test]
+    fn street_large_full_palette_is_street_large_plus_border() {
+        let declared = |text: &str, ch: char| -> Option<(Option<String>, Option<String>)> {
+            let palette = parse_json(text).expect("the palette parses");
+            let entries = palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array");
+            entries
+                .iter()
+                .find(|e| {
+                    e.get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        == Some(ch)
+                })
+                .map(|e| {
+                    (
+                        e.get("block").and_then(Json::as_str).map(str::to_string),
+                        e.get("damaged").and_then(Json::as_str).map(str::to_string),
+                    )
+                })
+        };
+        assert_eq!(
+            declared(STREET_LARGE_FULL_PALETTE_JSON, 'b'),
+            declared(STREET_PALETTE_JSON, 'b'),
+            "the merged palette keeps the carried street b entry verbatim"
+        );
+        for ch in ['l', 'q'] {
+            assert_eq!(
+                declared(STREET_PALETTE_JSON, ch),
+                None,
+                "the carried street palette does not declare {ch:?}"
+            );
+        }
+        assert_eq!(
+            declared(STREET_LARGE_FULL_PALETTE_JSON, 'l'),
+            Some((
+                Some("minecraft:smooth_stone_slab[type=double]".to_string()),
+                None
+            )),
+            "the merged palette adds the jar street_large l entry"
+        );
+        assert_eq!(
+            declared(STREET_LARGE_FULL_PALETTE_JSON, 'q'),
+            Some((Some("minecraft:smooth_quartz".to_string()), None)),
+            "the merged palette adds the jar street_large q entry"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_LARGE_FULL_PALETTE_JSON),
+            3,
+            "the two street_large entries plus the carried b entry"
+        );
+    }
+}
+
+/// The fifth of the nine large-street family: `parts/street_large_all.json`
+/// (511 B, sha256 `bdef92db…`) is the byte-identical twin of the previous
+/// slice's `street_large_full`, so `STREET_LARGE_ALL_PART_JSON` and
+/// `STREET_LARGE_ALL_PALETTE_JSON` carry that part and palette verbatim: a
+/// 16x16 single layer of `l` slabs around a two-row `q` quartz cross-street
+/// with the `b` border at the corners; no shared palette changes.
+#[cfg(test)]
+mod street_large_all_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate
+    /// (`streetlargeall/gate-facts.log`): 16x16, one slice, 256 non-space
+    /// cells (no spaces), census `b` 4, `l` 192 and `q` 60; the jar
+    /// `refpalette` is `street_large` and the part carries no `meta`.
+    #[test]
+    fn embedded_street_large_all_part_has_one_16x16_layer() {
+        let doc = parse_json(STREET_LARGE_ALL_PART_JSON).expect("the part parses");
+        let part = Part::from_json(&doc).expect("jar street_large_all part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        assert_eq!(
+            doc.get("refpalette").and_then(Json::as_str),
+            Some("street_large"),
+            "the jar part names the large-street palette"
+        );
+        assert!(doc.get("meta").is_none(), "the part carries no meta");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('b'), 4, "4 border cells");
+        assert_eq!(census('l'), 192, "192 large-street cells");
+        assert_eq!(census('q'), 60, "60 quartz cells");
+        assert_eq!(census(' '), 0, "no space cells");
+
+        // Rim arithmetic behind the leg's quartz fill: 2 q cells sit at
+        // local x=0, 2 at z=0 and none at the corner, so the inclusive
+        // 17x17 window counts 60 + 2 + 2 = 64 quartz.
+        let quartz: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'q')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(quartz.len(), 60, "60 q cells");
+        let qx0 = quartz.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let qz0 = quartz.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let qcorner = quartz
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(qx0, 2, "2 q cells at local x=0");
+        assert_eq!(qz0, 2, "2 q cells at local z=0");
+        assert_eq!(qcorner, 0, "no q cell at the corner");
+        assert_eq!(
+            quartz.len() + qx0 + qz0 + qcorner,
+            64,
+            "the 17x17 window quartz count"
+        );
+    }
+
+    /// Every `l` cell resolves through the palette to the double smooth-stone
+    /// slab, every `q` to smooth quartz and every `b` to structure_void; the
+    /// twin decodes to exactly the placements `street_large_full` does.
+    #[test]
+    fn street_large_all_chars_resolve_to_192_slabs_and_60_quartz() {
+        let placements = decode_city(STREET_LARGE_ALL_PART_JSON, STREET_LARGE_ALL_PALETTE_JSON)
+            .expect("the embedded jar street_large_all part and palette decode");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 192, "the 192 l cells resolve to slabs");
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every slab is a double slab"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            60,
+            "the 60 q cells resolve to smooth quartz"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            4,
+            "the 4 corner b cells resolve to structure_void"
+        );
+        let full = decode_city(STREET_LARGE_FULL_PART_JSON, STREET_LARGE_FULL_PALETTE_JSON)
+            .expect("the embedded jar street_large_full part decodes");
+        assert_eq!(placements, full, "the twin decodes to the same placements");
+    }
+
+    /// The gate's sha diff over all 207 part files finds exactly two names
+    /// sharing `bdef92db…`: `street_large_all` and `street_large_full`. The
+    /// all part therefore carries the full part's palette verbatim, whose
+    /// three entries are the jar `street_large.json` `l`/`q` plus the carried
+    /// street `b`; no entry beyond them is needed.
+    #[test]
+    fn street_large_all_is_byte_identical_to_street_large_full() {
+        assert_eq!(
+            STREET_LARGE_ALL_PART_JSON, STREET_LARGE_FULL_PART_JSON,
+            "the jar's street_large_all part is byte-identical to street_large_full"
+        );
+        assert_eq!(
+            STREET_LARGE_ALL_PALETTE_JSON, STREET_LARGE_FULL_PALETTE_JSON,
+            "the twin reuses the merged l/q/b palette verbatim"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_LARGE_ALL_PALETTE_JSON),
+            3,
+            "the two street_large entries plus the carried b entry"
+        );
+    }
+}
+
+/// The sixth of the nine large-street family: `parts/street_large_bend.json`
+/// (511 B, sha256 `cf88bec4199c…`) is the family's first corner shape - a
+/// 16x16 single layer whose `b` border turns the L, with `l` slabs and a
+/// two-wide `q` quartz bend. It names `refpalette: "street_large"` and carries
+/// no `meta`; no shared palette changes.
+#[cfg(test)]
+mod street_large_bend_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate
+    /// (`streetlargebend/gate-facts.log`): 16x16, one slice, 256 non-space
+    /// cells (no spaces), census `b` 68, `l` 156 and `q` 32; the jar
+    /// `refpalette` is `street_large` and the part carries no `meta`.
+    #[test]
+    fn embedded_street_large_bend_part_has_one_16x16_layer() {
+        let doc = parse_json(STREET_LARGE_BEND_PART_JSON).expect("the part parses");
+        let part = Part::from_json(&doc).expect("jar street_large_bend part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        assert_eq!(
+            doc.get("refpalette").and_then(Json::as_str),
+            Some("street_large"),
+            "the jar part names the large-street palette"
+        );
+        assert!(doc.get("meta").is_none(), "the part carries no meta");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('b'), 68, "68 border cells");
+        assert_eq!(census('l'), 156, "156 large-street cells");
+        assert_eq!(census('q'), 32, "32 quartz cells");
+        assert_eq!(census(' '), 0, "no space cells");
+
+        // Rim arithmetic behind the leg's quartz fill: 2 q cells sit at
+        // local x=0, 2 at z=0 and none at the corner, so the inclusive
+        // 17x17 window counts 32 + 2 + 2 = 36 quartz. The straight part's
+        // q rows reach no z=0 edge, so its window is only 34 - the bend is
+        // the first large-street part whose q reaches both edges.
+        let quartz: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'q')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(quartz.len(), 32, "32 q cells");
+        let qx0 = quartz.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let qz0 = quartz.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let qcorner = quartz
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(qx0, 2, "2 q cells at local x=0");
+        assert_eq!(qz0, 2, "2 q cells at local z=0");
+        assert_eq!(qcorner, 0, "no q cell at the corner");
+        assert_eq!(
+            quartz.len() + qx0 + qz0 + qcorner,
+            36,
+            "the 17x17 window quartz count"
+        );
+        let straight_doc =
+            parse_json(STREET_LARGE_STRAIGHT_PART_JSON).expect("the straight part parses");
+        let straight =
+            Part::from_json(&straight_doc).expect("jar street_large_straight part decodes");
+        let straight_qz0 = straight
+            .slices
+            .iter()
+            .flat_map(|layer| layer.iter())
+            .enumerate()
+            .flat_map(|(z, row)| {
+                row.chars()
+                    .enumerate()
+                    .filter(move |(_, ch)| *ch == 'q')
+                    .map(move |(_, _)| z)
+            })
+            .filter(|&z| z == 0)
+            .count();
+        assert_eq!(straight_qz0, 0, "the straight part's q never reaches z=0");
+    }
+
+    /// Every `l` cell resolves through the merged palette to the double
+    /// smooth-stone slab, every `q` to smooth quartz and every `b` to
+    /// structure_void. The differential against `street_large_straight` shows
+    /// the same 32 quartz cells but 156 slabs instead of 192.
+    #[test]
+    fn street_large_bend_chars_resolve_to_156_slabs_and_32_quartz() {
+        let placements = decode_city(STREET_LARGE_BEND_PART_JSON, STREET_LARGE_BEND_PALETTE_JSON)
+            .expect("the embedded jar street_large_bend part and merged palette decode");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 156, "the 156 l cells resolve to slabs");
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every slab is a double slab"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            32,
+            "the 32 q cells resolve to smooth quartz"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            68,
+            "the 68 b cells resolve to structure_void"
+        );
+        let straight = decode_city(
+            STREET_LARGE_STRAIGHT_PART_JSON,
+            STREET_LARGE_STRAIGHT_PALETTE_JSON,
+        )
+        .expect("the embedded jar street_large_straight part decodes");
+        assert_eq!(
+            straight
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            192,
+            "the straight part writes 192 slabs, against this part's 156"
+        );
+        assert_eq!(
+            straight
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            32,
+            "the straight part writes the same 32 quartz cells"
+        );
+    }
+
+    /// The merged palette keeps the carried street `b` entry verbatim and adds
+    /// exactly the jar `street_large.json` `l`/`q` entries.
+    #[test]
+    fn street_large_bend_palette_is_street_large_plus_border() {
+        let declared = |text: &str, ch: char| -> Option<(Option<String>, Option<String>)> {
+            let palette = parse_json(text).expect("the palette parses");
+            let entries = palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array");
+            entries
+                .iter()
+                .find(|e| {
+                    e.get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        == Some(ch)
+                })
+                .map(|e| {
+                    (
+                        e.get("block").and_then(Json::as_str).map(str::to_string),
+                        e.get("damaged").and_then(Json::as_str).map(str::to_string),
+                    )
+                })
+        };
+        assert_eq!(
+            declared(STREET_LARGE_BEND_PALETTE_JSON, 'b'),
+            declared(STREET_PALETTE_JSON, 'b'),
+            "the merged palette keeps the carried street b entry verbatim"
+        );
+        for ch in ['l', 'q'] {
+            assert_eq!(
+                declared(STREET_PALETTE_JSON, ch),
+                None,
+                "the carried street palette does not declare {ch:?}"
+            );
+        }
+        assert_eq!(
+            declared(STREET_LARGE_BEND_PALETTE_JSON, 'l'),
+            Some((
+                Some("minecraft:smooth_stone_slab[type=double]".to_string()),
+                None
+            )),
+            "the merged palette adds the jar street_large l entry"
+        );
+        assert_eq!(
+            declared(STREET_LARGE_BEND_PALETTE_JSON, 'q'),
+            Some((Some("minecraft:smooth_quartz".to_string()), None)),
+            "the merged palette adds the jar street_large q entry"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_LARGE_BEND_PALETTE_JSON),
+            3,
+            "the two street_large entries plus the carried b entry"
+        );
+    }
+}
+
+/// The seventh of the nine large-street family: `parts/street_large_end.json`
+/// (511 B, sha256 `4406a4d2…`) is the family's end shape - a 16x16 single
+/// layer whose `b` border closes the north and south edges, two z
+/// seven/eight rows of `q` quartz cutting west from the east border, and `l`
+/// slabs elsewhere. It names `refpalette: "street_large"` and carries no
+/// `meta`; `l`/`q` come from the jar `street_large.json` and `b` from the
+/// carried street palette, so no shared palette changes.
+#[cfg(test)]
+mod street_large_end_tests {
+    use super::*;
+
+    /// Measured from the jar bytes at the gate
+    /// (`streetlargeend/gate-facts.log`): 16x16, one slice, 256 non-space
+    /// cells (no spaces), census `b` 46, `l` 182 and `q` 28; the jar
+    /// `refpalette` is `street_large` and the part carries no `meta`.
+    #[test]
+    fn embedded_street_large_end_part_has_one_16x16_layer() {
+        let doc = parse_json(STREET_LARGE_END_PART_JSON).expect("the part parses");
+        let part = Part::from_json(&doc).expect("jar street_large_end part decodes");
+        assert_eq!(part.xsize, 16, "jar xsize");
+        assert_eq!(part.zsize, 16, "jar zsize");
+        assert_eq!(part.slices.len(), 1, "the part has one slice");
+        assert_eq!(
+            doc.get("refpalette").and_then(Json::as_str),
+            Some("street_large"),
+            "the jar part names the large-street palette"
+        );
+        assert!(doc.get("meta").is_none(), "the part carries no meta");
+        let mut cells = 0usize;
+        for (y, layer) in part.slices.iter().enumerate() {
+            assert_eq!(layer.len(), 16, "slice {y} has 16 rows");
+            for (z, row) in layer.iter().enumerate() {
+                assert_eq!(row.chars().count(), 16, "slice {y} row {z} is 16 chars");
+                cells += row.chars().filter(|&ch| ch != ' ').count();
+            }
+        }
+        assert_eq!(cells, 256, "the part has 256 non-space cells");
+        let census = |ch: char| {
+            part.slices
+                .iter()
+                .flat_map(|layer| layer.iter())
+                .flat_map(|row| row.chars())
+                .filter(|&c| c == ch)
+                .count()
+        };
+        assert_eq!(census('b'), 46, "46 border cells");
+        assert_eq!(census('l'), 182, "182 large-street cells");
+        assert_eq!(census('q'), 28, "28 quartz cells");
+        assert_eq!(census(' '), 0, "no space cells");
+
+        // Rim arithmetic behind the leg's quartz fill: 2 q cells sit at
+        // local x=0, none at z=0 and none at the corner, so the inclusive
+        // 17x17 window counts 28 + 2 = 30 quartz.
+        let quartz: Vec<(usize, usize, usize)> = part
+            .slices
+            .iter()
+            .enumerate()
+            .flat_map(|(dy, layer)| {
+                layer.iter().enumerate().flat_map(move |(dz, row)| {
+                    row.chars()
+                        .enumerate()
+                        .filter(move |(_, ch)| *ch == 'q')
+                        .map(move |(dx, _)| (dx, dy, dz))
+                })
+            })
+            .collect();
+        assert_eq!(quartz.len(), 28, "28 q cells");
+        let qx0 = quartz.iter().filter(|(dx, _, _)| *dx == 0).count();
+        let qz0 = quartz.iter().filter(|(_, _, dz)| *dz == 0).count();
+        let qcorner = quartz
+            .iter()
+            .filter(|(dx, _, dz)| *dx == 0 && *dz == 0)
+            .count();
+        assert_eq!(qx0, 2, "2 q cells at local x=0");
+        assert_eq!(qz0, 0, "no q cell at local z=0");
+        assert_eq!(qcorner, 0, "no q cell at the corner");
+        assert_eq!(
+            quartz.len() + qx0 + qz0 + qcorner,
+            30,
+            "the 17x17 window quartz count"
+        );
+    }
+
+    /// Every `l` cell resolves through the merged palette to the double
+    /// smooth-stone slab, every `q` to smooth quartz and every `b` to
+    /// structure_void. The differential against `street_large_straight` shows
+    /// the end part writes 28 quartz and 182 slabs against the straight
+    /// part's 32 quartz and 192 slabs.
+    #[test]
+    fn street_large_end_chars_resolve_to_182_slabs_and_28_quartz() {
+        let placements = decode_city(STREET_LARGE_END_PART_JSON, STREET_LARGE_END_PALETTE_JSON)
+            .expect("the embedded jar street_large_end part and merged palette decode");
+        assert_eq!(placements.len(), 256, "every non-space cell is a placement");
+        let slabs: Vec<&Placement> = placements
+            .iter()
+            .filter(|p| p.block == "minecraft:smooth_stone_slab")
+            .collect();
+        assert_eq!(slabs.len(), 182, "the 182 l cells resolve to slabs");
+        assert!(
+            slabs
+                .iter()
+                .all(|p| p.properties == vec![("type".to_string(), "double".to_string())]),
+            "every slab is a double slab"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            28,
+            "the 28 q cells resolve to smooth quartz"
+        );
+        assert_eq!(
+            placements
+                .iter()
+                .filter(|p| p.block == "minecraft:structure_void")
+                .count(),
+            46,
+            "the 46 b cells resolve to structure_void"
+        );
+        let straight = decode_city(
+            STREET_LARGE_STRAIGHT_PART_JSON,
+            STREET_LARGE_STRAIGHT_PALETTE_JSON,
+        )
+        .expect("the embedded jar street_large_straight part decodes");
+        assert_eq!(
+            straight
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_stone_slab")
+                .count(),
+            192,
+            "the straight part writes 192 slabs, against this part's 182"
+        );
+        assert_eq!(
+            straight
+                .iter()
+                .filter(|p| p.block == "minecraft:smooth_quartz")
+                .count(),
+            32,
+            "the straight part writes 32 quartz, against this part's 28"
+        );
+    }
+
+    /// The merged palette keeps the carried street `b` entry verbatim and adds
+    /// exactly the jar `street_large.json` `l`/`q` entries.
+    #[test]
+    fn street_large_end_palette_is_street_large_plus_border() {
+        let declared = |text: &str, ch: char| -> Option<(Option<String>, Option<String>)> {
+            let palette = parse_json(text).expect("the palette parses");
+            let entries = palette
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("the palette has a palette array");
+            entries
+                .iter()
+                .find(|e| {
+                    e.get("char")
+                        .and_then(Json::as_str)
+                        .and_then(|s| s.chars().next())
+                        == Some(ch)
+                })
+                .map(|e| {
+                    (
+                        e.get("block").and_then(Json::as_str).map(str::to_string),
+                        e.get("damaged").and_then(Json::as_str).map(str::to_string),
+                    )
+                })
+        };
+        assert_eq!(
+            declared(STREET_LARGE_END_PALETTE_JSON, 'b'),
+            declared(STREET_PALETTE_JSON, 'b'),
+            "the merged palette keeps the carried street b entry verbatim"
+        );
+        for ch in ['l', 'q'] {
+            assert_eq!(
+                declared(STREET_PALETTE_JSON, ch),
+                None,
+                "the carried street palette does not declare {ch:?}"
+            );
+        }
+        assert_eq!(
+            declared(STREET_LARGE_END_PALETTE_JSON, 'l'),
+            Some((
+                Some("minecraft:smooth_stone_slab[type=double]".to_string()),
+                None
+            )),
+            "the merged palette adds the jar street_large l entry"
+        );
+        assert_eq!(
+            declared(STREET_LARGE_END_PALETTE_JSON, 'q'),
+            Some((Some("minecraft:smooth_quartz".to_string()), None)),
+            "the merged palette adds the jar street_large q entry"
+        );
+        let count = |text: &str| {
+            parse_json(text)
+                .expect("parses")
+                .get("palette")
+                .and_then(Json::as_arr)
+                .expect("array")
+                .len()
+        };
+        assert_eq!(
+            count(STREET_LARGE_END_PALETTE_JSON),
+            3,
+            "the two street_large entries plus the carried b entry"
         );
     }
 }
